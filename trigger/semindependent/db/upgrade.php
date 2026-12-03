@@ -55,10 +55,12 @@ function xmldb_lifecycletrigger_semindependent_upgrade($oldversion) {
                     // If include is 0 write an exclude setting of 1.
                     if ($setting->value == 0) {
                         settings_manager::save_setting($instance->id, settings_type::TRIGGER, 'semindependent', 'exclude', 1);
-                    } else { // If include setting is 1 write an exclude setting of 0.
+                    } else {
+                        // If include setting is 1 write an exclude setting of 0.
                         settings_manager::save_setting($instance->id, settings_type::TRIGGER, 'semindependent', 'exclude', 0);
                     }
-                } else { // No include setting for existing semindependent instance - write exclude setting of 1.
+                } else {
+                    // No include setting for existing semindependent instance - write exclude setting of 1.
                     settings_manager::save_setting($instance->id, settings_type::TRIGGER, 'semindependent', 'exclude', 1);
                 }
             }

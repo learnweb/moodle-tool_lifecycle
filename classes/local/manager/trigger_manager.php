@@ -250,7 +250,8 @@ class trigger_manager extends subplugin_manager {
         $subplugins = \core_component::get_plugin_list('lifecycletrigger');
         $result = [];
         foreach (array_keys($subplugins) as $plugin) {
-            if ($plugin == 'customfieldsemester') { // List only if plugin customfield_semester is installed.
+            if ($plugin == 'customfieldsemester') {
+                // List only if plugin customfield_semester is installed.
                 $customfields = \core_component::get_plugin_list('customfield');
                 foreach (array_keys($customfields) as $field) {
                     if ($field == 'semester') {

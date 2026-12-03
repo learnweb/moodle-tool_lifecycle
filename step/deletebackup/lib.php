@@ -251,7 +251,8 @@ class deletebackup extends libbase {
                             );
                         }
                         $counter++;
-                    } else { // If file not exists, delete just record.
+                    } else {
+                        // If file not exists, delete just record.
                         $deletedrecord = $DB->delete_records(
                             'tool_lifecycle_backups',
                             ['id' => $record->id]

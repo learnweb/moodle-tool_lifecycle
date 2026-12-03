@@ -76,8 +76,12 @@ class process_manager {
             throw new \moodle_exception('trigger_does_not_exist', 'tool_lifecycle');
         }
         $workflow = workflow_manager::get_workflow($trigger->workflowid);
-        if (!$workflow || !workflow_manager::is_active($workflow->id) || !workflow_manager::is_valid($workflow->id) ||
-                $workflow->manually !== true) {
+        if (
+            !$workflow ||
+            !workflow_manager::is_active($workflow->id) ||
+            !workflow_manager::is_valid($workflow->id) ||
+            $workflow->manually !== true
+        ) {
             throw new \moodle_exception('cannot_trigger_workflow_manually', 'tool_lifecycle');
         }
         return self::create_process($courseid, $workflow->id);
@@ -92,8 +96,10 @@ class process_manager {
     public static function get_processes($wfid = null) {
         global $DB;
         // Detect processes of not existing courses and move them to the proc_error table.
-        $processeswithoutcourse = $DB->get_fieldset_select('tool_lifecycle_process', 'id',
-            "courseid not in (SELECT id FROM {course}) ", []);
+        $processeswithoutcourse = $DB->get_fieldset_select(
+            'tool_lifecycle_process', 'id',
+            "courseid not in (SELECT id FROM {course}) ", []
+        );
         foreach ($processeswithoutcourse as $processid) {
             $process = self::get_process_by_id($processid, true);
             $e = new \Exception(get_string('process_withnotexistingcourse', 'tool_lifecycle'));
@@ -150,7 +156,7 @@ class process_manager {
     public static function count_processes_by_workflow_created_today($workflowid) {
         global $DB;
 
-        $todaystart = date('Y-m-d 00:00:00', );
+        $todaystart = date('Y-m-d 00:00:00');
         $todayend   = date('Y-m-d 00:00:00', strtotime('+1 day'));
         $tstart = strtotime($todaystart);
         $tend   = strtotime($todayend);
@@ -261,8 +267,12 @@ class process_manager {
 
         try {
             process_rollback::event_from_process($process)->trigger();
-            if (!$tosortindex = $DB->get_field('tool_lifecycle_step',
-                'rollbacktosortindex', ['workflowid' => $process->workflowid, 'sortindex' => $process->stepindex])) {
+            if (!$tosortindex = $DB->get_field(
+                'tool_lifecycle_step',
+                'rollbacktosortindex', ['workflowid' => $process->workflowid, 'sortindex' => $process->stepindex]
+                )
+            )
+            {
                 $tosortindex = 0;
             }
             for ($i = $process->stepindex; $i > $tosortindex; $i--) {
@@ -323,8 +333,11 @@ class process_manager {
     public static function has_other_process($courseid, $workflowid) {
         global $DB;
 
-        if (!$ret = $DB->record_exists_select('tool_lifecycle_process',
-            "courseid = $courseid and workflowid <> $workflowid")) {
+        if (!$ret = $DB->record_exists_select(
+            'tool_lifecycle_process',
+            "courseid = $courseid and workflowid <> $workflowid"
+            )
+        ) {
             $ret = $DB->record_exists_select('tool_lifecycle_proc_error',
                 "courseid = $courseid and workflowid <> $workflowid");
         }

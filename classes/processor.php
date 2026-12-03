@@ -719,7 +719,8 @@ class processor {
                             $coursestriggered++;
                         }
                     }
-                } else { // With no special check_course code. All trigger logic is already in the recordset.
+                } else {
+                    // With no special check_course code. All trigger logic is already in the recordset.
                     if ($course->hasprocess) {
                         $hasprocess++;
                     } else if ($course->hasotherwfprocess) {

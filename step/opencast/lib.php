@@ -803,7 +803,8 @@ class opencast extends libbase {
         // processes in the step for other courses.
         // We handle this scenario here, by simple looking to the aborted process
         // for this step in the course that may have different processid!
-        if (empty($record)) { // So it is empty!
+        if (empty($record)) {
+            // So it is empty!
             $existingrecord = process_status_helper::read_by_course($courseid, $stepid, 'decision,processid');
 
             // Get rid of existing record, after we get the values.

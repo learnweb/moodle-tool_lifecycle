@@ -177,16 +177,19 @@ $PAGE->set_heading($SITE->fullname);
 echo $renderer->header($heading);
 
 $tabparams = new stdClass();
-if ($isactive) {  // Active workflow.
+if ($isactive) {
+    // Active workflow.
     $tabid = 'activeworkflows';
     $tabparams->activelink = true;
     $classdetails = "bg-primary text-white";
 } else {
-    if ($isdeactivated) { // Deactivated workflow.
+    if ($isdeactivated) {
+        // Deactivated workflow.
         $tabid = 'deactivatedworkflows';
         $tabparams->deactivatedlink = true;
         $classdetails = "bg-secondary";
-    } else { // Draft.
+    } else {
+        // Draft.
         $tabid = 'workflowdrafts';
         $tabparams->draftlink = true;
         $classdetails = "bg-light";
@@ -314,9 +317,11 @@ foreach ($triggers as $trigger) {
     $nomanualtriggerinvolved &= $trigger->automatic;
     if ($showdetails) {
         // Define only trigger's tooltip and border color here!
-        if ($trigger->automatic) { // Not a manual trigger.
+        if ($trigger->automatic) {
+            // Not a manual trigger.
             $sqlresult = trigger_manager::get_trigger_sqlresult($trigger);
-            if ($sqlresult == "false") { // Specific date trigger but not today.
+            if ($sqlresult == "false") {
+                // Specific date trigger but not today.
                 $trigger->classfires = "border-danger";
             } else {
                 $settings = settings_manager::get_settings($trigger->id, settings_type::TRIGGER);
@@ -333,7 +338,8 @@ foreach ($triggers as $trigger) {
                             'tool_lifecycle',
                             $trigger->excludedcourses
                         );
-                    } else { // Trigger includes courses.
+                    } else {
+                        // Trigger includes courses.
                         $trigger->classfires = "border-success";
                         // How many triggered courses.
                         $trigger->triggeredcourses = $amounts[$trigger->sortindex]->triggered;
@@ -447,7 +453,8 @@ $tablecoursesamount = 0;
 $hiddenfieldssearch = [];
 $hiddenfieldssearch[] = ['name' => 'wf', 'value' => $workflowid];
 $hiddenfieldssearch[] = ['name' => 'showdetails', 'value' => $showdetails];
-if ($stepid) { // Display courses table with courses of this step.
+if ($stepid) {
+    // Display courses table with courses of this step.
     $step = step_manager::get_step_instance($stepid);
     $courseids = $DB->count_records(
         'tool_lifecycle_process',
@@ -465,7 +472,8 @@ if ($stepid) { // Display courses table with courses of this step.
     ob_end_clean();
     $hiddenfieldssearch[] = ['name' => 'step', 'value' => $stepid];
     $tablecoursesamount = $courseids;
-} else if ($triggerid) { // Display courses table with triggered courses of this trigger.
+} else if ($triggerid) {
+    // Display courses table with triggered courses of this trigger.
     $trigger = trigger_manager::get_instance($triggerid);
     if ($amounts[$trigger->sortindex]->triggered ?? false) {
         $table = new triggered_courses_table_trigger($trigger, 'triggerid', $search);
@@ -489,7 +497,8 @@ if ($stepid) { // Display courses table with courses of this step.
             ["class" => "text-muted fs-6 text-decoration-none"]
         ));
     }
-} else if ($excluded) { // Display courses table with excluded courses of this trigger.
+} else if ($excluded) {
+    // Display courses table with excluded courses of this trigger.
     $trigger = trigger_manager::get_instance($excluded);
     if ($amounts[$trigger->sortindex]->excluded ?? false) {
         $table = new triggered_courses_table_trigger($trigger, 'excluded', $search);
@@ -500,7 +509,8 @@ if ($stepid) { // Display courses table with courses of this step.
         $hiddenfieldssearch[] = ['name' => 'excluded', 'value' => $excluded];
         $tablecoursesamount = $amounts[$trigger->sortindex]->excluded;
     }
-} else if ($triggered) { // Display courses table with triggered courses of this workflow.
+} else if ($triggered) {
+    // Display courses table with triggered courses of this workflow.
     $triggeredcourses = $coursestriggered;
     $triggeredcourses += $coursesdelayed;
     $triggeredcourses += $hasotherwf;
@@ -513,7 +523,8 @@ if ($stepid) { // Display courses table with courses of this step.
         $hiddenfieldssearch[] = ['name' => 'triggered', 'value' => $triggered];
         $tablecoursesamount = $triggeredcourses;
     }
-} else if ($processes) { // Display courses table with courses in a process or in state process error for this workflow.
+} else if ($processes) {
+    // Display courses table with courses in a process or in state process error for this workflow.
     $coursesinprocess = process_manager::count_processes_by_workflow($workflow->id) +
         process_manager::count_process_errors_by_workflow($workflow->id);
     if ($coursesinprocess) {
@@ -525,18 +536,21 @@ if ($stepid) { // Display courses table with courses of this step.
         $hiddenfieldssearch[] = ['name' => 'processes', 'value' => $processes];
         $tablecoursesamount = $coursesinprocess;
     }
-} else if ($backupdeletionlog) { // Display a step's entries in the backup deletions log.
+} else if ($backupdeletionlog) {
+    // Display a step's entries in the backup deletions log.
         $table = new course_backups_deletionlog_table($backupdeletionlog);
         ob_start();
         $table->out(PAGESIZE, false);
         $out = ob_get_contents();
         ob_end_clean();
-} else if ($showprocesssql && $debugprocesssql) { // Display the trigger SQL statement stored in session.
+} else if ($showprocesssql && $debugprocesssql) {
+    // Display the trigger SQL statement stored in session.
     $out = \html_writer::div(
         str_replace("}", "", str_replace("{", $CFG->prefix, $debugprocesssql)),
         "p-3"
     );
-} else if ($showtablesql && $debugtablesql) { // Display the table SQL statement stored in session.
+} else if ($showtablesql && $debugtablesql) {
+    // Display the table SQL statement stored in session.
     $out .= \html_writer::div(
         str_replace("}", "", str_replace("{", $CFG->prefix, $debugtablesql)),
         "p-3"
@@ -718,7 +732,8 @@ if (workflow_manager::is_editable($workflow->id)) {
         ['id' => 'tool_lifecycle-choose-trigger']
     );
     // Add step selection field.
-    if (!$newworkflow) { // At first select a course selection trigger, than you can select the first step.
+    if (!$newworkflow) {
+        // At first select a course selection trigger, than you can select the first step.
         if ($steptypes = step_manager::get_chooseable_step_types()) {
             $addstepselect = $OUTPUT->single_select(
                 new \moodle_url(

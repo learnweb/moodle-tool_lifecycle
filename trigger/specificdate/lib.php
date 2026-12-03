@@ -140,7 +140,8 @@ class specificdate extends base_automatic {
                 if ($timelastrunactive && $lastrun['yday'] == $today['yday'] && $lastrun['year'] == $today['year']) {
                     $nextrunoneyear = mktime(0, 0, 0, $today['mon'], $today['yday'], $today['year'] + 1);
                     $nextrun = min($nextrunoneyear, $nextrun);
-                } else { // Should run today.
+                } else {
+                    // Should run today.
                     $nextrun = $today;
                 }
             } else {

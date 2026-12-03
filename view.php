@@ -76,7 +76,8 @@ if ($bulkactions) {
     }
 } else {
     // Single edit: interaction or manual workflow.
-    if ($action !== null && $processid !== null && $stepid !== null) { // User interaction.
+    if ($action !== null && $processid !== null && $stepid !== null) {
+        // User interaction.
         require_sesskey();
         $controller->handle_interaction($action, $processid, $stepid);
         exit;

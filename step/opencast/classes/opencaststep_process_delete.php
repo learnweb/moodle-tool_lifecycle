@@ -261,8 +261,8 @@ class opencaststep_process_delete {
 
                         $message = get_string('interaction_state_info_workflow_error', 'lifecyclestep_opencast', $a);
                         return opencast::return_result(step_response::WAITING, $report, $message);
-                    } else { // Otherwise.
-                        // Trace.
+                    } else {
+                        // Otherwise trace.
                         $logtrace->print_mtrace(
                             get_string('mtrace_success_delete_workflow_started', 'lifecyclestep_opencast'),
                             '...',
