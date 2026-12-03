@@ -97,8 +97,10 @@ class process_manager {
         global $DB;
         // Detect processes of not existing courses and move them to the proc_error table.
         $processeswithoutcourse = $DB->get_fieldset_select(
-            'tool_lifecycle_process', 'id',
-            "courseid not in (SELECT id FROM {course}) ", []
+            'tool_lifecycle_process',
+            'id',
+            "courseid not in (SELECT id FROM {course}) ",
+            []
         );
         foreach ($processeswithoutcourse as $processid) {
             $process = self::get_process_by_id($processid, true);
@@ -269,10 +271,10 @@ class process_manager {
             process_rollback::event_from_process($process)->trigger();
             if (!$tosortindex = $DB->get_field(
                 'tool_lifecycle_step',
-                'rollbacktosortindex', ['workflowid' => $process->workflowid, 'sortindex' => $process->stepindex]
+                'rollbacktosortindex',
+                ['workflowid' => $process->workflowid, 'sortindex' => $process->stepindex]
                 )
-            )
-            {
+            ) {
                 $tosortindex = 0;
             }
             for ($i = $process->stepindex; $i > $tosortindex; $i--) {
