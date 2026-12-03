@@ -336,8 +336,8 @@ class process_manager {
         }
     }
 
-    // phpcs:disable PSR12.ControlStructures.ControlStructureSpacing.Indent
-
+// phpcs:disable PSR12.ControlStructures.ControlStructureSpacing.Indent
+// phpcs:disable PSR2.Methods.FunctionCallSignature.Indent
     /**
      * Defines if a course is already part of a(nother workflow's) process.
      * @param int $courseid
@@ -361,7 +361,8 @@ class process_manager {
         return $ret;
     }
 
-    // phpcs:enable PSR12.ControlStructures.ControlStructureSpacing.Indent
+// phpcs:enable PSR12.ControlStructures.ControlStructureSpacing.Indent
+// phpcs:enable PSR2.Methods.FunctionCallSignature.Indent
 
     /**
      * Callback for the course deletion observer.
@@ -487,5 +488,4 @@ class process_manager {
     }
 // phpcs:enable PSR12.ControlStructures.ControlStructureSpacing.LineIndent
 // phpcs:enable PSR2.Methods.FunctionCallSignature.Indent
-
 }
