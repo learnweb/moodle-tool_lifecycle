@@ -1,6 +1,11 @@
 CHANGELOG
 =========
 
+Unreleased
+----------
+* [FEATURE] New step "Waiting period" which holds courses for a configurable period before they proceed (#317)
+
+
 5.3.0 (2026-12-07)
 ------------------
 * Moodle 5.3 compatible version
