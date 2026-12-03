@@ -21,6 +21,7 @@
  * @copyright  2025 Thomas Niedermaier Universität Münster
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\table;
 
 use core_date;
@@ -45,7 +46,6 @@ require_once($CFG->libdir . '/tablelib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class courses_in_process_table extends \table_sql {
-
     /** @var int $workflowid Id of the workflow */
     private $workflowid;
 
@@ -77,7 +77,7 @@ class courses_in_process_table extends \table_sql {
             get_string('courseid', 'tool_lifecycle'),
             get_string('coursename', 'tool_lifecycle'),
             get_string('coursecategory', 'moodle'),
-            get_string('step', 'tool_lifecycle')."/".get_string('error'),
+            get_string('step', 'tool_lifecycle') . "/" . get_string('error'),
         ];
         $this->define_headers($headers);
 
@@ -137,8 +137,11 @@ class courses_in_process_table extends \table_sql {
      * @return string course link
      */
     public function col_coursefullname($row) {
-        $courselink = \html_writer::link(course_get_url($row->courseid),
-            format_string($row->coursefullname), ['target' => '_blank']);
+        $courselink = \html_writer::link(
+            course_get_url($row->courseid),
+            format_string($row->coursefullname),
+            ['target' => '_blank']
+        );
         return $courselink . '<br><span class="secondary-info">' . format_string($row->courseshortname) . '</span>';
     }
 
@@ -159,7 +162,8 @@ class courses_in_process_table extends \table_sql {
             return \html_writer::link(
                 new \moodle_url(urls::PROCESS_ERRORS, $params),
                 get_string('process_error', 'tool_lifecycle'),
-                ['class' => 'error']);
+                ['class' => 'error']
+            );
         } else {
             if ($row->stepname) {
                 return $row->stepname;
@@ -175,7 +179,7 @@ class courses_in_process_table extends \table_sql {
      * downloading.
      */
     public function wrap_html_finish() {
-        echo \html_writer::div(get_string('total')." ".get_string('page').": ".$this->tablerows." ".
+        echo \html_writer::div(get_string('total') . " " . get_string('page') . ": " . $this->tablerows . " " .
             get_string('courses'), 'm-3');
     }
 
@@ -184,7 +188,9 @@ class courses_in_process_table extends \table_sql {
      */
     public function print_nothing_to_display() {
         global $OUTPUT;
-        echo \html_writer::div($OUTPUT->notification(get_string('nothingtodisplay', 'moodle'), 'info'),
-            'm-3');
+        echo \html_writer::div(
+            $OUTPUT->notification(get_string('nothingtodisplay', 'moodle'), 'info'),
+            'm-3'
+        );
     }
 }

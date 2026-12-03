@@ -22,7 +22,9 @@
  * @copyright  2018 WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle;
+
 defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/generator/lib.php');
@@ -46,7 +48,6 @@ use tool_lifecycle\local\entity\workflow;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class backup_and_restore_workflow_test extends \advanced_testcase {
-
     /** @var $workflow workflow */
     private $workflow;
 
@@ -65,8 +66,13 @@ final class backup_and_restore_workflow_test extends \advanced_testcase {
         $category = $this->getDataGenerator()->create_category();
         foreach (trigger_manager::get_triggers_for_workflow($this->workflow->id) as $trigger) {
             if ($trigger->subpluginname === 'categories') {
-                settings_manager::save_setting($trigger->id, settings_type::TRIGGER, 'categories',
-                        'categories', $category->id);
+                settings_manager::save_setting(
+                    $trigger->id,
+                    settings_type::TRIGGER,
+                    'categories',
+                    'categories',
+                    $category->id
+                );
             }
         }
 

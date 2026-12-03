@@ -23,6 +23,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace lifecycletrigger_enddate;
 
 use tool_lifecycle\local\entity\trigger_subplugin;
@@ -43,7 +44,6 @@ require_once(__DIR__ . '/generator/lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class trigger_test extends \advanced_testcase {
-
     /** @var $triggerinstance trigger_subplugin Instance of the trigger. */
     private $triggerinstance;
 
@@ -66,7 +66,8 @@ final class trigger_test extends \advanced_testcase {
     public function test_young_course(): void {
 
         $course = $this->getDataGenerator()->create_course(
-                ['startdate' => time() - 200 * DAYSECS, 'enddate' => time() - 10 * DAYSECS + 10]);
+            ['startdate' => time() - 200 * DAYSECS, 'enddate' => time() - 10 * DAYSECS + 10]
+        );
 
         $recordset = $this->processor->get_course_recordset([$this->triggerinstance]);
         $found = false;
@@ -86,7 +87,8 @@ final class trigger_test extends \advanced_testcase {
     public function test_never_ending_course(): void {
 
         $course = $this->getDataGenerator()->create_course(
-            ['startdate' => time() - 200 * DAYSECS]);
+            ['startdate' => time() - 200 * DAYSECS]
+        );
 
         $recordset = $this->processor->get_course_recordset([$this->triggerinstance]);
         $found = false;

@@ -26,7 +26,6 @@ namespace lifecycletrigger_byrole;
 
 use tool_lifecycle\processor;
 
-
 defined('MOODLE_INTERNAL') || die();
 require_once(__DIR__ . '/../lib.php');
 
@@ -40,7 +39,6 @@ require_once(__DIR__ . '/../lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class lifecycletrigger_byrole_test extends \advanced_testcase {
-
     /** @var \tool_lifecycle\processor $processor Instance of the lifecycle processor */
     private $processor;
 

@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\manager;
 
 use core\exception\moodle_exception;
@@ -42,7 +43,6 @@ use tool_lifecycle\settings_type;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class workflow_manager {
-
     /**
      * Persists a workflow to the database.
      *
@@ -178,7 +178,8 @@ class workflow_manager {
         global $DB;
         $records = $DB->get_records_sql(
             'SELECT * FROM {tool_lifecycle_workflow}
-                 WHERE timeactive IS NOT NULL ORDER BY sortindex');
+                 WHERE timeactive IS NOT NULL ORDER BY sortindex'
+        );
         $result = [];
         foreach ($records as $record) {
             $result[] = workflow::from_record($record);
@@ -197,7 +198,9 @@ class workflow_manager {
         $records = $DB->get_records_sql(
             'SELECT * FROM {tool_lifecycle_workflow}
                   WHERE timeactive IS NOT NULL AND
-                  (manually IS NULL OR manually = 0) ORDER BY sortindex', []);
+                  (manually IS NULL OR manually = 0) ORDER BY sortindex',
+            []
+        );
         $result = [];
         foreach ($records as $record) {
             $result[] = workflow::from_record($record);
@@ -237,8 +240,12 @@ class workflow_manager {
         foreach ($triggers as $trigger) {
             $settings = settings_manager::get_settings($trigger->id, settings_type::TRIGGER);
             if (isset($settings['displayname'])) {
-                $tools[] = new manual_trigger_tool($trigger->id, $settings['icon'],
-                    $settings['displayname'], $settings['capability']);
+                $tools[] = new manual_trigger_tool(
+                    $trigger->id,
+                    $settings['icon'],
+                    $settings['displayname'],
+                    $settings['capability']
+                );
             }
         }
         return $tools;
@@ -257,7 +264,8 @@ class workflow_manager {
         if (!self::is_valid($workflowid)) {
             \core\notification::add(
                 get_string('invalid_workflow_cannot_be_activated', 'tool_lifecycle'),
-                \core\notification::WARNING);
+                \core\notification::WARNING
+            );
             return;
         }
         $transaction = $DB->start_delegated_transaction();
@@ -326,13 +334,14 @@ class workflow_manager {
             return; // Return, since we do not want to redirect outside to deactivated workflows.
         } else if ($action === action::WORKFLOW_DELETE) {
             // Check workflow wasn't already deleted, in case someone refreshes the page.
-            if (self::get_workflow($workflowid) &&
-                (self::is_removable($workflowid) || self::is_deprecated($workflowid))) {
+            if (
+                self::get_workflow($workflowid) &&
+                (self::is_removable($workflowid) || self::is_deprecated($workflowid))
+            ) {
                 self::remove($workflowid);
                 self::reset_has_workflow_cache();
             } else {
-                \core\notification::add(get_string('workflow_not_removeable', 'tool_lifecycle')
-                    , \core\notification::WARNING);
+                \core\notification::add(get_string('workflow_not_removeable', 'tool_lifecycle'), \core\notification::WARNING);
             }
         } else if ($action === action::WORKFLOW_DISCUSSION) {
             self::goto_workflowdiscussion($workflowid);
@@ -374,7 +383,8 @@ class workflow_manager {
         }
         $transaction = $DB->start_delegated_transaction();
 
-        $otherrecord = $DB->get_record('tool_lifecycle_workflow',
+        $otherrecord = $DB->get_record(
+            'tool_lifecycle_workflow',
             [
                 'sortindex' => $otherindex, ]
         );
@@ -501,8 +511,10 @@ class workflow_manager {
      * @throws \dml_exception
      */
     public static function is_editable($workflowid) {
-        if (self::is_active($workflowid) ||
-            self::is_deactivated($workflowid)) {
+        if (
+            self::is_active($workflowid) ||
+            self::is_deactivated($workflowid)
+        ) {
             return false;
         }
         return true;
@@ -598,9 +610,11 @@ class workflow_manager {
             if (!$lastrun) {
                 $lastrun = $task->get_last_run_time();
                 if (is_numeric($lastrun)) {
-                    $lastrun = userdate($lastrun,
-                            get_string('strftimedatetimeshort', 'langconfig'),
-                            core_date::get_user_timezone($USER))." (Task run)";
+                    $lastrun = userdate(
+                        $lastrun,
+                        get_string('strftimedatetimeshort', 'langconfig'),
+                        core_date::get_user_timezone($USER)
+                    ) . " (Task run)";
                 }
             }
             if (!$nextrun) {
@@ -612,9 +626,11 @@ class workflow_manager {
                 } else if (!is_numeric($nextrun)) {
                     $nextrun = get_string('asap', 'tool_task');
                 } else if (is_numeric($nextrun)) {
-                    $nextrun = userdate($nextrun,
+                    $nextrun = userdate(
+                        $nextrun,
                         get_string('strftimedatetimeshort', 'langconfig'),
-                        core_date::get_user_timezone($USER))." (Task scheduled)";
+                        core_date::get_user_timezone($USER)
+                    ) . " (Task scheduled)";
                 }
             }
         }
@@ -627,16 +643,20 @@ class workflow_manager {
             if (!($isactive || $isdeactivated)) {
                 $lastrun = '--';
             } else if (is_numeric($lastrun)) {
-                $lastrun = userdate($lastrun,
+                $lastrun = userdate(
+                    $lastrun,
                     get_string('strftimedatetimeshort', 'langconfig'),
-                    core_date::get_user_timezone($USER));
+                    core_date::get_user_timezone($USER)
+                );
             }
         }
         if ($nextrun) {
             if (is_numeric($nextrun)) {
-                $nextrun = userdate($nextrun,
+                $nextrun = userdate(
+                    $nextrun,
                     get_string('strftimedatetimeshort', 'langconfig'),
-                    core_date::get_user_timezone($USER));
+                    core_date::get_user_timezone($USER)
+                );
             }
         }
 
@@ -654,7 +674,7 @@ class workflow_manager {
         global $DB;
         if ($forum = get_config('tool_lifecycle', 'forum') ?? false) {
             $forumid = $DB->get_field('course_modules', 'instance', ['id' => $forum]);
-            list($discussion, $post) = lifecycle_get_workflow_discussion($workflowid, $forumid);
+            [$discussion, $post] = lifecycle_get_workflow_discussion($workflowid, $forumid);
             if ($discussion) {
                 $discussionurl = new \moodle_url('/mod/forum/discuss.php', ['d' => $discussion]);
                 redirect($discussionurl);

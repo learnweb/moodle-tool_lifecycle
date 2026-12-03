@@ -21,6 +21,7 @@
  * @copyright  2024 Michael Schink JKU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\step;
 
 use stdClass;
@@ -40,7 +41,6 @@ require_once(__DIR__ . '/../lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class deletebackup extends libbase {
-
     /**
      * Processes the course and returns a repsonse.
      * The response tells either
@@ -68,8 +68,11 @@ class deletebackup extends libbase {
 
         $filesdeleted = 0;
         // Delete course backup files older than date.
-        $results = $this->delete_backups($course->id,
-            $settings['deletebackupsolderthan'], $settings['maximumdeletionspercron']);
+        $results = $this->delete_backups(
+            $course->id,
+            $settings['deletebackupsolderthan'],
+            $settings['maximumdeletionspercron']
+        );
         foreach ($results as $result) {
             mtrace(get_string('mtracebackupdeleted', 'lifecyclestep_deletebackup', $result), $eol);
             if ($result->filedeleted == get_string('yes')) {
@@ -136,14 +139,22 @@ class deletebackup extends libbase {
      */
     public function extend_add_instance_form_definition($mform) {
         // Add input field for maximum deletions (per cron execution).
-        $mform->addElement('text', 'maximumdeletionspercron',
-            get_string('maximumdeletionspercron', 'lifecyclestep_deletebackup'), ['size' => 3]);
+        $mform->addElement(
+            'text',
+            'maximumdeletionspercron',
+            get_string('maximumdeletionspercron', 'lifecyclestep_deletebackup'),
+            ['size' => 3]
+        );
         $mform->setType('maximumdeletionspercron', PARAM_INT);
         $mform->setDefault('maximumdeletionspercron', 10);
 
         // Add input field for deleting all backups that are older than X days.
-        $mform->addElement('text', 'deletebackupsolderthan',
-            get_string('deletebackupsolderthan', 'lifecyclestep_deletebackup'), ['size' => 3]);
+        $mform->addElement(
+            'text',
+            'deletebackupsolderthan',
+            get_string('deletebackupsolderthan', 'lifecyclestep_deletebackup'),
+            ['size' => 3]
+        );
         $mform->setType('deletebackupsolderthan', PARAM_INT);
         $mform->setDefault('deletebackupsolderthan', 365);
 
@@ -164,17 +175,17 @@ class deletebackup extends libbase {
         echo("<br>Test step: <strong>deletebackup</strong> (for <u>tool lifecycle</u>)<br>");
         echo("<hr><br><strong>Show course backup records:</strong>");
         $results = $this->delete_backups((time() - 365 * 24 * 60 * 60), 10);
-        echo("<br>Course backup records: ".count($results)."<br>");
+        echo("<br>Course backup records: " . count($results) . "<br>");
         foreach ($results as $result) {
-            echo("<br>Record id: ".$result['recordid']." (deleted: ".$result['recorddeleted']."), file: "
-                .$result['backupfile']." (deleted: ".$result['filedeleted'].")");
+            echo("<br>Record id: " . $result['recordid'] . " (deleted: " . $result['recorddeleted'] . "), file: "
+                . $result['backupfile'] . " (deleted: " . $result['filedeleted'] . ")");
         }
         echo("<hr><br><strong>Show course backup files:</strong>");
         $files = $this->get_backup_files();
-        echo("<br>Course backup files: ".count($files)."<br>");
+        echo("<br>Course backup files: " . count($files) . "<br>");
         foreach ($files as $file) {
-            echo("<br>".$file['file']."&nbsp;&nbsp;(parsed: ".$file['filedate'].", created: "
-                .$file['creationdate'].", modified: ".$file['modificationdate'].")");
+            echo("<br>" . $file['file'] . "&nbsp;&nbsp;(parsed: " . $file['filedate'] . ", created: "
+                . $file['creationdate'] . ", modified: " . $file['modificationdate'] . ")");
         }
     }
 
@@ -223,26 +234,33 @@ class deletebackup extends libbase {
                          // If deletion of course backup file was unsuccessful.
                         if (!$deletedfile) {
                             // Delete course backup file with system command.
-                            exec("rm -f " . escapeshellarg("$path/$record->backupfile"),
-                                $output, $resultcode);
+                            exec(
+                                "rm -f " . escapeshellarg("$path/$record->backupfile"),
+                                $output,
+                                $resultcode
+                            );
                             if ($resultcode == 0) {
                                 $deletedfile = true;
                             }
                         }
                         // If file was deleted, delete record too.
                         if ($deletedfile) {
-                            $deletedrecord = $DB->delete_records('tool_lifecycle_backups',
-                                    ['id' => $record->id]);
+                            $deletedrecord = $DB->delete_records(
+                                'tool_lifecycle_backups',
+                                ['id' => $record->id]
+                            );
                         }
                         $counter++;
                     } else { // If file not exists, delete just record.
-                        $deletedrecord = $DB->delete_records('tool_lifecycle_backups',
-                            ['id' => $record->id]);
+                        $deletedrecord = $DB->delete_records(
+                            'tool_lifecycle_backups',
+                            ['id' => $record->id]
+                        );
                     }
                     $result = new stdClass();
                     $result->filedeleted = $deletedfile ? get_string('yes') : get_string('no');
                     $result->recorddeleted = $deletedrecord ? get_string('yes') : get_string('no');
-                    $result->backupfile = $path.'/'.$record->backupfile;
+                    $result->backupfile = $path . '/' . $record->backupfile;
                     $result->recordid = $record->id;
                     $results[] = $result;
                 }
@@ -269,7 +287,7 @@ class deletebackup extends libbase {
             // Get files of backup folder.
             $files = array_diff(scandir($path), ['.', '..']);
             // Filter files by extension.
-            $files = array_filter($files, function($file) use ($path, $extension) {
+            $files = array_filter($files, function ($file) use ($path, $extension) {
                 return is_file("$path/$file") && pathinfo($file, PATHINFO_EXTENSION) === $extension;
             });
 

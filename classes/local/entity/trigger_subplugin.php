@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\entity;
 
 /**
@@ -31,7 +32,6 @@ namespace tool_lifecycle\local\entity;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class trigger_subplugin extends subplugin {
-
     /**
      * Creates a subplugin from a db record.
      * @param object $record Data object.
@@ -52,11 +52,10 @@ class trigger_subplugin extends subplugin {
             $id = $record->id;
         }
         $instance = new self($record->instancename, $record->subpluginname, $record->workflowid, $id);
-        if (object_property_exists($record, 'sortindex') ) {
+        if (object_property_exists($record, 'sortindex')) {
             $instance->sortindex = $record->sortindex;
         }
 
         return $instance;
     }
-
 }

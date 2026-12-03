@@ -29,4 +29,3 @@ $string['dateto_help'] = 'Enter the upper limit of the time window in which the 
 $string['plugindescription'] = 'Triggers courses whose start date falls within a specific time window.';
 $string['pluginname'] = 'Start Date Trigger';
 $string['privacy:metadata'] = 'This subplugin does not store any personal data.';
-

@@ -21,6 +21,7 @@
  * @copyright  2026 Thomas Niedermaier University Münster
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\trigger;
 
 use tool_lifecycle\local\response\trigger_response;
@@ -35,7 +36,6 @@ require_once(__DIR__ . '/../lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class sitecourse extends base_automatic {
-
     /**
      * If check_course_code() returns true, code to check the given course is placed here
      * @param object $course
@@ -55,7 +55,7 @@ class sitecourse extends base_automatic {
      */
     public function get_course_recordset_where($triggerid) {
         global $DB;
-        list($insql, $inparam) = $DB->get_in_or_equal(SITEID, SQL_PARAMS_NAMED, 'param', true);
+        [$insql, $inparam] = $DB->get_in_or_equal(SITEID, SQL_PARAMS_NAMED, 'param', true);
         return ["{course}.id {$insql}", $inparam];
     }
 
@@ -74,5 +74,4 @@ class sitecourse extends base_automatic {
     public function get_icon() {
         return 'i/warning';
     }
-
 }

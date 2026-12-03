@@ -40,7 +40,6 @@ use tool_lifecycle\settings_type;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class lifecycletrigger_byrole_generator extends testing_data_generator {
-
     /**
      * Creates a trigger startdatedelay for an artificial workflow without steps.
      * @return trigger_subplugin the created startdatedelay trigger.
@@ -133,5 +132,4 @@ class lifecycletrigger_byrole_generator extends testing_data_generator {
         $data['rolefoundagain'] = $rolefoundagain;
         return $data;
     }
-
 }

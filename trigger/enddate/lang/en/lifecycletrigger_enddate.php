@@ -28,4 +28,3 @@ $string['delay_help'] = 'The trigger will be invoked if the time passed since th
 $string['plugindescription'] = 'Defines the time that has to pass after the course end date has been reached before this workflow starts.';
 $string['pluginname'] = 'End Date Trigger';
 $string['privacy:metadata'] = 'This subplugin does not store any personal data.';
-

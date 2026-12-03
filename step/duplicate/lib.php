@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\step;
 
 use stdClass;
@@ -43,7 +44,6 @@ require_once(__DIR__ . '/../lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class duplicate extends libbase {
-
     /** @var string Constant course fullname. */
     const PROC_DATA_COURSEFULLNAME = 'fullname';
     /** @var string Constant course shortname. */
@@ -73,7 +73,8 @@ class duplicate extends libbase {
                     $shortname,
                     $course->category,
                     $course->visible,
-                    []);
+                    []
+                );
             } catch (\moodle_exception $e) {
                 if ($e->errorcode === 'shortnametaken') {
                     process_data_manager::set_process_data($processid, $instanceid, self::PROC_DATA_COURSESHORTNAME, '');
@@ -171,7 +172,6 @@ class duplicate extends libbase {
         // Check for backup and restore options.
         if (!empty($params['options'])) {
             foreach ($params['options'] as $option) {
-
                 // Strict check for a correct value (allways 1 or 0, true or false).
                 $value = clean_param($option['value'], PARAM_INT);
 
@@ -211,8 +211,14 @@ class duplicate extends libbase {
 
         // Backup the course.
 
-        $bc = new \backup_controller(\backup::TYPE_1COURSE, $course->id, \backup::FORMAT_MOODLE,
-            \backup::INTERACTIVE_NO, \backup::MODE_SAMESITE, $USER->id);
+        $bc = new \backup_controller(
+            \backup::TYPE_1COURSE,
+            $course->id,
+            \backup::FORMAT_MOODLE,
+            \backup::INTERACTIVE_NO,
+            \backup::MODE_SAMESITE,
+            $USER->id
+        );
 
         foreach ($backupsettings as $name => $value) {
             if ($setting = $bc->get_plan()->get_setting($name)) {
@@ -239,8 +245,14 @@ class duplicate extends libbase {
         // Create new course.
         $newcourseid = \restore_dbops::create_new_course($params['fullname'], $params['shortname'], $params['categoryid']);
 
-        $rc = new \restore_controller($backupid, $newcourseid,
-            \backup::INTERACTIVE_NO, \backup::MODE_SAMESITE, $USER->id, \backup::TARGET_NEW_COURSE);
+        $rc = new \restore_controller(
+            $backupid,
+            $newcourseid,
+            \backup::INTERACTIVE_NO,
+            \backup::MODE_SAMESITE,
+            $USER->id,
+            \backup::TARGET_NEW_COURSE
+        );
 
         foreach ($backupsettings as $name => $value) {
             $setting = $rc->get_plan()->get_setting($name);

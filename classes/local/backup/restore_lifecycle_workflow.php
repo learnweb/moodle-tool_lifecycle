@@ -20,6 +20,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\backup;
 
 use tool_lifecycle\local\entity\step_subplugin;
@@ -43,7 +44,6 @@ require_once(__DIR__ . '/../../../locallib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class restore_lifecycle_workflow {
-
     /** @var $workflow workflow */
     private $workflow;
     /** @var $steps step_subplugin[] */
@@ -128,8 +128,10 @@ class restore_lifecycle_workflow {
             if ($tag == '#text' || $this->reader->nodeType == \XMLReader::END_ELEMENT) {
                 continue;
             }
-            if ((!$tag == 'step' && !$tag == 'trigger' && !$tag == 'setting')
-                || !$this->reader->hasAttributes) {
+            if (
+                (!$tag == 'step' && !$tag == 'trigger' && !$tag == 'setting')
+                || !$this->reader->hasAttributes
+            ) {
                 $this->errors[] = get_string('restore_subplugins_not_found', 'tool_lifecycle');
             }
             switch ($tag) {
@@ -185,8 +187,11 @@ class restore_lifecycle_workflow {
         $installedtrigger = \core_component::get_plugin_list('lifecycletrigger');
         foreach ($this->trigger as $trigger) {
             if (!array_key_exists($trigger->subpluginname, $installedtrigger)) {
-                $this->errors[] = get_string('restore_trigger_does_not_exist',
-                    'tool_lifecycle', $trigger->subpluginname);
+                $this->errors[] = get_string(
+                    'restore_trigger_does_not_exist',
+                    'tool_lifecycle',
+                    $trigger->subpluginname
+                );
             }
             if ($trigger->subpluginname == 'customfieldsemester') {
                 if (lifecycle_is_plugin_installed('semester', 'customfield') === false) {
@@ -224,8 +229,8 @@ class restore_lifecycle_workflow {
                 }
             }
             $errors = array_map(
-                    fn($x) => get_string('restore_error_in_step', 'tool_lifecycle', $step->instancename) . $x,
-                    $steplib->ensure_validity($filteredsettings)
+                fn($x) => get_string('restore_error_in_step', 'tool_lifecycle', $step->instancename) . $x,
+                $steplib->ensure_validity($filteredsettings)
             );
             $this->errors = array_merge($this->errors, $errors);
         }
@@ -239,8 +244,8 @@ class restore_lifecycle_workflow {
                 }
             }
             $errors = array_map(
-                    fn($x) => get_string('restore_error_in_trigger', 'tool_lifecycle', $trigger->instancename) . $x,
-                    $triggerlib->ensure_validity($filteredsettings)
+                fn($x) => get_string('restore_error_in_trigger', 'tool_lifecycle', $trigger->instancename) . $x,
+                $triggerlib->ensure_validity($filteredsettings)
             );
             $this->errors = array_merge($this->errors, $errors);
         }
@@ -252,7 +257,7 @@ class restore_lifecycle_workflow {
      */
     private function persist() {
         workflow_manager::insert_or_update($this->workflow);
-        usort($this->steps, function($a, $b) {
+        usort($this->steps, function ($a, $b) {
             return $a->sortindex - $b->sortindex;
         });
         foreach ($this->steps as $step) {
@@ -261,14 +266,21 @@ class restore_lifecycle_workflow {
             $step->id = null;
             step_manager::insert_or_update($step);
             foreach ($this->settings as $setting) {
-                if ($setting->type == settings_type::STEP &&
-                    $setting->pluginid == $stepid) {
-                    settings_manager::save_setting($step->id, settings_type::STEP, $step->subpluginname,
-                        $setting->name, $setting->value);
+                if (
+                    $setting->type == settings_type::STEP &&
+                    $setting->pluginid == $stepid
+                ) {
+                    settings_manager::save_setting(
+                        $step->id,
+                        settings_type::STEP,
+                        $step->subpluginname,
+                        $setting->name,
+                        $setting->value
+                    );
                 }
             }
         }
-        usort($this->trigger, function($a, $b) {
+        usort($this->trigger, function ($a, $b) {
             return $a->sortindex - $b->sortindex;
         });
         foreach ($this->trigger as $trigger) {
@@ -277,10 +289,17 @@ class restore_lifecycle_workflow {
             $trigger->id = null;
             trigger_manager::insert_or_update($trigger);
             foreach ($this->settings as $setting) {
-                if ($setting->type == settings_type::TRIGGER &&
-                    $setting->pluginid == $triggerid) {
-                    settings_manager::save_setting($trigger->id, settings_type::TRIGGER, $trigger->subpluginname,
-                        $setting->name, $setting->value);
+                if (
+                    $setting->type == settings_type::TRIGGER &&
+                    $setting->pluginid == $triggerid
+                ) {
+                    settings_manager::save_setting(
+                        $trigger->id,
+                        settings_type::TRIGGER,
+                        $trigger->subpluginname,
+                        $setting->name,
+                        $setting->value
+                    );
                 }
             }
         }

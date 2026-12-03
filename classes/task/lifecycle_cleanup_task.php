@@ -22,6 +22,7 @@
  * @copyright  2026 Thomas Niedermaier University Münster
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\task;
 
 use core\task\scheduled_task;
@@ -37,7 +38,6 @@ use tool_lifecycle\local\manager\process_manager;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class lifecycle_cleanup_task extends scheduled_task {
-
     /**
      * Get a descriptive name for this task (shown to admins).
      *
@@ -85,7 +85,7 @@ class lifecycle_cleanup_task extends scheduled_task {
         $path = get_config('tool_lifecycle', 'backup_path');
         // Check if backup path exists.
         if (is_dir($path)) {
-            $result = new stdClass;
+            $result = new stdClass();
             foreach ($records as $record) {
                 $deletedfile = false;
                 $deletedrecord = false;
@@ -98,8 +98,11 @@ class lifecycle_cleanup_task extends scheduled_task {
                     // If deletion of course backup file was unsuccessful.
                     if (!$deletedfile) {
                         // Delete course backup file with system command.
-                        exec("rm -f " . escapeshellarg("$path/$record->backupfile"),
-                            $output, $resultcode);
+                        exec(
+                            "rm -f " . escapeshellarg("$path/$record->backupfile"),
+                            $output,
+                            $resultcode
+                        );
                         if ($resultcode == 0) {
                             $deletedfile = true;
                         }
@@ -113,7 +116,7 @@ class lifecycle_cleanup_task extends scheduled_task {
                 }
                 $result->filedeleted = $deletedfile ? get_string('yes') : get_string('no');
                 $result->recorddeleted = $deletedrecord ? get_string('yes') : get_string('no');
-                $result->backupfile = $path.'/'.$record->backupfile;
+                $result->backupfile = $path . '/' . $record->backupfile;
                 $result->recordid = $record->id;
                 mtrace(get_string('mtracebackupdeleted', 'lifecyclestep_deletebackup', $result));
             }

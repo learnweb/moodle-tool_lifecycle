@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\response;
 
 /**
@@ -31,7 +32,6 @@ namespace tool_lifecycle\local\response;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class step_response {
-
     /** @var string Proceed the workflow to the next step. */
     const PROCEED = 'proceed';
     /** @var string The step is still processing the course and probably waiting for some interaction. */
@@ -70,7 +70,4 @@ class step_response {
     public static function rollback() {
         return new step_response(self::ROLLBACK);
     }
-
-
-
 }

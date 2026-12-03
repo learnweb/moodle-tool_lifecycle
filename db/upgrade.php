@@ -60,7 +60,6 @@ function xmldb_tool_lifecycle_upgrade($oldversion) {
     $dbman = $DB->get_manager();
 
     if ($oldversion < 2017081101) {
-
         // Create table tool_lifecycle_workflow.
         $table = new xmldb_table('tool_lifecycle_workflow');
         $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null, null);
@@ -148,7 +147,6 @@ function xmldb_tool_lifecycle_upgrade($oldversion) {
     }
 
     if ($oldversion < 2018021300) {
-
         // Define field sortindex to be added to tool_lifecycle_workflow.
         $table = new xmldb_table('tool_lifecycle_workflow');
         $field = new xmldb_field('sortindex', XMLDB_TYPE_INTEGER, '3', null, null, null, null, 'timeactive');
@@ -163,7 +161,6 @@ function xmldb_tool_lifecycle_upgrade($oldversion) {
     }
 
     if ($oldversion < 2018021301) {
-
         // Define field type to be added to tool_lifecycle_settings.
         $table = new xmldb_table('tool_lifecycle_settings');
         $field = new xmldb_field('type', XMLDB_TYPE_CHAR, '7', null, XMLDB_NOTNULL, null, null, 'instanceid');
@@ -180,7 +177,6 @@ function xmldb_tool_lifecycle_upgrade($oldversion) {
     }
 
     if ($oldversion < 2018021302) {
-
         // Define field workflowid to be added to tool_lifecycle_trigger.
         $table = new xmldb_table('tool_lifecycle_trigger');
         $field = new xmldb_field('workflowid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null, 'subpluginname');
@@ -238,7 +234,6 @@ function xmldb_tool_lifecycle_upgrade($oldversion) {
     }
 
     if ($oldversion < 2018022001) {
-
         // Define field manual to be added to tool_lifecycle_workflow.
         $table = new xmldb_table('tool_lifecycle_workflow');
         $field = new xmldb_field('manual', XMLDB_TYPE_INTEGER, '1', null, null, null, null, 'sortindex');
@@ -253,7 +248,6 @@ function xmldb_tool_lifecycle_upgrade($oldversion) {
     }
 
     if ($oldversion < 2018022002) {
-
         // Define field manual to be added to tool_lifecycle_workflow.
         $table = new xmldb_table('tool_lifecycle_procdata');
         $field = new xmldb_field('key', XMLDB_TYPE_CHAR, '50', null, XMLDB_NOTNULL, null, null, 'subpluginname');
@@ -280,7 +274,6 @@ function xmldb_tool_lifecycle_upgrade($oldversion) {
     }
 
     if ($oldversion < 2018022101) {
-
         // Define key courseid_fk (foreign) to be dropped form tool_lifecycle_process.
         $table = new xmldb_table('tool_lifecycle_process');
         $key = new xmldb_key('courseid_fk', XMLDB_KEY_FOREIGN, ['courseid'], 'course', ['id']);
@@ -299,7 +292,6 @@ function xmldb_tool_lifecycle_upgrade($oldversion) {
     }
 
     if ($oldversion < 2018022102) {
-
         // Define field displaytitle to be added to tool_lifecycle_workflow.
         $table = new xmldb_table('tool_lifecycle_workflow');
         $field = new xmldb_field('displaytitle', XMLDB_TYPE_CHAR, '255', null, null, null, null, 'manual');
@@ -314,7 +306,6 @@ function xmldb_tool_lifecycle_upgrade($oldversion) {
     }
 
     if ($oldversion < 2018101000) {
-
         // Define field sortindex to be added to tool_lifecycle_trigger.
         $table = new xmldb_table('tool_lifecycle_trigger');
         $field = new xmldb_field('sortindex', XMLDB_TYPE_INTEGER, '5', null, XMLDB_NOTNULL, null, 1, 'workflowid');
@@ -343,7 +334,6 @@ function xmldb_tool_lifecycle_upgrade($oldversion) {
     }
 
     if ($oldversion < 2019053100) {
-
         // Define field active to be dropped from tool_lifecycle_workflow.
         $table = new xmldb_table('tool_lifecycle_workflow');
         $field = new xmldb_field('active');
@@ -358,7 +348,6 @@ function xmldb_tool_lifecycle_upgrade($oldversion) {
     }
 
     if ($oldversion < 2019082200) {
-
         $duration = get_config(null, 'lifecycle_duration');
 
         // Define field rollbackdelay to be added to tool_lifecycle_workflow.
@@ -440,7 +429,6 @@ function xmldb_tool_lifecycle_upgrade($oldversion) {
     }
 
     if ($oldversion < 2019082300) {
-
         $duration = get_config(null, 'lifecycle_duration');
 
         unset_config('lifecycle_duration');
@@ -466,7 +454,6 @@ function xmldb_tool_lifecycle_upgrade($oldversion) {
     }
 
     if ($oldversion < 2021112300) {
-
         // Define table tool_lifecycle_proc_error to be created.
         $table = new xmldb_table('tool_lifecycle_proc_error');
 
@@ -497,16 +484,13 @@ function xmldb_tool_lifecycle_upgrade($oldversion) {
     }
 
     if ($oldversion < 2024042300) {
-
         tool_lifecycle_fix_workflow_sortindex();
 
         // Lifecycle savepoint reached.
         upgrade_plugin_savepoint(true, 2024042300, 'tool', 'lifecycle');
-
     }
 
     if ($oldversion < 2025050405) {
-
         // Define field manual to be renamed to manually in table tool_lifecycle_workflow.
         $table = new xmldb_table('tool_lifecycle_workflow');
         $field = new xmldb_field('manual', XMLDB_TYPE_INTEGER, '1', null, null, null, null, 'sortindex');
@@ -611,7 +595,6 @@ function xmldb_tool_lifecycle_upgrade($oldversion) {
         }
 
         upgrade_plugin_savepoint(true, 2025050405, 'tool', 'lifecycle');
-
     }
 
     if ($oldversion < 2025102302) {
@@ -638,11 +621,9 @@ function xmldb_tool_lifecycle_upgrade($oldversion) {
         }
 
         upgrade_plugin_savepoint(true, 2025102302, 'tool', 'lifecycle');
-
     }
 
     if ($oldversion < 2026012001) {
-
         // Define field step to be added to tool_lifecycle_backups.
         $table = new xmldb_table('tool_lifecycle_backups');
         $field = new xmldb_field('step', XMLDB_TYPE_INTEGER, '20', null, null, null, null, 'backupcreated');
@@ -666,7 +647,6 @@ function xmldb_tool_lifecycle_upgrade($oldversion) {
     }
 
     if ($oldversion < 2026012003) {
-
         $sql = "SELECT s.instanceid
                 FROM {tool_lifecycle_settings} s
                 WHERE s.type = 'step' AND (s.name = 'maximumdeletionspercron' OR s.name = 'maximumbackupspercron')
@@ -677,7 +657,8 @@ function xmldb_tool_lifecycle_upgrade($oldversion) {
         foreach ($instances as $instanceid) {
             $step = step_manager::get_step_instance($instanceid);
             $lib = lib_manager::get_step_lib($step->subpluginname);
-            $record = $DB->get_record('tool_lifecycle_settings',
+            $record = $DB->get_record(
+                'tool_lifecycle_settings',
                 array_merge($params, ['instanceid' => $instanceid])
             );
             if ($record) {
@@ -702,7 +683,6 @@ function xmldb_tool_lifecycle_upgrade($oldversion) {
     }
 
     if ($oldversion < 2026060101) {
-
         // Rename step opencast table.
         if ($dbman->table_exists('lifecyclestep_opencast_process_status')) {
             $oldtable = new xmldb_table('lifecyclestep_opencast_process_status');

@@ -26,4 +26,3 @@ $string['deletecourse_maximumdeletionspercron'] = 'Maximum number of courses del
 $string['plugindescription'] = 'Initiates the deletion of the triggered courses.';
 $string['pluginname'] = 'Delete Course Step';
 $string['privacy:metadata'] = 'This subplugin does not store any personal data.';
-

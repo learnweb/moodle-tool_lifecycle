@@ -29,7 +29,6 @@ use tool_lifecycle\tabs;
 
 // Check for the moodle/site:config permission.
 if ($hassiteconfig) {
-
     $settings = new admin_settingpage('lifecycle', get_string('pluginname', 'tool_lifecycle'));
 
     $tabrow = tabs::get_tabrow();
@@ -37,57 +36,80 @@ if ($hassiteconfig) {
     $tabsoutput = print_tabs($tabs, 'settings', null, null, true);
 
     // Main config page.
-    $settings->add(new admin_setting_heading('lifecycle_settings_heading',
-        '', $tabsoutput));
+    $settings->add(new admin_setting_heading(
+        'lifecycle_settings_heading',
+        '',
+        $tabsoutput
+    ));
 
-    $settings->add(new admin_setting_configduration('tool_lifecycle/duration',
+    $settings->add(new admin_setting_configduration(
+        'tool_lifecycle/duration',
         get_string('config_delay_duration', 'tool_lifecycle'),
         get_string('config_delay_duration_desc', 'tool_lifecycle'),
-        183 * 24 * 60 * 60)); // Dafault value is 180 days.
+        183 * 24 * 60 * 60
+    )); // Dafault value is 180 days.
 
-    $settings->add(new admin_setting_configdirectory('tool_lifecycle/backup_path',
+    $settings->add(new admin_setting_configdirectory(
+        'tool_lifecycle/backup_path',
         get_string('config_backup_path', 'tool_lifecycle'),
         get_string('config_backup_path_desc', 'tool_lifecycle'),
-        $CFG->dataroot . DIRECTORY_SEPARATOR . 'lifecycle_backups'));
+        $CFG->dataroot . DIRECTORY_SEPARATOR . 'lifecycle_backups'
+    ));
 
-    $settingenablehierachy = new admin_setting_configcheckbox('tool_lifecycle/enablecategoryhierachy',
+    $settingenablehierachy = new admin_setting_configcheckbox(
+        'tool_lifecycle/enablecategoryhierachy',
         get_string('config_enablecategoryhierachy', 'tool_lifecycle'),
         get_string('config_enablecategoryhierachy_desc', 'tool_lifecycle'),
-        false);
+        false
+    );
     $settings->add($settingenablehierachy);
 
-    $coursehierachysetting = new admin_setting_configtext('tool_lifecycle/coursecategorydepth',
+    $coursehierachysetting = new admin_setting_configtext(
+        'tool_lifecycle/coursecategorydepth',
         get_string('config_coursecategorydepth', 'tool_lifecycle'),
         get_string('config_coursecategorydepth_desc', 'tool_lifecycle'),
-        0, PARAM_INT);
+        0,
+        PARAM_INT
+    );
     $coursehierachysetting->add_dependent_on('tool_lifecycle/enablecategoryhierachy');
     $settings->add($coursehierachysetting);
     $settings->hide_if('tool_lifecycle/coursecategorydepth', 'tool_lifecycle/enablecategoryhierachy', 'notchecked');
-    $settings->add(new admin_setting_configcheckbox('tool_lifecycle/logreceivedmails',
+    $settings->add(new admin_setting_configcheckbox(
+        'tool_lifecycle/logreceivedmails',
         get_string('config_logreceivedmails', 'tool_lifecycle'),
         get_string('config_logreceivedmails_desc', 'tool_lifecycle'),
-        0));
+        0
+    ));
 
     $admins = get_admins();
     $candidates = [];
     $candidates[0] = get_string('none');
     foreach ($admins as $admin) {
-        $candidates[$admin->id] = $admin->firstname.' '.$admin->lastname.' ('.$admin->email.')';
+        $candidates[$admin->id] = $admin->firstname . ' ' . $admin->lastname . ' (' . $admin->email . ')';
     }
-    $settings->add(new admin_setting_configmultiselect('tool_lifecycle/adminapproveuserstonotify',
+    $settings->add(new admin_setting_configmultiselect(
+        'tool_lifecycle/adminapproveuserstonotify',
         get_string('config_adminapproveuserstonotify', 'tool_lifecycle'),
         get_string('config_adminapproveuserstonotify_desc', 'tool_lifecycle'),
-        [2], $candidates));
+        [2],
+        $candidates
+    ));
 
-    $settings->add(new admin_setting_configtext('tool_lifecycle/deletebackupsafterdays',
+    $settings->add(new admin_setting_configtext(
+        'tool_lifecycle/deletebackupsafterdays',
         get_string('config_deletebackupsafterdays', 'tool_lifecycle'),
         get_string('config_deletebackupsafterdays_desc', 'tool_lifecycle'),
-        365, PARAM_INT));
+        365,
+        PARAM_INT
+    ));
 
-    $settings->add(new admin_setting_configtext('tool_lifecycle/forum',
+    $settings->add(new admin_setting_configtext(
+        'tool_lifecycle/forum',
         get_string('config_forum', 'tool_lifecycle'),
         get_string('config_forum_desc', 'tool_lifecycle'),
-        null, PARAM_INT));
+        null,
+        PARAM_INT
+    ));
 
     $ADMIN->add('courses', $settings);
 }

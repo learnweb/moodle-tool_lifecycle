@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU Nina Herrmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\trigger;
 
 use tool_lifecycle\local\manager\settings_manager;
@@ -34,7 +35,6 @@ require_once(__DIR__ . '/../lib.php');
  * Class for processing courses if or if not roles are missing.
  */
 class byrole extends base_automatic {
-
     /**
      * Extends the where clause by a statement which selects all entries of the byrole table,
      * which reached a specific age. That means they are longer than the max delay time without a responsible person.
@@ -91,14 +91,18 @@ class byrole extends base_automatic {
      */
     private function update_courses($triggerid) {
         global $DB;
-        $coursesintable = $DB->get_records('lifecycletrigger_byrole',
-            ['triggerid' => $triggerid], '', 'courseid');
+        $coursesintable = $DB->get_records(
+            'lifecycletrigger_byrole',
+            ['triggerid' => $triggerid],
+            '',
+            'courseid'
+        );
 
-        $coursesintable = array_map(function($elem) {
+        $coursesintable = array_map(function ($elem) {
             return $elem->courseid;
         }, $coursesintable);
 
-        list($insql, $inparams) = $DB->get_in_or_equal($this->get_roles($triggerid), SQL_PARAMS_NAMED);
+        [$insql, $inparams] = $DB->get_in_or_equal($this->get_roles($triggerid), SQL_PARAMS_NAMED);
 
         if (isset(settings_manager::get_settings($triggerid, settings_type::TRIGGER)['invert'])) {
             $invert = settings_manager::get_settings($triggerid, settings_type::TRIGGER)['invert'] && true;
@@ -118,7 +122,7 @@ class byrole extends base_automatic {
             )";
         $courseswithoutteacher = $DB->get_records_sql($sql, $inparams);
 
-        $courseswithoutteacher = array_map(function($elem) {
+        $courseswithoutteacher = array_map(function ($elem) {
             return $elem->id;
         }, $courseswithoutteacher);
 
@@ -140,13 +144,15 @@ class byrole extends base_automatic {
 
         $deletecourses = array_diff($coursesintable, $courseswithoutteacher);
 
-        list($insqltrigger, $inparamstrigger) = $DB->get_in_or_equal($triggerid, SQL_PARAMS_NAMED);
+        [$insqltrigger, $inparamstrigger] = $DB->get_in_or_equal($triggerid, SQL_PARAMS_NAMED);
         if (!empty($deletecourses)) {
-            list($insqlcourseids, $inparamscourseids) = $DB->get_in_or_equal($deletecourses, SQL_PARAMS_NAMED);
+            [$insqlcourseids, $inparamscourseids] = $DB->get_in_or_equal($deletecourses, SQL_PARAMS_NAMED);
 
-            $DB->delete_records_select('lifecycletrigger_byrole',
+            $DB->delete_records_select(
+                'lifecycletrigger_byrole',
                 "courseid {$insqlcourseids} AND triggerid {$insqltrigger}",
-                array_merge($inparamscourseids, $inparamstrigger));
+                array_merge($inparamscourseids, $inparamstrigger)
+            );
         }
     }
 
@@ -188,15 +194,23 @@ class byrole extends base_automatic {
         $options = [
             'multiple' => true,
         ];
-        $mform->addElement('autocomplete', 'roles',
+        $mform->addElement(
+            'autocomplete',
+            'roles',
             get_string('responsibleroles', 'lifecycletrigger_byrole'),
-            $rolenames, $options);
+            $rolenames,
+            $options
+        );
         $mform->addHelpButton('roles', 'responsibleroles', 'lifecycletrigger_byrole');
         $mform->setType('roles', PARAM_SEQUENCE);
         $mform->addRule('roles', 'Test', 'required');
 
-        $mform->addElement('advcheckbox', 'invert', get_string('invert', 'lifecycletrigger_byrole'),
-            get_string('invert_help', 'lifecycletrigger_byrole'));
+        $mform->addElement(
+            'advcheckbox',
+            'invert',
+            get_string('invert', 'lifecycletrigger_byrole'),
+            get_string('invert_help', 'lifecycletrigger_byrole')
+        );
         $mform->setType('invert', PARAM_BOOL);
 
         $elementname = 'delay';

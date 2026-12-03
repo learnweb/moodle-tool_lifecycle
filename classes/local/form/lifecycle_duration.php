@@ -51,5 +51,4 @@ class lifecycle_duration extends \MoodleQuickForm_duration {
         $units = $additionalunits + $durationunits;
         return $units;
     }
-
 }

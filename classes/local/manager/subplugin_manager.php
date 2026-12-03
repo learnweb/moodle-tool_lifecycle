@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\manager;
 
 /**
@@ -31,7 +32,6 @@ namespace tool_lifecycle\local\manager;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class subplugin_manager {
-
     /**
      * Determines if there exists a subplugin for the given name and type
      * @param string $subpluginname Name of the subplugin.
@@ -48,5 +48,4 @@ abstract class subplugin_manager {
         }
         return false;
     }
-
 }

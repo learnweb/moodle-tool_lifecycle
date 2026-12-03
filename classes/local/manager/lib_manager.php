@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\manager;
 
 use tool_lifecycle\step\libbase;
@@ -36,7 +37,6 @@ use tool_lifecycle\trigger\base_manual;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class lib_manager {
-
     /**
      * Gets the trigger class of a subplugin lib.
      * @param string $subpluginname name of the subplugin
@@ -104,7 +104,7 @@ class lib_manager {
         if (!array_key_exists($subpluginname, $triggerlist)) {
             return null;
         }
-        $filename = $triggerlist[$subpluginname].'/'.$libsubtype.'lib.php';
+        $filename = $triggerlist[$subpluginname] . '/' . $libsubtype . 'lib.php';
         if (file_exists($filename)) {
             require_once($filename);
             $extendedclass = "tool_lifecycle\\$subplugintype\\$libsubtype$subpluginname";

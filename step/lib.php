@@ -22,6 +22,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\step;
 
 use stdClass;
@@ -40,7 +41,6 @@ defined('MOODLE_INTERNAL') || die();
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class libbase {
-
     /**
      * Step is stopped and will not be executed.
      *
@@ -105,7 +105,6 @@ abstract class libbase {
      * @param mixed $course to be rolled back.
      */
     public function rollback_course($processid, $instanceid, $course) {
-
     }
 
     /**
@@ -129,7 +128,6 @@ abstract class libbase {
      * @param mixed $oldvalue the old value
      */
     public function on_setting_changed($settingname, $newvalue, $oldvalue) {
-
     }
 
     /**
@@ -200,7 +198,6 @@ abstract class libbase {
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class instance_setting {
-
     /** @var string name of the setting*/
     public $name;
 
@@ -221,5 +218,4 @@ class instance_setting {
         $this->paramtype = $paramtype;
         $this->editable = $editable;
     }
-
 }

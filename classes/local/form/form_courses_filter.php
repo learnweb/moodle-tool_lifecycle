@@ -21,6 +21,7 @@
  * @copyright  2021 Justus Dieckmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\form;
 
 use DateTime;
@@ -37,7 +38,6 @@ require_once($CFG->libdir . '/formslib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class form_courses_filter extends \moodleform {
-
     /**
      * Defines forms elements
      */
@@ -71,11 +71,13 @@ class form_courses_filter extends \moodleform {
 
         // Edited from $this->add_action_buttons to allow custom cancel text.
         $buttonarray = [];
-        $buttonarray[] = &$mform->createElement('submit', 'submitbutton',
-            get_string('apply', 'tool_lifecycle'));
+        $buttonarray[] = &$mform->createElement(
+            'submit',
+            'submitbutton',
+            get_string('apply', 'tool_lifecycle')
+        );
         $buttonarray[] = &$mform->createElement('cancel', 'cancel', get_string('reset'));
         $mform->addGroup($buttonarray, 'buttonar', '', [' '], false);
         $mform->closeHeaderBefore('buttonar');
     }
-
 }

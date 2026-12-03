@@ -21,6 +21,7 @@
  * @copyright  2020 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace lifecycletrigger_customfielddelay;
 
 use tool_lifecycle\local\entity\trigger_subplugin;
@@ -41,7 +42,6 @@ require_once(__DIR__ . '/generator/lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class trigger_test extends \advanced_testcase {
-
     /** @var $triggerinstance trigger_subplugin Instance of the trigger. */
     private $triggerinstance;
 
@@ -72,7 +72,8 @@ final class trigger_test extends \advanced_testcase {
         self::getDataGenerator()->create_custom_field($customfield);
 
         $this->triggerinstance = \tool_lifecycle_trigger_customfielddelay_generator::create_trigger_with_workflow(
-            $customfield['shortname']);
+            $customfield['shortname']
+        );
     }
 
 

@@ -27,6 +27,7 @@ namespace tool_lifecycle\step;
 use stdClass;
 use tool_lifecycle\local\manager\process_data_manager;
 use tool_lifecycle\local\response\step_response;
+
 use function update_course;
 
 defined('MOODLE_INTERNAL') || die();
@@ -41,7 +42,6 @@ require_once(__DIR__ . '/../lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class makeinvisible extends libbase {
-
     /**
      * Stores old visibility and hides course
      *

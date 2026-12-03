@@ -31,4 +31,3 @@ $string['pluginname'] = 'Kurs-Duplizieren-Schritt';
 $string['privacy:metadata'] = 'Dieses Subplugin speichert keine persönlichen Daten.';
 $string['status_message_duplication'] = 'Duplizierter Kurs wird bald verfügbar sein.';
 $string['status_message_form'] = 'Zusätzliche Informationen benötigt';
-

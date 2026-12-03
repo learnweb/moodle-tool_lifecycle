@@ -29,4 +29,3 @@ $string['dateto_help'] = 'Geben Sie hier die obere Grenze des Zeitfensters an, i
 $string['plugindescription'] = 'Trigger des Lifecycle-Tools, der Kurse auslöst, deren Beginn-Datum sich innerhalb eines bestimmten Zeitfensters befindet.';
 $string['pluginname'] = 'Beginndatum - Trigger';
 $string['privacy:metadata'] = 'Dieses Subplugin speichert keine persönlichen Daten.';
-

@@ -33,6 +33,3 @@ $string['mtracebackupdeleted'] = 'Backup id {$a->recordid}. DB-record succesfull
 $string['plugindescription'] = 'Delete lifecycle backup files within a workflow.';
 $string['pluginname'] = 'Delete Backup Step';
 $string['privacy:metadata'] = 'This subplugin does not store any personal data.';
-
-
-

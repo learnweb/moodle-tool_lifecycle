@@ -22,6 +22,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\entity;
 
 /**
@@ -33,7 +34,6 @@ namespace tool_lifecycle\local\entity;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class workflow {
-
     /** @var int $id Id of the workflow. */
     public $id;
 
@@ -101,10 +101,24 @@ class workflow {
      * @param int $triggeredperday How many courses to be triggered at max per day.
      * @param int $andor conjunction or disjunction when combining triggers.
      */
-    private function __construct($id, $title, $timeactive, $timedeactive, $sortindex, $manual, $displaytitle,
-                                 $description, $rollbackdelay, $finishdelay, $delayforallworkflows,
-                                 $includedelayedcourses, $includesitecourse, $triggeredpercron, $triggeredperday,
-                                 $andor) {
+    private function __construct(
+        $id,
+        $title,
+        $timeactive,
+        $timedeactive,
+        $sortindex,
+        $manual,
+        $displaytitle,
+        $description,
+        $rollbackdelay,
+        $finishdelay,
+        $delayforallworkflows,
+        $includedelayedcourses,
+        $includesitecourse,
+        $triggeredpercron,
+        $triggeredperday,
+        $andor
+    ) {
         $this->id = $id;
         $this->title = $title;
         $this->timeactive = $timeactive;
@@ -212,11 +226,25 @@ class workflow {
             $andor = $record->andor;
         }
 
-        $instance = new self($id, $record->title, $timeactive, $timedeactive, $sortindex, $manual, $displaytitle,
-            $description, $rollbackdelay, $finishdelay, $delayforallworkflows, $includedelayedcourses,
-            $includesitecourse, $triggeredpercron, $triggeredperday, $andor);
+        $instance = new self(
+            $id,
+            $record->title,
+            $timeactive,
+            $timedeactive,
+            $sortindex,
+            $manual,
+            $displaytitle,
+            $description,
+            $rollbackdelay,
+            $finishdelay,
+            $delayforallworkflows,
+            $includedelayedcourses,
+            $includesitecourse,
+            $triggeredpercron,
+            $triggeredperday,
+            $andor
+        );
 
         return $instance;
     }
-
 }

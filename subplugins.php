@@ -42,14 +42,17 @@ $PAGE->set_pagelayout('admin');
 
 $renderer = $PAGE->get_renderer('tool_lifecycle');
 
-$heading = get_string('pluginname', 'tool_lifecycle')." / ".get_string('subplugins', 'tool_lifecycle');
+$heading = get_string('pluginname', 'tool_lifecycle') . " / " . get_string('subplugins', 'tool_lifecycle');
 $PAGE->set_heading($SITE->fullname);
 echo $renderer->header($heading);
 $tabrow = tabs::get_tabrow();
 $renderer->tabs($tabrow, 'subplugins');
 
-echo html_writer::link('https://github.com/learnweb/moodle-tool_lifecycle/wiki/List-of-Installed-Subplugins',
-    get_string('documentationlink', 'tool_lifecycle'), ['target' => '_blank']);
+echo html_writer::link(
+    'https://github.com/learnweb/moodle-tool_lifecycle/wiki/List-of-Installed-Subplugins',
+    get_string('documentationlink', 'tool_lifecycle'),
+    ['target' => '_blank']
+);
 
 $triggers = core_component::get_plugin_list('lifecycletrigger');
 if ($triggers) {
@@ -58,30 +61,36 @@ if ($triggers) {
         $lib = lib_manager::get_trigger_lib($trigger);
         $triggericon = $lib->get_icon();
         echo $OUTPUT->pix_icon($triggericon, $trigger, 'moodle', ['class' => 'mr-1']);
-        echo html_writer::div(get_string('pluginname', 'lifecycletrigger_' . $trigger),
-            "font-weight-bold d-inline-block");
+        echo html_writer::div(
+            get_string('pluginname', 'lifecycletrigger_' . $trigger),
+            "font-weight-bold d-inline-block"
+        );
         try {
             $plugindescription = get_string('plugindescription', 'lifecycletrigger_' . $trigger);
         } catch (Exception $e) {
             $plugindescription = "";
         }
         if ($plugindescription) {
-            echo html_writer::start_div().$plugindescription;
+            echo html_writer::start_div() . $plugindescription;
             if ($trigger == 'customfieldsemester') {
                 if (lifecycle_is_plugin_installed('semester', 'customfield') === false) {
                     $a = new \stdClass();
                     $a->lifecyclesubplugin = $trigger;
                     $a->plugin = "customfieldsemester";
-                    echo \html_writer::span(get_string('plugindependencynotmet', 'tool_lifecycle', $a),
-                        'text-danger ml-1');
+                    echo \html_writer::span(
+                        get_string('plugindependencynotmet', 'tool_lifecycle', $a),
+                        'text-danger ml-1'
+                    );
                 }
             } else if ($trigger == 'opencast') {
                 if (lifecycle_is_plugin_installed('opencast', 'tool') === false) {
                     $a = new \stdClass();
                     $a->lifecyclesubplugin = get_string('trigger', 'tool_lifecycle') . ' ' . 'opencast';
                     $a->plugin = "tool_opencast";
-                    echo \html_writer::span(get_string('plugindependencynotmet', 'tool_lifecycle', $a),
-                        'text-danger ml-1');
+                    echo \html_writer::span(
+                        get_string('plugindependencynotmet', 'tool_lifecycle', $a),
+                        'text-danger ml-1'
+                    );
                 }
             }
             echo html_writer::end_div();
@@ -98,8 +107,10 @@ if ($steps) {
         $lib = lib_manager::get_step_lib($step);
         $stepicon = $lib->get_icon();
         echo $OUTPUT->pix_icon($stepicon, $step, 'moodle', ['class' => 'mr-1']);
-        echo html_writer::div(get_string('pluginname', 'lifecyclestep_' . $step),
-            "font-weight-bold d-inline-block");
+        echo html_writer::div(
+            get_string('pluginname', 'lifecyclestep_' . $step),
+            "font-weight-bold d-inline-block"
+        );
         try {
             $plugindescription = get_string('plugindescription', 'lifecyclestep_' . $step);
         } catch (Exception $e) {
@@ -112,8 +123,10 @@ if ($steps) {
                     $a = new \stdClass();
                     $a->lifecyclesubplugin = get_string('step', 'tool_lifecycle') . ' ' . 'opencast';
                     $a->plugin = "tool_opencast";
-                    echo \html_writer::span(get_string('plugindependencynotmet', 'tool_lifecycle', $a),
-                        'text-danger ml-1');
+                    echo \html_writer::span(
+                        get_string('plugindependencynotmet', 'tool_lifecycle', $a),
+                        'text-danger ml-1'
+                    );
                 }
             }
         }

@@ -22,6 +22,7 @@
  * @copyright  2018 Tobias Reischmann, Jan Dageforde WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle;
 
 use tool_lifecycle\action;
@@ -96,8 +97,12 @@ final class manual_trigger_tools_test extends \advanced_testcase {
         $this->assertCount(1, $tools);
         $this->assertContainsOnly(manual_trigger_tool::class, $tools);
         $trigger = trigger_manager::get_triggers_for_workflow($this->workflow2->id)[0];
-        $tool = new manual_trigger_tool($trigger->id, self::MANUAL_TRIGGER2_ICON,
-            self::MANUAL_TRIGGER2_DISPLAYNAME, self::MANUAL_TRIGGER2_CAPABILITY);
+        $tool = new manual_trigger_tool(
+            $trigger->id,
+            self::MANUAL_TRIGGER2_ICON,
+            self::MANUAL_TRIGGER2_DISPLAYNAME,
+            self::MANUAL_TRIGGER2_CAPABILITY
+        );
         $this->assertEquals($tool, $tools[0]);
     }
 
@@ -112,15 +117,22 @@ final class manual_trigger_tools_test extends \advanced_testcase {
         $this->assertCount(2, $tools);
         $this->assertContainsOnly(\tool_lifecycle\local\data\manual_trigger_tool::class, $tools);
         $trigger = trigger_manager::get_triggers_for_workflow($this->workflow1->id)[0];
-        $expectedtool = new manual_trigger_tool($trigger->id, self::MANUAL_TRIGGER1_ICON,
-            self::MANUAL_TRIGGER1_DISPLAYNAME, self::MANUAL_TRIGGER1_CAPABILITY);
+        $expectedtool = new manual_trigger_tool(
+            $trigger->id,
+            self::MANUAL_TRIGGER1_ICON,
+            self::MANUAL_TRIGGER1_DISPLAYNAME,
+            self::MANUAL_TRIGGER1_CAPABILITY
+        );
         $this->assert_tool_exist($expectedtool, $tools);
 
         $trigger = trigger_manager::get_triggers_for_workflow($this->workflow2->id)[0];
-        $expectedtool = new manual_trigger_tool($trigger->id, self::MANUAL_TRIGGER2_ICON,
-            self::MANUAL_TRIGGER2_DISPLAYNAME, self::MANUAL_TRIGGER2_CAPABILITY);
+        $expectedtool = new manual_trigger_tool(
+            $trigger->id,
+            self::MANUAL_TRIGGER2_ICON,
+            self::MANUAL_TRIGGER2_DISPLAYNAME,
+            self::MANUAL_TRIGGER2_CAPABILITY
+        );
         $this->assert_tool_exist($expectedtool, $tools);
-
     }
 
     /**
@@ -144,5 +156,4 @@ final class manual_trigger_tools_test extends \advanced_testcase {
         }
         $this->assertTrue($found);
     }
-
 }

@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\table;
 
 use tool_lifecycle\local\manager\process_manager;
@@ -41,7 +42,6 @@ require_once(__DIR__ . '/../../../lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class active_manual_workflows_table extends active_workflows_table {
-
     /**
      * Constructor for active_manual_workflows_table.
      * @param int $uniqueid Unique id of this table.
@@ -51,11 +51,15 @@ class active_manual_workflows_table extends active_workflows_table {
     public function __construct($uniqueid) {
         parent::__construct($uniqueid);
         global $PAGE, $DB;
-        list($sqlwheremanual, $paramsmanual) = $DB->get_in_or_equal(true);
+        [$sqlwheremanual, $paramsmanual] = $DB->get_in_or_equal(true);
         $sqlwhere = 'timeactive IS NOT NULL AND manually ' . $sqlwheremanual;
         $params[1] = $paramsmanual[0];
-        $this->set_sql("id, title, displaytitle, timeactive", '{tool_lifecycle_workflow}',
-            $sqlwhere, $params);
+        $this->set_sql(
+            "id, title, displaytitle, timeactive",
+            '{tool_lifecycle_workflow}',
+            $sqlwhere,
+            $params
+        );
         $this->define_baseurl($PAGE->url);
         $this->pageable(false);
         $this->init();
@@ -77,5 +81,4 @@ class active_manual_workflows_table extends active_workflows_table {
         $this->sortable(false, 'title');
         $this->setup();
     }
-
 }

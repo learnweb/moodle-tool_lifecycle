@@ -20,6 +20,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle;
 
 /**
@@ -29,7 +30,6 @@ namespace tool_lifecycle;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class action {
-
     /** @var string Moving a trigger one position up. */
     const UP_TRIGGER = 'up_trigger';
     /** @var string Moving a trigger one position down. */

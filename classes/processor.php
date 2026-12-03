@@ -55,7 +55,6 @@ require_once(__DIR__ . '/../locallib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class processor {
-
     /**
      * Processes the trigger plugins for all relevant courses.
      * @param int $wfid Id of the current workflow
@@ -78,15 +77,13 @@ class processor {
         // Print debug message if this is not a behat test.
         if (!$automatictest) {
             if (!$wfid) {
-                mtrace(get_string ('active_automatic_workflows_heading', 'tool_lifecycle').
-                    ": ".count($activeworkflows), $eol);
+                mtrace(get_string('active_automatic_workflows_heading', 'tool_lifecycle') .
+                    ": " . count($activeworkflows), $eol);
             }
-
         }
 
         // Walk through the active workflows.
         foreach ($activeworkflows as $workflow) {
-
             if ($wfid && $wfid != $workflow->id) {
                 continue;
             }
@@ -98,9 +95,11 @@ class processor {
 
             // Print debug message if this is not a behat test.
             if (!$automatictest) {
-                mtrace('Calling triggers for workflow "' . $workflow->title . '" '.
+                mtrace(
+                    'Calling triggers for workflow "' . $workflow->title . '" ' .
                     userdate(time(), get_string('strftimedatetimeaccurate'), core_date::get_user_timezone($USER)),
-                    $eol);
+                    $eol
+                );
             }
 
             // Get workflow triggers and settings.
@@ -113,7 +112,7 @@ class processor {
                             $a = new \stdClass();
                             $a->lifecyclesubplugin = $trigger->subpluginname;
                             $a->plugin = "customfieldsemester";
-                            mtrace(get_string('workflownotvalid', 'tool_lifecycle')." ".
+                            mtrace(get_string('workflownotvalid', 'tool_lifecycle') . " " .
                                 get_string('plugindependencynotmet', 'tool_lifecycle', $a), $eol);
                         }
                         continue 2;
@@ -202,9 +201,11 @@ class processor {
 
         /* Fix 'delete & backup (other) course aftwerwards' error, which is created by moodle core issue
            MDL-65228 (https://tracker.moodle.org/browse/MDL-65228) */
-        if (is_object($CFG) && property_exists($CFG, "forced_plugin_settings")
+        if (
+            is_object($CFG) && property_exists($CFG, "forced_plugin_settings")
             && is_array($CFG->forced_plugin_settings) && array_key_exists("backup", $CFG->forced_plugin_settings)
-            && !is_array($CFG->forced_plugin_settings["backup"])) {
+            && !is_array($CFG->forced_plugin_settings["backup"])
+        ) {
             $CFG->forced_plugin_settings["backup"] = [];
         }
 
@@ -230,14 +231,16 @@ class processor {
 
         foreach (process_manager::get_processes($wfid) as $process) {
             while (true) {
-
                 $course = get_course($process->courseid);
 
                 if ($process->stepindex == 0) {
                     if (!process_manager::proceed_process($process)) {
                         // Happens for a workflow with no step.
-                        delayed_courses_manager::set_course_delayed_for_workflow($course->id,
-                            false, $process->workflowid);
+                        delayed_courses_manager::set_course_delayed_for_workflow(
+                            $course->id,
+                            false,
+                            $process->workflowid
+                        );
                         break;
                     }
                 }
@@ -276,31 +279,36 @@ class processor {
                     break;
                 } else if ($result == step_response::proceed()) {
                     if (!process_manager::proceed_process($process)) {
-                        delayed_courses_manager::set_course_delayed_for_workflow($course->id,
-                            false, $process->workflowid);
+                        delayed_courses_manager::set_course_delayed_for_workflow(
+                            $course->id,
+                            false,
+                            $process->workflowid
+                        );
                     }
                     if ($run) {
                         mtrace("Course processed: $course->id - Result: Proceed", $eol);
                     }
                     break;
                 } else if ($result == step_response::rollback()) {
-                    delayed_courses_manager::set_course_delayed_for_workflow($course->id,
-                        true, $process->workflowid);
+                    delayed_courses_manager::set_course_delayed_for_workflow(
+                        $course->id,
+                        true,
+                        $process->workflowid
+                    );
                     process_manager::rollback_process($process);
                     if ($run) {
                         mtrace("Course processed: $course->id - Result: Rollback", $eol);
                     }
                     break;
                 } else {
-                    throw new \moodle_exception('Return code \''. var_dump($result) . '\' is not allowed!');
+                    throw new \moodle_exception('Return code \'' . var_dump($result) . '\' is not allowed!');
                 }
             }
         }
         if (!$automatictest) {
             mtrace("   $coursesprocessed courses processed.", $eol);
-            mtrace("   $coursesprocesserrors ".get_string('errors', 'search').".", $eol);
+            mtrace("   $coursesprocesserrors " . get_string('errors', 'search') . ".", $eol);
         }
-
     }
 
     /**
@@ -432,7 +440,7 @@ class processor {
         }
         $debugsql = $sql;
         foreach ($whereparams as $key => $value) {
-            $debugsql = str_replace(":".$key, $value, $debugsql);
+            $debugsql = str_replace(":" . $key, $value, $debugsql);
         }
         $SESSION->debugprocesssql = $debugsql;
 
@@ -466,7 +474,7 @@ class processor {
         }
 
         // Now get all the courses triggered by this trigger.
-        $sql = 'SELECT c.id from {course} c WHERE '. $where;
+        $sql = 'SELECT c.id from {course} c WHERE ' . $where;
         $triggercoursesall = $DB->get_fieldset_sql($sql, $whereparams);
 
         // Get number of delayed courses which would be triggered by this trigger.
@@ -474,8 +482,10 @@ class processor {
         if ($workflow->includedelayedcourses) {
             $delayed = [];
         } else {
-            $delayed = array_merge(delayed_courses_manager::get_delayed_courses_for_workflow($workflow->id),
-                delayed_courses_manager::get_globally_delayed_courses());
+            $delayed = array_merge(
+                delayed_courses_manager::get_delayed_courses_for_workflow($workflow->id),
+                delayed_courses_manager::get_globally_delayed_courses()
+            );
         }
         $delayedcourses = count(array_intersect($triggercoursesall, $delayed));
 
@@ -491,7 +501,7 @@ class processor {
             $whereparams = array_merge($whereparams, $inparams);
         }
 
-        $sql = 'SELECT count(c.id) from {course} c WHERE '. $where;
+        $sql = 'SELECT count(c.id) from {course} c WHERE ' . $where;
         try {
             $triggercourses = $DB->count_records_sql($sql, $whereparams);
         } catch (\Exception $e) {
@@ -536,8 +546,10 @@ class processor {
         // Exclude delayed courses and sitecourse according to the workflow settings.
         $excludesitecourse = $workflow->includesitecourse ? [] : [1];
         if (!$workflow->includedelayedcourses) {
-            $delayedcourses = array_merge(delayed_courses_manager::get_delayed_courses_for_workflow($workflow->id),
-                delayed_courses_manager::get_globally_delayed_courses());
+            $delayedcourses = array_merge(
+                delayed_courses_manager::get_delayed_courses_for_workflow($workflow->id),
+                delayed_courses_manager::get_globally_delayed_courses()
+            );
         }
         $excludedcourses = array_merge($excludesitecourse, $delayedcourses);
 
@@ -611,7 +623,8 @@ class processor {
                     // Delayed: Courses in current selection, which are delayed.
                     if ($lib->check_course_code()) {
                         [$triggercourses, $newcourses, $delayed] = $this->get_triggercourses_forcounting_check_course(
-                            $trigger);
+                            $trigger
+                        );
                     } else {
                         [$triggercourses, $newcourses, $delayed] = $this->get_triggercourses_forcounting($trigger);
                     }
@@ -633,14 +646,18 @@ class processor {
                     $autotriggers[] = $trigger;
                 } else if ($obj->response == trigger_response::triggertime()) {
                     if ($nextrun = $lib->get_next_run_time($trigger->id)) {
-                        $obj->nextrun = userdate($nextrun,
+                        $obj->nextrun = userdate(
+                            $nextrun,
                             get_string('strftimedatetimeshort', 'langconfig'),
-                            core_date::get_user_timezone($USER));
+                            core_date::get_user_timezone($USER)
+                        );
                     }
                     if ($lastrun = $settings['timelastrun'] ?? 0) {
-                        $obj->lastrun = userdate($lastrun,
+                        $obj->lastrun = userdate(
+                            $lastrun,
                             get_string('strftimedatetimeshort', 'langconfig'),
-                                core_date::get_user_timezone($USER));
+                            core_date::get_user_timezone($USER)
+                        );
                     }
                     $obj->sql = "---";
                     $autotriggers[] = $trigger;
@@ -737,5 +754,4 @@ class processor {
         $amounts['all'] = $all;
         return $amounts;
     }
-
 }

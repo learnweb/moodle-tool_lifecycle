@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\table;
 
 use core_date;
@@ -42,7 +43,6 @@ require_once($CFG->libdir . '/tablelib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class interaction_table extends \table_sql {
-
     /**
      * In case a specific course category should be shown, all course categories are fetched once ...
      * ... to find the suitable category later.
@@ -134,7 +134,7 @@ abstract class interaction_table extends \table_sql {
      * @return string category name
      * @throws \dml_exception
      */
-    public function col_category($row): String {
+    public function col_category($row): string {
         $categorydepth = get_config('tool_lifecycle', 'enablecategoryhierachy');
         if ($categorydepth == false) {
             $categoryname = $row->category;

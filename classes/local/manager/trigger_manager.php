@@ -22,6 +22,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\manager;
 
 use tool_lifecycle\action;
@@ -40,7 +41,6 @@ require_once(__DIR__ . '/../../../locallib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class trigger_manager extends subplugin_manager {
-
     /**
      * Creates a preset workflow for the trigger subplugin.
      * @param string $subpluginname Name of the trigger subplugin.
@@ -50,7 +50,8 @@ class trigger_manager extends subplugin_manager {
      */
     public static function register_workflow($subpluginname) {
         $workflow = workflow_manager::create_workflow(
-            get_string('pluginname', 'lifecycletrigger_' . $subpluginname));
+            get_string('pluginname', 'lifecycletrigger_' . $subpluginname)
+        );
         $record = new \stdClass();
         $record->subpluginname = $subpluginname;
         $record->instancename = get_string('pluginname', 'lifecycletrigger_' . $subpluginname);
@@ -185,9 +186,11 @@ class trigger_manager extends subplugin_manager {
     private static function remove_from_sortindex(&$toberemoved) {
         global $DB;
         if (isset($toberemoved->sortindex)) {
-            $subplugins = $DB->get_records_select('tool_lifecycle_trigger',
+            $subplugins = $DB->get_records_select(
+                'tool_lifecycle_trigger',
                 'workflowid = :workflowid AND sortindex > :sortindex',
-                ['workflowid' => $toberemoved->workflowid, 'sortindex' => $toberemoved->sortindex]);
+                ['workflowid' => $toberemoved->workflowid, 'sortindex' => $toberemoved->sortindex]
+            );
             foreach ($subplugins as $record) {
                 $subplugin = trigger_subplugin::from_record($record);
                 $subplugin->sortindex--;
@@ -222,7 +225,8 @@ class trigger_manager extends subplugin_manager {
         }
         $transaction = $DB->start_delegated_transaction();
 
-        $otherrecord = $DB->get_record('tool_lifecycle_trigger',
+        $otherrecord = $DB->get_record(
+            'tool_lifecycle_trigger',
             [
                 'sortindex' => $otherindex,
                 'workflowid' => $trigger->workflowid, ]
@@ -297,7 +301,7 @@ class trigger_manager extends subplugin_manager {
     public static function handle_action($action, $subpluginid, $workflowid) {
         require_sesskey();
         $trigger = self::get_instance($subpluginid);
-        if ($trigger && $trigger->workflowid == $workflowid ) {
+        if ($trigger && $trigger->workflowid == $workflowid) {
             if (!workflow_manager::is_active($workflowid)) {
                 if ($action === action::UP_TRIGGER) {
                     self::change_sortindex($subpluginid, true);
@@ -309,8 +313,10 @@ class trigger_manager extends subplugin_manager {
                     self::remove($subpluginid);
                 }
             } else {
-                \core\notification::add(get_string('active_workflow_not_changeable', 'tool_lifecycle'),
-                    \core\notification::WARNING);
+                \core\notification::add(
+                    get_string('active_workflow_not_changeable', 'tool_lifecycle'),
+                    \core\notification::WARNING
+                );
             }
         }
     }
@@ -323,7 +329,8 @@ class trigger_manager extends subplugin_manager {
      */
     public static function count_triggers_of_workflow($workflowid) {
         global $DB;
-        return $DB->count_records('tool_lifecycle_trigger',
+        return $DB->count_records(
+            'tool_lifecycle_trigger',
             ['workflowid' => $workflowid]
         );
     }
@@ -361,7 +368,6 @@ class trigger_manager extends subplugin_manager {
             self::insert_or_update($trigger);
             settings_manager::save_settings($trigger->id, settings_type::TRIGGER, $trigger->subpluginname, $settings);
         }
-
     }
 
     /**

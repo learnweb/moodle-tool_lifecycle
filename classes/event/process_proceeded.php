@@ -21,6 +21,7 @@
  * @copyright  2019 Justus Dieckmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\event;
 
 use context_course;
@@ -43,7 +44,6 @@ use tool_lifecycle\local\entity\process;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class process_proceeded extends \core\event\base {
-
     /**
      * Creates an event with a process.
      *

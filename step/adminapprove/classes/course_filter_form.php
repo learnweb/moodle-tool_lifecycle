@@ -33,7 +33,6 @@ require_once($CFG->libdir . '/formslib.php');
  * A Form to filter courses.
  */
 class course_filter_form extends \moodleform {
-
     /**
      * All Elements of the form.
      * @return void

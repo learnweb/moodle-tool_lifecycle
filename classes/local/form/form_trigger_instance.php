@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\form;
 
 use tool_lifecycle\action;
@@ -41,7 +42,6 @@ require_once($CFG->libdir . '/formslib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class form_trigger_instance extends \moodleform {
-
     /**
      * @var trigger_subplugin
      */
@@ -119,8 +119,11 @@ class form_trigger_instance extends \moodleform {
 
         $elementname = 'instancename';
         if ($this->workflowid && !workflow_manager::is_editable($this->workflowid)) {
-            $mform->addElement('static', $elementname,
-                get_string('trigger_instancename', 'tool_lifecycle'));
+            $mform->addElement(
+                'static',
+                $elementname,
+                get_string('trigger_instancename', 'tool_lifecycle')
+            );
             $mform->setType($elementname, PARAM_TEXT);
         } else {
             $mform->addElement('text', $elementname, get_string('trigger_instancename', 'tool_lifecycle'));
@@ -131,8 +134,11 @@ class form_trigger_instance extends \moodleform {
         }
 
         $elementname = 'subpluginnamestatic';
-        $mform->addElement('static', $elementname,
-            get_string('trigger_subpluginname', 'tool_lifecycle'));
+        $mform->addElement(
+            'static',
+            $elementname,
+            get_string('trigger_subpluginname', 'tool_lifecycle')
+        );
         $mform->setType($elementname, PARAM_TEXT);
 
         $elementname = 'subpluginname';
@@ -141,8 +147,11 @@ class form_trigger_instance extends \moodleform {
 
         // Insert the subplugin specific settings.
         if (isset($this->lib) && !empty($this->lib->instance_settings())) {
-            $mform->addElement('header', 'triggertype_settings_header',
-                get_string('triggertype_settings_header', 'tool_lifecycle'));
+            $mform->addElement(
+                'header',
+                'triggertype_settings_header',
+                get_string('triggertype_settings_header', 'tool_lifecycle')
+            );
             $this->lib->extend_add_instance_form_definition($mform);
         }
 
@@ -173,8 +182,10 @@ class form_trigger_instance extends \moodleform {
             $mform->setDefault('id', $this->trigger->id);
             $mform->setDefault('instancename', $this->trigger->instancename);
         }
-        $mform->setDefault('subpluginnamestatic',
-            get_string('pluginname', 'lifecycletrigger_' . $this->subpluginname));
+        $mform->setDefault(
+            'subpluginnamestatic',
+            get_string('pluginname', 'lifecycletrigger_' . $this->subpluginname)
+        );
         $mform->setDefault('subpluginname', $this->subpluginname);
 
         // Setting the default values for the local trigger settings.
@@ -220,5 +231,4 @@ class form_trigger_instance extends \moodleform {
 
         return $error;
     }
-
 }

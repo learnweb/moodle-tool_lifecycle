@@ -23,6 +23,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\step;
 
 use core_user;
@@ -41,7 +42,6 @@ use tool_lifecycle\local\response\step_interactive_response;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class interactionlibbase {
-
     /**
      * Returns the capability a user has to have to make decisions for a specific course.
      * @return string capability string.

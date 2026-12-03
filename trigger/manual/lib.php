@@ -21,6 +21,7 @@
  * @copyright  2018 WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\trigger;
 
 defined('MOODLE_INTERNAL') || die();
@@ -33,7 +34,6 @@ require_once(__DIR__ . '/../lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class manual extends base_manual {
-
     /**
      * The return value should be equivalent with the name of the subplugin folder.
      * @return string technical name of the subplugin
@@ -48,9 +48,9 @@ class manual extends base_manual {
      */
     public function instance_settings() {
         return [
-            new instance_setting('icon',  PARAM_SAFEPATH, true),
-            new instance_setting('displayname',  PARAM_TEXT, true),
-            new instance_setting('capability',  PARAM_CAPABILITY, true),
+            new instance_setting('icon', PARAM_SAFEPATH, true),
+            new instance_setting('displayname', PARAM_TEXT, true),
+            new instance_setting('capability', PARAM_CAPABILITY, true),
         ];
     }
 
@@ -63,7 +63,9 @@ class manual extends base_manual {
     public function extend_add_instance_form_definition($mform) {
         $elementname = 'icon';
         $mform->addElement(
-            'text', $elementname, get_string('setting_icon', 'lifecycletrigger_manual')
+            'text',
+            $elementname,
+            get_string('setting_icon', 'lifecycletrigger_manual')
         );
         $mform->addHelpButton($elementname, 'setting_icon', 'lifecycletrigger_manual');
         $mform->setType($elementname, PARAM_SAFEPATH);
@@ -72,7 +74,9 @@ class manual extends base_manual {
 
         $elementname = 'displayname';
         $mform->addElement(
-            'text', $elementname, get_string('setting_displayname', 'lifecycletrigger_manual')
+            'text',
+            $elementname,
+            get_string('setting_displayname', 'lifecycletrigger_manual')
         );
         $mform->addHelpButton($elementname, 'setting_displayname', 'lifecycletrigger_manual');
         $mform->setType($elementname, PARAM_TEXT);
@@ -86,7 +90,9 @@ class manual extends base_manual {
             $capabilitynames[$cap['name']] = $cap['name'];
         }
         $mform->addElement(
-            'autocomplete', $elementname, get_string('setting_capability', 'lifecycletrigger_manual'),
+            'autocomplete',
+            $elementname,
+            get_string('setting_capability', 'lifecycletrigger_manual'),
             $capabilitynames
         );
         $mform->addHelpButton($elementname, 'setting_capability', 'lifecycletrigger_manual');

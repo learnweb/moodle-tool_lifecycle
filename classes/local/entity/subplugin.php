@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\entity;
 
 /**
@@ -31,7 +32,6 @@ namespace tool_lifecycle\local\entity;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class subplugin {
-
     /** @var int $id Id of subplugin */
     public $id;
 
@@ -61,5 +61,4 @@ abstract class subplugin {
         $this->workflowid = $workflowid;
         $this->id = $id;
     }
-
 }

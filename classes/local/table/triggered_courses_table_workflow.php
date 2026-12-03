@@ -21,6 +21,7 @@
  * @copyright  2025 Thomas Niedermaier Universität Münster
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\table;
 
 use core\exception\moodle_exception;
@@ -48,7 +49,6 @@ require_once($CFG->libdir . '/tablelib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class triggered_courses_table_workflow extends \table_sql {
-
     /** @var string $type of the courses list: triggeredworkflow, delayed, used, processes */
     private $type;
 
@@ -161,9 +161,9 @@ class triggered_courses_table_workflow extends \table_sql {
             }
         }
 
-        $debugsql = "SELECT ".$fields." FROM ".$from." WHERE ".$where;
+        $debugsql = "SELECT " . $fields . " FROM " . $from . " WHERE " . $where;
         foreach ($inparams as $key => $value) {
-            $debugsql = str_replace(":".$key, $value, $debugsql);
+            $debugsql = str_replace(":" . $key, $value, $debugsql);
         }
         $SESSION->debugtablesql = $debugsql;
 
@@ -231,8 +231,11 @@ class triggered_courses_table_workflow extends \table_sql {
      * @return string course link
      */
     public function col_coursefullname($row) {
-        $courselink = \html_writer::link(course_get_url($row->courseid),
-            format_string($row->coursefullname), ['target' => '_blank']);
+        $courselink = \html_writer::link(
+            course_get_url($row->courseid),
+            format_string($row->coursefullname),
+            ['target' => '_blank']
+        );
         return $courselink . '<br><span class="secondary-info">' . format_string($row->courseshortname) . '</span>';
     }
 
@@ -247,8 +250,11 @@ class triggered_courses_table_workflow extends \table_sql {
         $delay = delayed_courses_manager::get_course_delayed($row->courseid);
         $delaywf = delayed_courses_manager::get_course_delayed_workflow($row->courseid, $this->workflowid);
         if ($delay || $delaywf) {
-            return userdate(max($delay, $delaywf), get_string('strftimedatetime', 'core_langconfig'),
-                core_date::get_user_timezone($USER));
+            return userdate(
+                max($delay, $delaywf),
+                get_string('strftimedatetime', 'core_langconfig'),
+                core_date::get_user_timezone($USER)
+            );
         }
         return "-";
     }
@@ -266,16 +272,20 @@ class triggered_courses_table_workflow extends \table_sql {
         $out = "";
         if ($row->hasotherwfprocess) {
             $this->otherwf++;
-            $out .= \html_writer::div(get_string('alreadyinprocessotherworkflow', 'tool_lifecycle'),
-                'text-warning');
+            $out .= \html_writer::div(
+                get_string('alreadyinprocessotherworkflow', 'tool_lifecycle'),
+                'text-warning'
+            );
         }
         if ($row->delaycourse && $row->delaycourse > time()) {
             $this->delayed++;
             $out .= \html_writer::div(get_string('delayed', 'tool_lifecycle'), 'text-info');
         }
         if (($row->status ?? false) && !($row->status == trigger_response::trigger())) {
-            $out .= \html_writer::div(get_string('excludedbycoursecode', 'tool_lifecycle'),
-                'text-warning');
+            $out .= \html_writer::div(
+                get_string('excludedbycoursecode', 'tool_lifecycle'),
+                'text-warning'
+            );
         }
         if (!$out) {
             $this->triggered++;
@@ -288,7 +298,7 @@ class triggered_courses_table_workflow extends \table_sql {
                     'wf' => $this->workflowid,
                 ];
                 $button = new \single_button(new \moodle_url($PAGE->url, $params), get_string('select'));
-                $out .= "&nbsp;". $OUTPUT->render($button);
+                $out .= "&nbsp;" . $OUTPUT->render($button);
             }
         }
 
@@ -312,7 +322,8 @@ class triggered_courses_table_workflow extends \table_sql {
             return \html_writer::link(
                 new \moodle_url(urls::PROCESS_ERRORS, $params),
                 get_string('process_error', 'tool_lifecycle'),
-                ['class' => 'error']);
+                ['class' => 'error']
+            );
         } else {
             return get_string('step', 'tool_lifecycle');
         }
@@ -349,13 +360,18 @@ class triggered_courses_table_workflow extends \table_sql {
         $a->tablerows = $this->tablerows;
         $cont = get_string('numbersotherwfordelayed', 'tool_lifecycle', $a);
         if ($this->checkcoursecode) {
-            $cont .= " / ".$this->excludedbycheckcourse." ".
+            $cont .= " / " . $this->excludedbycheckcourse . " " .
                 get_string('excludedbycoursecode', 'tool_lifecycle');
         }
         echo \html_writer::div($cont, 'm-3');
-        echo \html_writer::div("&nbsp;&nbsp;&nbsp;".\html_writer::link(new \moodle_url(urls::WORKFLOW_DETAILS,
-                ["wf" => $this->workflowid, "showtablesql" => "1", "showdetails" => "1"]),
-                "&nbsp;&nbsp;&nbsp;", ["class" => "text-muted fs-6 text-decoration-none"]));
+        echo \html_writer::div("&nbsp;&nbsp;&nbsp;" . \html_writer::link(
+            new \moodle_url(
+                urls::WORKFLOW_DETAILS,
+                ["wf" => $this->workflowid, "showtablesql" => "1", "showdetails" => "1"]
+            ),
+            "&nbsp;&nbsp;&nbsp;",
+            ["class" => "text-muted fs-6 text-decoration-none"]
+        ));
     }
 
     /**
@@ -363,10 +379,17 @@ class triggered_courses_table_workflow extends \table_sql {
      */
     public function print_nothing_to_display() {
         global $OUTPUT;
-        echo \html_writer::div($OUTPUT->notification(get_string('nothingtodisplay', 'moodle'), 'info'),
-            'm-3');
-        echo \html_writer::div("&nbsp;&nbsp;&nbsp;".\html_writer::link(new \moodle_url(urls::WORKFLOW_DETAILS,
-                ["wf" => $this->workflowid, "showtablesql" => "1", "showdetails" => "1"]),
-                "&nbsp;&nbsp;&nbsp;", ["class" => "text-muted fs-6 text-decoration-none"]));
+        echo \html_writer::div(
+            $OUTPUT->notification(get_string('nothingtodisplay', 'moodle'), 'info'),
+            'm-3'
+        );
+        echo \html_writer::div("&nbsp;&nbsp;&nbsp;" . \html_writer::link(
+            new \moodle_url(
+                urls::WORKFLOW_DETAILS,
+                ["wf" => $this->workflowid, "showtablesql" => "1", "showdetails" => "1"]
+            ),
+            "&nbsp;&nbsp;&nbsp;",
+            ["class" => "text-muted fs-6 text-decoration-none"]
+        ));
     }
 }

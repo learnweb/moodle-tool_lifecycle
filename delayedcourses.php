@@ -42,7 +42,6 @@ $PAGE->set_context($syscontext);
 // Action handling (delete, bulk-delete).
 $action = optional_param('action', null, PARAM_ALPHANUMEXT);
 if ($action) {
-
     require_sesskey();
 
     if ($action == 'delete') {
@@ -133,7 +132,7 @@ $PAGE->set_pagelayout('admin');
 
 $renderer = $PAGE->get_renderer('tool_lifecycle');
 
-$heading = get_string('pluginname', 'tool_lifecycle')." / ".get_string('delayed_courses_header', 'tool_lifecycle');
+$heading = get_string('pluginname', 'tool_lifecycle') . " / " . get_string('delayed_courses_header', 'tool_lifecycle');
 $PAGE->set_heading($SITE->fullname);
 echo $renderer->header($heading);
 $tabparams = new stdClass();
@@ -183,8 +182,10 @@ if ($delayedcourses > 0) {
     if ($data) {
         $params = array_merge($params, (array) $data);
     }
-    $button = new single_button(new moodle_url($PAGE->url, $params),
-        get_string('delete_all_delays', 'tool_lifecycle'));
+    $button = new single_button(
+        new moodle_url($PAGE->url, $params),
+        get_string('delete_all_delays', 'tool_lifecycle')
+    );
     $button->add_confirm_action(get_string('delete_all_confirmation_text', 'tool_lifecycle'));
     echo $OUTPUT->render($button);
     $classnotnull = 'badge badge-primary badge-pill ml-1';
@@ -196,7 +197,7 @@ if ($delayedcourses > 0) {
 $table->out(100, false);
 
 if ($table->totalrows) {
-    echo \html_writer::div($table->totalrows." ".get_string('courses'), 'mt-3');
+    echo \html_writer::div($table->totalrows . " " . get_string('courses'), 'mt-3');
 }
 
 echo $OUTPUT->footer();

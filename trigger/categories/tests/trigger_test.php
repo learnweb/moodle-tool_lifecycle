@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace lifecycletrigger_categories;
 
 use tool_lifecycle\local\entity\trigger_subplugin;
@@ -42,7 +43,6 @@ require_once(__DIR__ . '/generator/lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class trigger_test extends \advanced_testcase {
-
     /** @var trigger_subplugin $excludetrigger Trigger instance that excludes a category. */
     private $excludetrigger;
     /** @var trigger_subplugin $includetrigger Trigger instance that includes a category. */

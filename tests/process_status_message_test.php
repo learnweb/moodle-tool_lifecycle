@@ -22,7 +22,9 @@
  * @copyright  2018 Tamara Gunkel, Jan Dageforde WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle;
+
 use tool_lifecycle\action;
 use tool_lifecycle\local\entity\workflow;
 use tool_lifecycle\local\manager\workflow_manager;
@@ -71,7 +73,6 @@ final class process_status_message_test extends \advanced_testcase {
         $this->generator->create_step("instance1", "createbackup", $this->workflow->id);
         $this->generator->create_step("instance2", "email", $this->workflow->id);
         workflow_manager::handle_action(action::WORKFLOW_ACTIVATE, $this->workflow->id);
-
     }
 
     /**

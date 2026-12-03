@@ -30,7 +30,6 @@ use tool_lifecycle\local\manager\backup_manager;
  * Task for adhoc backups of courses.
  */
 class course_backup_task extends \core\task\adhoc_task {
-
     /**
      * Run the adhoc task and preform the backup.
      */

@@ -21,6 +21,7 @@
  * @copyright   2025 Thomas Niedermaier University Münster
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\trigger;
 
 use tool_lifecycle\local\manager\settings_manager;
@@ -39,7 +40,6 @@ require_once(__DIR__ . '/../../../../../mod/lti/locallib.php');
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class opencast extends base_automatic {
-
     /**
      * If check_course_code() returns true, code to check the given course is placed here
      * @param object $course
@@ -143,8 +143,11 @@ class opencast extends base_automatic {
      */
     public function extend_add_instance_form_definition($mform) {
 
-        $mform->addElement('advcheckbox', 'activity',
-            get_string('activity', 'lifecycletrigger_opencast'));
+        $mform->addElement(
+            'advcheckbox',
+            'activity',
+            get_string('activity', 'lifecycletrigger_opencast')
+        );
         $mform->setType('activity', PARAM_BOOL);
         $mform->addHelpButton('activity', 'activity', 'lifecycletrigger_opencast');
 
@@ -154,8 +157,11 @@ class opencast extends base_automatic {
             $ltis[$key] = s($type->name) . " (" . s($type->baseurl) . ")";
         }
         if ($ltis) {
-            $mform->addElement('advcheckbox', 'lti',
-                get_string('lti', 'lifecycletrigger_opencast'));
+            $mform->addElement(
+                'advcheckbox',
+                'lti',
+                get_string('lti', 'lifecycletrigger_opencast')
+            );
             $mform->setType('lti', PARAM_BOOL);
             $mform->addHelpButton('lti', 'lti', 'lifecycletrigger_opencast');
             $options = [
@@ -202,12 +208,16 @@ class opencast extends base_automatic {
                 'static',
                 'ltitoolsstatic',
                 get_string('ltitools', 'lifecycletrigger_opencast'),
-                $ltitoolshtml), 'buttonar');
-            $mform->insertElementBefore($mform->createElement(
-                'advcheckbox',
-                'exclude',
-                get_string('exclude', 'lifecycletrigger_opencast')),
-                'buttonar');
+                $ltitoolshtml
+            ), 'buttonar');
+            $mform->insertElementBefore(
+                $mform->createElement(
+                    'advcheckbox',
+                    'exclude',
+                    get_string('exclude', 'lifecycletrigger_opencast')
+                ),
+                'buttonar'
+            );
             $mform->setType('exclude', PARAM_BOOL);
         }
     }

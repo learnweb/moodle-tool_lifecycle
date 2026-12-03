@@ -44,15 +44,18 @@ function xmldb_lifecyclestep_deletecourse_upgrade($oldversion) {
     $dbman = $DB->get_manager();
 
     if ($oldversion < 2018122300) {
-
         $coursedeletesteps = step_manager::get_step_instances_by_subpluginname('deletecourse');
 
         $settingsname = 'maximumdeletionspercron';
         $settingsvalue = 10;
         foreach ($coursedeletesteps as $step) {
             if (empty(settings_manager::get_settings($step->id, 'step'))) {
-                settings_manager::save_settings($step->id, 'step', 'deletecourse',
-                    [$settingsname => $settingsvalue]);
+                settings_manager::save_settings(
+                    $step->id,
+                    'step',
+                    'deletecourse',
+                    [$settingsname => $settingsvalue]
+                );
             }
         }
 
@@ -61,7 +64,6 @@ function xmldb_lifecyclestep_deletecourse_upgrade($oldversion) {
     }
 
     if ($oldversion < 2026012003) {
-
         // Define table lifecyclestep_deletecourse to be created.
         $table = new xmldb_table('lifecyclestep_deletecourse');
 

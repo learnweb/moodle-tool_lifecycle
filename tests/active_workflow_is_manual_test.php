@@ -22,6 +22,7 @@
  * @copyright  2018 WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle;
 
 defined('MOODLE_INTERNAL') || die();
@@ -41,7 +42,6 @@ use tool_lifecycle\local\entity\workflow;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class active_workflow_is_manual_test extends \advanced_testcase {
-
     /** Icon of the trigger. */
     const MANUAL_TRIGGER1_ICON = 't/up';
     /** Action name of the trigger. */

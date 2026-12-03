@@ -23,7 +23,9 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle;
+
 defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/generator/lib.php');
@@ -42,7 +44,6 @@ use tool_lifecycle\local\manager\workflow_manager;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class active_workflow_sortindex_updown_test extends workflow_actions_testcase {
-
     /**
      * Test to put down the first workflow.
      * @covers \tool_lifecycle\local\manager\workflow_manager move actions down
@@ -162,5 +163,4 @@ final class active_workflow_sortindex_updown_test extends workflow_actions_testc
         $reloadworkflow = workflow_manager::get_workflow($this->workflow3->id);
         $this->assertEquals(2, $reloadworkflow->sortindex);
     }
-
 }

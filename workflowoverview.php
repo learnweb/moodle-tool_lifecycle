@@ -171,8 +171,8 @@ $PAGE->set_pagelayout('admin');
 
 $renderer = $PAGE->get_renderer('tool_lifecycle');
 
-$heading = get_string('pluginname', 'tool_lifecycle')." / ".
-    get_string('workflowoverview', 'tool_lifecycle').": ". $workflow->title;
+$heading = get_string('pluginname', 'tool_lifecycle') . " / " .
+    get_string('workflowoverview', 'tool_lifecycle') . ": " . $workflow->title;
 $PAGE->set_heading($SITE->fullname);
 echo $renderer->header($heading);
 
@@ -207,7 +207,7 @@ foreach ($triggers as $trigger) {
             $a = new \stdClass();
             $a->lifecyclesubplugin = $trigger->subpluginname;
             $a->plugin = "customfieldsemester";
-            echo $OUTPUT->notification(get_string('workflownotvalid', 'tool_lifecycle')." ".
+            echo $OUTPUT->notification(get_string('workflownotvalid', 'tool_lifecycle') . " " .
                 get_string('plugindependencynotmet', 'tool_lifecycle', $a), 'error');
             echo $renderer->footer();
             die();
@@ -219,7 +219,7 @@ foreach ($triggers as $trigger) {
                 $a = new \stdClass();
                 $a->lifecyclesubplugin = $trigger->subpluginname;
                 $a->plugin = "semindependent";
-                echo $OUTPUT->notification(get_string('workflownotvalid', 'tool_lifecycle')." ".
+                echo $OUTPUT->notification(get_string('workflownotvalid', 'tool_lifecycle') . " " .
                     get_string('plugindependencynotmet', 'tool_lifecycle', $a), 'error');
                 echo $renderer->footer();
                 die();
@@ -230,7 +230,7 @@ foreach ($triggers as $trigger) {
             $a = new \stdClass();
             $a->lifecyclesubplugin = get_string('trigger', 'tool_lifecycle') . ' ' . 'opencast';
             $a->plugin = "tool_opencast";
-            echo $OUTPUT->notification(get_string('workflownotvalid', 'tool_lifecycle')." ".
+            echo $OUTPUT->notification(get_string('workflownotvalid', 'tool_lifecycle') . " " .
                 get_string('plugindependencynotmet', 'tool_lifecycle', $a), 'error');
             echo $renderer->footer();
             die();
@@ -245,7 +245,7 @@ foreach ($steps as $step) {
             $a = new \stdClass();
             $a->lifecyclesubplugin = get_string('step', 'tool_lifecycle') . ' ' . 'opencast';
             $a->plugin = "tool_opencast";
-            echo $OUTPUT->notification(get_string('workflownotvalid', 'tool_lifecycle')." ".
+            echo $OUTPUT->notification(get_string('workflownotvalid', 'tool_lifecycle') . " " .
                 get_string('plugindependencynotmet', 'tool_lifecycle', $a), 'error');
             echo $renderer->footer();
             die();
@@ -289,14 +289,19 @@ foreach ($triggers as $trigger) {
     $actionmenu = new action_menu([
         new action_menu_link_secondary(
             $editlink,
-            new pix_icon('i/edit', $str['edit']), $str['edit']),
+            new pix_icon('i/edit', $str['edit']),
+            $str['edit']
+        ),
     ]);
     if ($iseditable) {
         $actionmenu->add(new action_menu_link_secondary(
-            new moodle_url($PAGE->url,
-                ['action' => action::TRIGGER_INSTANCE_DELETE, 'sesskey' => sesskey(), 'actiontrigger' => $trigger->id]),
-            new pix_icon('t/delete', $str['delete']), $str['delete'])
-        );
+            new moodle_url(
+                $PAGE->url,
+                ['action' => action::TRIGGER_INSTANCE_DELETE, 'sesskey' => sesskey(), 'actiontrigger' => $trigger->id]
+            ),
+            new pix_icon('t/delete', $str['delete']),
+            $str['delete']
+        ));
     }
     $trigger->actionmenu = $OUTPUT->render($actionmenu);
     $response = null;
@@ -323,23 +328,35 @@ foreach ($triggers as $trigger) {
                     if ($amounts[$trigger->sortindex]->excluded !== false) {
                         $trigger->classfires = "border-danger";
                         $trigger->excludedcourses = $amounts[$trigger->sortindex]->excluded ?? 0;
-                        $trigger->tooltip = get_string('courses_will_be_excluded',
-                            'tool_lifecycle', $trigger->excludedcourses);
+                        $trigger->tooltip = get_string(
+                            'courses_will_be_excluded',
+                            'tool_lifecycle',
+                            $trigger->excludedcourses
+                        );
                     } else { // Trigger includes courses.
                         $trigger->classfires = "border-success";
                         // How many triggered courses.
                         $trigger->triggeredcourses = $amounts[$trigger->sortindex]->triggered;
-                        $trigger->tooltip = get_string('courses_will_be_triggered',
-                            'tool_lifecycle', $trigger->triggeredcourses);
+                        $trigger->tooltip = get_string(
+                            'courses_will_be_triggered',
+                            'tool_lifecycle',
+                            $trigger->triggeredcourses
+                        );
                         // How many delayed courses.
                         if ($trigger->delayedcourses = $amounts[$trigger->sortindex]->delayed) {
-                            $trigger->tooltip .= get_string('courses_candidates_delayed',
-                                'tool_lifecycle', $trigger->delayedcourses);
+                            $trigger->tooltip .= get_string(
+                                'courses_candidates_delayed',
+                                'tool_lifecycle',
+                                $trigger->delayedcourses
+                            );
                         }
                         // How many courses already in process.
                         if ($trigger->alreadyin = $amounts[$trigger->sortindex]->alreadyin) {
-                            $trigger->tooltip .= get_string('courses_candidates_alreadyin',
-                                'tool_lifecycle', $trigger->alreadyin);
+                            $trigger->tooltip .= get_string(
+                                'courses_candidates_alreadyin',
+                                'tool_lifecycle',
+                                $trigger->alreadyin
+                            );
                         }
                     }
                 }
@@ -357,8 +374,10 @@ foreach ($triggers as $trigger) {
 $displaysteps = [];
 foreach ($steps as $step) {
     $step = (object)(array) $step; // Cast to normal object to be able to set dynamic properties.
-    $ncourses = $DB->count_records('tool_lifecycle_process',
-        ['stepindex' => $step->sortindex, 'workflowid' => $workflowid]);
+    $ncourses = $DB->count_records(
+        'tool_lifecycle_process',
+        ['stepindex' => $step->sortindex, 'workflowid' => $workflowid]
+    );
     $step->numberofcourses = $ncourses;
     if ($step->id == $stepid) {
         $step->selected = true;
@@ -375,7 +394,9 @@ foreach ($steps as $step) {
     $actionmenu = new action_menu([
         new action_menu_link_secondary(
             $editlink,
-            new pix_icon('i/edit', $str['edit']), $str['edit']),
+            new pix_icon('i/edit', $str['edit']),
+            $str['edit']
+        ),
     ]);
     $lib = lib_manager::get_step_lib($step->subpluginname);
     if ($lib->is_stoppable()) {
@@ -384,23 +405,32 @@ foreach ($steps as $step) {
     }
     if ($iseditable) {
         $actionmenu->add(new action_menu_link_secondary(
-            new moodle_url($PAGE->url,
-                ['action' => action::STEP_INSTANCE_DELETE, 'sesskey' => sesskey(), 'actionstep' => $step->id]),
-            new pix_icon('t/delete', $str['delete']), $str['delete'])
-        );
+            new moodle_url(
+                $PAGE->url,
+                ['action' => action::STEP_INSTANCE_DELETE, 'sesskey' => sesskey(), 'actionstep' => $step->id]
+            ),
+            new pix_icon('t/delete', $str['delete']),
+            $str['delete']
+        ));
         if ($step->sortindex > 1) {
             $actionmenu->add(new action_menu_link_secondary(
-                new moodle_url($PAGE->url,
-                    ['action' => action::UP_STEP, 'sesskey' => sesskey(), 'actionstep' => $step->id]),
-                new pix_icon('t/up', $str['move_up']), $str['move_up'])
-            );
+                new moodle_url(
+                    $PAGE->url,
+                    ['action' => action::UP_STEP, 'sesskey' => sesskey(), 'actionstep' => $step->id]
+                ),
+                new pix_icon('t/up', $str['move_up']),
+                $str['move_up']
+            ));
         }
         if ($step->sortindex < count($steps)) {
             $actionmenu->add(new action_menu_link_secondary(
-                    new moodle_url($PAGE->url,
-                        ['action' => action::DOWN_STEP, 'sesskey' => sesskey(), 'actionstep' => $step->id]),
-                    new pix_icon('t/down', $str['move_down']), $str['move_down'])
-            );
+                new moodle_url(
+                    $PAGE->url,
+                    ['action' => action::DOWN_STEP, 'sesskey' => sesskey(), 'actionstep' => $step->id]
+                ),
+                new pix_icon('t/down', $str['move_down']),
+                $str['move_down']
+            ));
         }
     }
     $step->actionmenu = $OUTPUT->render($actionmenu);
@@ -419,10 +449,16 @@ $hiddenfieldssearch[] = ['name' => 'wf', 'value' => $workflowid];
 $hiddenfieldssearch[] = ['name' => 'showdetails', 'value' => $showdetails];
 if ($stepid) { // Display courses table with courses of this step.
     $step = step_manager::get_step_instance($stepid);
-    $courseids = $DB->count_records('tool_lifecycle_process',
-        ['stepindex' => $step->sortindex, 'workflowid' => $workflowid]);
-    $table = new courses_in_step_table($step,
-        optional_param('courseid', null, PARAM_INT), $courseids, $search);
+    $courseids = $DB->count_records(
+        'tool_lifecycle_process',
+        ['stepindex' => $step->sortindex, 'workflowid' => $workflowid]
+    );
+    $table = new courses_in_step_table(
+        $step,
+        optional_param('courseid', null, PARAM_INT),
+        $courseids,
+        $search
+    );
     ob_start();
     $table->out(PAGESIZE, false);
     $out = ob_get_contents();
@@ -439,14 +475,19 @@ if ($stepid) { // Display courses table with courses of this step.
         ob_end_clean();
         $hiddenfieldssearch[] = ['name' => 'trigger', 'value' => $triggerid];
         $tablecoursesamount = $amounts[$trigger->sortindex]->triggered;
-        $out .= \html_writer::div(\html_writer::link(new \moodle_url(urls::WORKFLOW_DETAILS,
+        $out .= \html_writer::div(\html_writer::link(
+            new \moodle_url(
+                urls::WORKFLOW_DETAILS,
                 [
                     "wf" => $workflowid,
                     "showsql" => "1",
                     "showtablesql" => "1",
                     "showdetails" => "1",
-                ]),
-                "&nbsp;&nbsp;&nbsp;", ["class" => "text-muted fs-6 text-decoration-none"]));
+                ]
+            ),
+            "&nbsp;&nbsp;&nbsp;",
+            ["class" => "text-muted fs-6 text-decoration-none"]
+        ));
     }
 } else if ($excluded) { // Display courses table with excluded courses of this trigger.
     $trigger = trigger_manager::get_instance($excluded);
@@ -497,13 +538,14 @@ if ($stepid) { // Display courses table with courses of this step.
     );
 } else if ($showtablesql && $debugtablesql) { // Display the table SQL statement stored in session.
     $out .= \html_writer::div(
-        str_replace("}", "", str_replace("{", $CFG->prefix, $debugtablesql)), "p-3"
+        str_replace("}", "", str_replace("{", $CFG->prefix, $debugtablesql)),
+        "p-3"
     );
 }
 
 // Search box for the course list.
 $searchhtml = '';
-if ($tablecoursesamount > PAGESIZE ) {
+if ($tablecoursesamount > PAGESIZE) {
     $searchhtml = $renderer->render_from_template('tool_lifecycle/search_input', [
         'action' => (new moodle_url(urls::WORKFLOW_DETAILS))->out(false),
         'uniqid' => 'tool_lifecycle-search-courses',
@@ -522,41 +564,50 @@ if ($isactive) {
     // Disable workflow link.
     $alt = get_string('disableworkflow', 'tool_lifecycle');
     $icon = 't/disable';
-    $url = new \moodle_url(urls::DEACTIVATED_WORKFLOWS,
-        ['workflowid' => $workflow->id, 'action' => action::WORKFLOW_DISABLE, 'sesskey' => sesskey()]);
+    $url = new \moodle_url(
+        urls::DEACTIVATED_WORKFLOWS,
+        ['workflowid' => $workflow->id, 'action' => action::WORKFLOW_DISABLE, 'sesskey' => sesskey()]
+    );
     $confirmaction = new \confirm_action(get_string('disableworkflow_confirm', 'tool_lifecycle'));
-    $disableworkflowlink = $OUTPUT->action_icon($url,
+    $disableworkflowlink = $OUTPUT->action_icon(
+        $url,
         new \pix_icon($icon, $alt, 'tool_lifecycle', ['title' => $alt, 'class' => 'text-white']),
         $confirmaction,
         ['title' => $alt]
     );
-    $disableworkflowlink = "<br>".$disableworkflowlink;
+    $disableworkflowlink = "<br>" . $disableworkflowlink;
     // Abort workflow link.
     $alt = get_string('abortdisableworkflow', 'tool_lifecycle');
     $icon = 't/stop';
-    $url = new \moodle_url(urls::DEACTIVATED_WORKFLOWS,
-        ['workflowid' => $workflow->id, 'action' => action::WORKFLOW_ABORTDISABLE, 'sesskey' => sesskey()]);
+    $url = new \moodle_url(
+        urls::DEACTIVATED_WORKFLOWS,
+        ['workflowid' => $workflow->id, 'action' => action::WORKFLOW_ABORTDISABLE, 'sesskey' => sesskey()]
+    );
     $confirmaction = new \confirm_action(get_string('abortdisableworkflow_confirm', 'tool_lifecycle'));
-    $abortdisableworkflowlink = $OUTPUT->action_icon($url,
+    $abortdisableworkflowlink = $OUTPUT->action_icon(
+        $url,
         new \pix_icon($icon, $alt, 'moodle', ['title' => $alt, 'class' => 'text-white']),
         $confirmaction,
         ['title' => $alt]
     );
-    $abortdisableworkflowlink = "<br>".$abortdisableworkflowlink;
+    $abortdisableworkflowlink = "<br>" . $abortdisableworkflowlink;
     // Workflow processes and process errors link.
-    if ($coursesinprocess = process_manager::count_processes_by_workflow($workflow->id) +
-        process_manager::count_process_errors_by_workflow($workflow->id)) {
+    if (
+        $coursesinprocess = process_manager::count_processes_by_workflow($workflow->id) +
+        process_manager::count_process_errors_by_workflow($workflow->id)
+    ) {
         $ldata = new \stdClass();
         $ldata->alt = get_string('workflow_processesanderrors', 'tool_lifecycle');
         $ldata->url = new moodle_url($popuplink, ['processes' => $workflowid, 'showdetails' => $showdetails]);
         $ldata->processes = process_manager::count_processes_by_workflow($workflow->id) +
             process_manager::count_process_errors_by_workflow($workflow->id);
-        $workflowprocesseslink = $OUTPUT->render_from_template('tool_lifecycle/overview_processeslink', $ldata);;
-        $workflowprocesseslink = "<br>".$workflowprocesseslink;
+        $workflowprocesseslink = $OUTPUT->render_from_template('tool_lifecycle/overview_processeslink', $ldata);
+        ;
+        $workflowprocesseslink = "<br>" . $workflowprocesseslink;
     }
 }
 
-list($lastrun, $nextrun) = workflow_manager::get_lastrun_nextrun($workflow->id);
+[$lastrun, $nextrun] = workflow_manager::get_lastrun_nextrun($workflow->id);
 
 $data = [
     'editsettingslink' => (new moodle_url(urls::EDIT_WORKFLOW, ['wf' => $workflow->id]))->out(false),
@@ -605,14 +656,20 @@ if ($showdetails) {
     // Count delayed total, displayed in mustache only if there are any.
     $delayed = $amounts['all']->delayedcourses ?? 0;  // Matters only if delayed courses are not included in workflow.
     $delayedlink = new moodle_url($popuplink, ['triggered' => $workflowid]);
-    $delayedhtml = $delayed > 0 ? html_writer::link($delayedlink, $delayed,
-        ['class' => 'btn btn-outline-secondary mt-1']) : 0;
+    $delayedhtml = $delayed > 0 ? html_writer::link(
+        $delayedlink,
+        $delayed,
+        ['class' => 'btn btn-outline-secondary mt-1']
+    ) : 0;
     $data['coursesdelayed'] = $delayedhtml;
     // Count in other processes used courses total, displayed in mustache only if there are any.
     $used = $amounts['all']->hasotherwf ?? 0;
     $usedlink = new moodle_url($popuplink, ['triggered' => "1"]);
-    $usedhtml = $used > 0 ? html_writer::link($usedlink, $used,
-        ['class' => 'btn btn-outline-secondary mt-1']) : 0;
+    $usedhtml = $used > 0 ? html_writer::link(
+        $usedlink,
+        $used,
+        ['class' => 'btn btn-outline-secondary mt-1']
+    ) : 0;
     $data['coursesused'] = $usedhtml;
 }
 
@@ -648,32 +705,54 @@ if (workflow_manager::is_editable($workflow->id)) {
         }
         $selectabletriggers[$triggertype] = $triggername;
     }
-    $addtriggerselect = $OUTPUT->single_select(new \moodle_url(urls::EDIT_ELEMENT,
-        ['type' => settings_type::TRIGGER, 'wf' => $workflow->id]),
-        'subplugin', $selectabletriggers, '', ['' => get_string('add_new_trigger_instance', 'tool_lifecycle')],
-        null, ['id' => 'tool_lifecycle-choose-trigger']);
+    $addtriggerselect = $OUTPUT->single_select(
+        new \moodle_url(
+            urls::EDIT_ELEMENT,
+            ['type' => settings_type::TRIGGER, 'wf' => $workflow->id]
+        ),
+        'subplugin',
+        $selectabletriggers,
+        '',
+        ['' => get_string('add_new_trigger_instance', 'tool_lifecycle')],
+        null,
+        ['id' => 'tool_lifecycle-choose-trigger']
+    );
     // Add step selection field.
     if (!$newworkflow) { // At first select a course selection trigger, than you can select the first step.
         if ($steptypes = step_manager::get_chooseable_step_types()) {
-            $addstepselect = $OUTPUT->single_select(new \moodle_url(urls::EDIT_ELEMENT,
-                ['type' => settings_type::STEP, 'wf' => $workflow->id]),
-                'subplugin', $steptypes, '', ['' => get_string('add_new_step_instance', 'tool_lifecycle')],
-                null, ['id' => 'tool_lifecycle-choose-step']);
+            $addstepselect = $OUTPUT->single_select(
+                new \moodle_url(
+                    urls::EDIT_ELEMENT,
+                    ['type' => settings_type::STEP, 'wf' => $workflow->id]
+                ),
+                'subplugin',
+                $steptypes,
+                '',
+                ['' => get_string('add_new_step_instance', 'tool_lifecycle')],
+                null,
+                ['id' => 'tool_lifecycle-choose-step']
+            );
         }
         if ($tabid == 'workflowdrafts') {
             // At least one trigger and one step is necessary to activate the draft workflow.
             if (workflow_manager::is_valid($workflow->id)) {
-                $activate = $OUTPUT->single_button(new \moodle_url(urls::ACTIVE_WORKFLOWS,
-                    [
+                $activate = $OUTPUT->single_button(
+                    new \moodle_url(
+                        urls::ACTIVE_WORKFLOWS,
+                        [
                         'action' => action::WORKFLOW_ACTIVATE,
                         'sesskey' => sesskey(),
                         'workflowid' => $workflow->id,
                         'backtooverview' => '1',
-                    ]),
-                    get_string('activateworkflow', 'tool_lifecycle'));
+                        ]
+                    ),
+                    get_string('activateworkflow', 'tool_lifecycle')
+                );
             } else {
-                $activate = get_string('invalid_workflow', 'tool_lifecycle').html_writer::link("#",
-                        $OUTPUT->pix_icon('i/circleinfo', get_string('invalid_workflow_details', 'tool_lifecycle')));
+                $activate = get_string('invalid_workflow', 'tool_lifecycle') . html_writer::link(
+                    "#",
+                    $OUTPUT->pix_icon('i/circleinfo', get_string('invalid_workflow_details', 'tool_lifecycle'))
+                );
             }
         }
     }
@@ -683,13 +762,16 @@ if (workflow_manager::is_editable($workflow->id)) {
     $data['newworkflow'] = $newworkflow;
     $data['activatebutton'] = "";
 } else if ($isdeactivated) {
-    $activate = new \single_button(new \moodle_url(urls::ACTIVE_WORKFLOWS,
-        [
+    $activate = new \single_button(
+        new \moodle_url(
+            urls::ACTIVE_WORKFLOWS,
+            [
             'action' => action::WORKFLOW_ACTIVATE,
             'sesskey' => sesskey(),
             'workflowid' => $workflow->id,
             'backtooverview' => '1',
-        ]),
+            ]
+        ),
         get_string('activateworkflow', 'tool_lifecycle'),
         'post',
         single_button::BUTTON_PRIMARY

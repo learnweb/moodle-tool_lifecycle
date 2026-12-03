@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\table;
 
 use core_date;
@@ -44,7 +45,6 @@ require_once(__DIR__ . '/../../../lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class workflow_definition_table extends workflow_table {
-
     /**
      * Constructor for workflow_definition_table.
      * @param int $uniqueid Unique id of this table.
@@ -52,9 +52,11 @@ class workflow_definition_table extends workflow_table {
     public function __construct($uniqueid) {
         parent::__construct($uniqueid);
         global $PAGE;
-        $this->set_sql("id, title, timeactive, displaytitle",
+        $this->set_sql(
+            "id, title, timeactive, displaytitle",
             '{tool_lifecycle_workflow}',
-            "timeactive IS NULL AND timedeactive IS NULL");
+            "timeactive IS NULL AND timedeactive IS NULL"
+        );
         $this->define_baseurl($PAGE->url);
         $this->pageable(false);
         $this->init();
@@ -84,17 +86,25 @@ class workflow_definition_table extends workflow_table {
     public function col_timeactive($row) {
         global $OUTPUT, $USER;
         if ($row->timeactive) {
-            return userdate($row->timeactive, get_string('strftimedatetime'),
-                core_date::get_user_timezone($USER));
+            return userdate(
+                $row->timeactive,
+                get_string('strftimedatetime'),
+                core_date::get_user_timezone($USER)
+            );
         }
         if (workflow_manager::is_valid($row->id)) {
-            return $OUTPUT->single_button(new \moodle_url(urls::ACTIVE_WORKFLOWS,
-                ['action' => action::WORKFLOW_ACTIVATE,
+            return $OUTPUT->single_button(
+                new \moodle_url(
+                    urls::ACTIVE_WORKFLOWS,
+                    ['action' => action::WORKFLOW_ACTIVATE,
                     'sesskey' => sesskey(),
-                    'workflowid' => $row->id, ]),
-                get_string('activateworkflow', 'tool_lifecycle'));
+                    'workflowid' => $row->id,
+                    ]
+                ),
+                get_string('activateworkflow', 'tool_lifecycle')
+            );
         } else {
-            return get_string('invalid_workflow', 'tool_lifecycle').
+            return get_string('invalid_workflow', 'tool_lifecycle') .
                 $OUTPUT->pix_icon('i/circleinfo', get_string('invalid_workflow_details', 'tool_lifecycle'));
         }
     }
@@ -125,5 +135,4 @@ class workflow_definition_table extends workflow_table {
 
         return $output;
     }
-
 }

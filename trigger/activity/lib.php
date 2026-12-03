@@ -21,6 +21,7 @@
  * @copyright   2025 Thomas Niedermaier University Münster
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\trigger;
 
 use core_plugin_manager;
@@ -39,7 +40,6 @@ require_once(__DIR__ . '/../../lib.php');
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class activity extends base_automatic {
-
     /**
      * If check_course_code() returns true, code to check the given course is placed here
      * @param object $course
@@ -77,7 +77,7 @@ class activity extends base_automatic {
         $not = $exclude ? 'NOT' : '';
         $conj = "";
         foreach ($modules as $module) {
-            $sql .= $conj." c.id $not IN (SELECT course FROM {course_modules} where module = $module) ";
+            $sql .= $conj . " c.id $not IN (SELECT course FROM {course_modules} where module = $module) ";
             $conj = " OR ";
         }
         $sql .= ")";
@@ -164,12 +164,16 @@ class activity extends base_automatic {
                 'static',
                 'activitiesstatic',
                 get_string('activities', 'lifecycletrigger_activity'),
-                $activitieshtml), 'buttonar');
-            $mform->insertElementBefore($mform->createElement(
-                'advcheckbox',
-                'exclude',
-                get_string('exclude', 'lifecycletrigger_activity')),
-                'buttonar');
+                $activitieshtml
+            ), 'buttonar');
+            $mform->insertElementBefore(
+                $mform->createElement(
+                    'advcheckbox',
+                    'exclude',
+                    get_string('exclude', 'lifecycletrigger_activity')
+                ),
+                'buttonar'
+            );
             $mform->setType('exclude', PARAM_BOOL);
         }
     }

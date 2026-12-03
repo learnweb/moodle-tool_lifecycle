@@ -43,14 +43,13 @@ use tool_lifecycle\local\manager\workflow_manager;
  */
 class provider implements
         // This plugin has data.
-        \core_privacy\local\metadata\provider,
+    \core_privacy\local\metadata\provider,
 
         // This plugin currently implements the original plugin_provider interface.
-        \core_privacy\local\request\plugin\provider,
+    \core_privacy\local\request\plugin\provider,
 
         // This plugin is capable of determining which users have data within it.
-        \core_privacy\local\request\core_userlist_provider {
-
+    \core_privacy\local\request\core_userlist_provider {
     /**
      * Returns meta data about this system.
      *
@@ -58,8 +57,9 @@ class provider implements
      * @return  collection     A listing of user data stored through this system.
      */
     public static function get_metadata(collection $collection): collection {
-        $collection->add_database_table('tool_lifecycle_action_log',
-                [
+        $collection->add_database_table(
+            'tool_lifecycle_action_log',
+            [
                         'processid' => 'privacy:metadata:tool_lifecycle_action_log:processid',
                         'workflowid' => 'privacy:metadata:tool_lifecycle_action_log:workflowid',
                         'courseid' => 'privacy:metadata:tool_lifecycle_action_log:courseid',
@@ -68,7 +68,8 @@ class provider implements
                         'userid' => 'privacy:metadata:tool_lifecycle_action_log:userid',
                         'action' => 'privacy:metadata:tool_lifecycle_action_log:action',
                 ],
-                'privacy:metadata:tool_lifecycle_action_log');
+            'privacy:metadata:tool_lifecycle_action_log'
+        );
         $collection->add_database_table(
             'tool_lifecycle_opencast_process_status',
             [
@@ -131,7 +132,6 @@ class provider implements
                 }
             }
         }
-
     }
 
     /**
@@ -198,7 +198,7 @@ class provider implements
         global $DB;
         $context = $userlist->get_context();
         if ($context instanceof context_system) {
-            list($insql, $params) = $DB->get_in_or_equal($userlist->get_userids());
+            [$insql, $params] = $DB->get_in_or_equal($userlist->get_userids());
             $sql = "UPDATE {tool_lifecycle_action_log}
                     SET userid = -1
                     WHERE userid " . $insql;

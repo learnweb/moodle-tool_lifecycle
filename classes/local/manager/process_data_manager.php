@@ -25,6 +25,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\manager;
 
 use tool_lifecycle\local\entity\process;
@@ -42,7 +43,6 @@ use tool_lifecycle\local\entity\trigger_subplugin;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class process_data_manager {
-
     /**
      * Returns the value stored for the process and a step under the respective key.
      * @param int $processid id of the process.
@@ -95,5 +95,4 @@ class process_data_manager {
             $DB->insert_record('tool_lifecycle_procdata', (object) $entry);
         }
     }
-
 }

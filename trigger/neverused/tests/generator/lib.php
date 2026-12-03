@@ -41,7 +41,6 @@ defined('MOODLE_INTERNAL') || die();
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class tool_lifecycle_trigger_neverused_generator extends testing_module_generator {
-
     /**
      * Creates a trigger neverused for an artificial workflow without steps.
      * @return trigger_subplugin the created neverused trigger.
@@ -68,7 +67,6 @@ class tool_lifecycle_trigger_neverused_generator extends testing_module_generato
 
         return $trigger;
     }
-
 }
 
 /**

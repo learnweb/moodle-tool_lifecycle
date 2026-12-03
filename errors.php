@@ -58,10 +58,10 @@ if ($action) {
             $rc = process_manager::proceed_process_after_error($id);
             if ($rc) {
                 $successmsg = get_string('proceed_process_after_error_success', 'tool_lifecycle');
-                $report[] = \html_writer::div($coursename.": ".$successmsg, 'alert alert-success');
+                $report[] = \html_writer::div($coursename . ": " . $successmsg, 'alert alert-success');
             } else {
                 $failedsmsg = get_string('proceed_process_after_error_fail', 'tool_lifecycle', $rc);
-                $report[] = \html_writer::div($coursename.": ".$failedsmsg, 'alert alert-danger');
+                $report[] = \html_writer::div($coursename . ": " . $failedsmsg, 'alert alert-danger');
             }
         }
     } else if ($action == 'rollback') {
@@ -75,10 +75,10 @@ if ($action) {
             $rc = process_manager::rollback_process_after_error($id);
             if ($rc) {
                 $successmsg = get_string('rollback_process_after_error_success', 'tool_lifecycle');
-                $report[] = \html_writer::div($coursename.": ".$successmsg, 'alert alert-success');
+                $report[] = \html_writer::div($coursename . ": " . $successmsg, 'alert alert-success');
             } else {
                 $failedsmsg = get_string('rollback_process_after_error_fail', 'tool_lifecycle', $rc);
-                $report[] = \html_writer::div($coursename.": ".$failedsmsg, 'alert alert-danger');
+                $report[] = \html_writer::div($coursename . ": " . $failedsmsg, 'alert alert-danger');
             }
         }
     } else if ($action == 'delete') {
@@ -136,7 +136,7 @@ if ($mform->is_cancelled()) {
 
 $renderer = $PAGE->get_renderer('tool_lifecycle');
 
-$heading = get_string('pluginname', 'tool_lifecycle')." / ".get_string('process_errors_header', 'tool_lifecycle');
+$heading = get_string('pluginname', 'tool_lifecycle') . " / " . get_string('process_errors_header', 'tool_lifecycle');
 $PAGE->set_heading($SITE->fullname);
 echo $renderer->header($heading);
 $tabrow = tabs::get_tabrow();

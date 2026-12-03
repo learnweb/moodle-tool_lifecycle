@@ -39,8 +39,13 @@ if ($action) {
 } else {
     $deletedate = optional_param_array('deletedate', [], PARAM_INT);
     if ($deletedate) {
-        $deletedate = make_timestamp($deletedate['year'], $deletedate['month'], $deletedate['day'],
-            $deletedate['hour'], $deletedate['minute']);
+        $deletedate = make_timestamp(
+            $deletedate['year'],
+            $deletedate['month'],
+            $deletedate['day'],
+            $deletedate['hour'],
+            $deletedate['minute']
+        );
     }
 }
 $ids = optional_param_array('c', [], PARAM_INT);
@@ -75,7 +80,6 @@ if ($filterform->is_cancelled()) {
 }
 
 if ($action) {
-
     require_sesskey();
 
     $message = get_string('backupsnotdeleted', 'tool_lifecycle');
@@ -107,7 +111,7 @@ $table = new tool_lifecycle\local\table\course_backups_table('tool_lifecycle_cou
 $PAGE->set_pagetype('admin-setting-' . 'tool_lifecycle');
 $PAGE->set_pagelayout('admin');
 $renderer = $PAGE->get_renderer('tool_lifecycle');
-$heading = get_string('pluginname', 'tool_lifecycle')." / ".get_string('course_backups_list_header', 'tool_lifecycle');
+$heading = get_string('pluginname', 'tool_lifecycle') . " / " . get_string('course_backups_list_header', 'tool_lifecycle');
 $PAGE->set_heading($SITE->fullname);
 echo $renderer->header($heading);
 $tabrow = tabs::get_tabrow();
@@ -140,23 +144,20 @@ $records = $DB->count_records_sql($sql, $params);
 $filterform->display();
 
 if ($records) {
-
     echo '<div class="mt-2">';
-    echo \html_writer::span('0', 'totalrows badge badge-primary badge-pill mr-1 mb-1',
-        ['id' => 'createbackup_totalrows']);
+    echo \html_writer::span(
+        '0',
+        'totalrows badge badge-primary badge-pill mr-1 mb-1',
+        ['id' => 'createbackup_totalrows']
+    );
     echo \html_writer::span(get_string('coursebackups', 'lifecyclestep_createbackup'));
     echo '</div>';
 
     $table->out(100, false);
 
     $PAGE->requires->js_call_amd('lifecyclestep_createbackup/init', 'init', [$records]);
-
 } else {
-
     echo get_string('nobackups', 'lifecyclestep_createbackup');
-
 }
 
 echo $renderer->footer();
-
-

@@ -21,6 +21,7 @@
  * @copyright  2018 Jan Dageförde WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\table;
 
 use core_date;
@@ -45,7 +46,6 @@ require_once(__DIR__ . '/../../../lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class workflow_table extends \table_sql {
-
     /**
      * Constructor for workflow_table.
      * @param int $uniqueid Unique id of this table.
@@ -74,14 +74,22 @@ abstract class workflow_table extends \table_sql {
     public function col_timeactive($row) {
         global $OUTPUT, $PAGE, $USER;
         if ($row->timeactive) {
-            return userdate($row->timeactive, get_string('strftimedatetime'),
-                core_date::get_user_timezone($USER));
+            return userdate(
+                $row->timeactive,
+                get_string('strftimedatetime'),
+                core_date::get_user_timezone($USER)
+            );
         }
-        return $OUTPUT->single_button(new \moodle_url($PAGE->url,
-            ['action' => action::WORKFLOW_ACTIVATE,
+        return $OUTPUT->single_button(
+            new \moodle_url(
+                $PAGE->url,
+                ['action' => action::WORKFLOW_ACTIVATE,
                 'sesskey' => sesskey(),
-                'workflowid' => $row->id, ]),
-            get_string('activateworkflow', 'tool_lifecycle'));
+                'workflowid' => $row->id,
+                ]
+            ),
+            get_string('activateworkflow', 'tool_lifecycle')
+        );
     }
 
     /**
@@ -93,8 +101,11 @@ abstract class workflow_table extends \table_sql {
     public function col_timedeactive($row) {
         global $USER;
         if ($row->timedeactive) {
-            return userdate($row->timedeactive, get_string('strftimedatetime'),
-                core_date::get_user_timezone($USER));
+            return userdate(
+                $row->timedeactive,
+                get_string('strftimedatetime'),
+                core_date::get_user_timezone($USER)
+            );
         }
         return get_string('workflow_active', 'tool_lifecycle');
     }
@@ -111,7 +122,7 @@ abstract class workflow_table extends \table_sql {
         $triggers = trigger_manager::get_triggers_for_workflow($row->id);
         if ($triggers) {
             foreach ($triggers as $key => $trigger) {
-                $triggertitle = "[".$trigger->subpluginname."] ".$trigger->instancename;
+                $triggertitle = "[" . $trigger->subpluginname . "] " . $trigger->instancename;
                 $lib = lib_manager::get_trigger_lib($trigger->subpluginname);
                 if (isset($lib)) {
                     $triggericon = $lib->get_icon();
@@ -138,7 +149,7 @@ abstract class workflow_table extends \table_sql {
         $steps = step_manager::get_step_instances($row->id);
         if ($steps) {
             foreach ($steps as $key => $step) {
-                $steptitle = "[".$step->subpluginname."] ".$step->instancename;
+                $steptitle = "[" . $step->subpluginname . "] " . $step->instancename;
                 $lib = lib_manager::get_step_lib($step->subpluginname);
                 if (isset($lib)) {
                     $stepicon = $lib->get_icon();
@@ -176,10 +187,16 @@ abstract class workflow_table extends \table_sql {
 
         $alt = get_string('viewsteps', 'tool_lifecycle');
         $icon = 't/viewdetails';
-        $url = new \moodle_url(urls::WORKFLOW_DETAILS,
-            ['wf' => $row->id]);
-        $output .= $OUTPUT->action_icon($url, new \pix_icon($icon, $alt, 'moodle', ['title' => $alt]),
-            null, ['title' => $alt]);
+        $url = new \moodle_url(
+            urls::WORKFLOW_DETAILS,
+            ['wf' => $row->id]
+        );
+        $output .= $OUTPUT->action_icon(
+            $url,
+            new \pix_icon($icon, $alt, 'moodle', ['title' => $alt]),
+            null,
+            ['title' => $alt]
+        );
 
         return $output;
     }
@@ -197,12 +214,18 @@ abstract class workflow_table extends \table_sql {
     protected function format_icon_link($action, $workflowid, $icon, $alt) {
         global $OUTPUT, $PAGE;
 
-        return $OUTPUT->action_icon(new \moodle_url($PAGE->url,
+        return $OUTPUT->action_icon(
+            new \moodle_url(
+                $PAGE->url,
                 ['action' => $action,
                     'workflowid' => $workflowid,
-                    'sesskey' => sesskey(), ]),
-                new \pix_icon($icon, $alt, 'moodle', ['title' => $alt]),
-                null , ['title' => $alt]) . ' ';
+                'sesskey' => sesskey(),
+                ]
+            ),
+            new \pix_icon($icon, $alt, 'moodle', ['title' => $alt]),
+            null,
+            ['title' => $alt]
+        ) . ' ';
     }
 
     /**

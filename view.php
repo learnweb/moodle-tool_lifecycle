@@ -32,8 +32,10 @@ require_login(null, false);
 $PAGE->set_context(context_system::instance());
 $PAGE->set_pagelayout('standard');
 $PAGE->set_url(new \moodle_url('/admin/tool/lifecycle/view.php'));
-$PAGE->navbar->add(get_string('mycourses'))->add(get_string('managecourses_link', 'tool_lifecycle'),
-        $PAGE->url);
+$PAGE->navbar->add(get_string('mycourses'))->add(
+    get_string('managecourses_link', 'tool_lifecycle'),
+    $PAGE->url
+);
 
 // Interaction params.
 $action = optional_param('action', null, PARAM_ALPHA);
@@ -64,10 +66,10 @@ if ($bulkactions) { // Only for interactions so far.
             $course = get_course($courseid);
             $coursename = get_course_display_name_for_list($course);
             if ($rc = $controller->handle_trigger($triggerid, $courseid, $bulkactions)) {
-                $report[] = \html_writer::div($coursename.": ".$rc, 'alert alert-danger');
+                $report[] = \html_writer::div($coursename . ": " . $rc, 'alert alert-danger');
             } else {
                 $successmsg = get_string('manual_trigger_success', 'tool_lifecycle');
-                $report[] = \html_writer::div($coursename.": ".$successmsg, 'alert alert-success');
+                $report[] = \html_writer::div($coursename . ": " . $successmsg, 'alert alert-success');
             }
         }
     }

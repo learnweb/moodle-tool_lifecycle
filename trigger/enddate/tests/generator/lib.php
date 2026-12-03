@@ -41,7 +41,6 @@ use tool_lifecycle\settings_type;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class tool_lifecycle_trigger_enddate_generator extends testing_module_generator {
-
     /**
      * Creates a trigger enddatedelay for an artificial workflow without steps.
      * @return trigger_subplugin the created enddatedelay trigger.

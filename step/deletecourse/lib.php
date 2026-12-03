@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\step;
 
 use context_course;
@@ -41,7 +42,6 @@ require_once(__DIR__ . '/../lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class deletecourse extends libbase {
-
     /** @var int $numberofdeletions Deletions done so far in this php call. */
     private static $numberofdeletions = 0;
 
@@ -67,7 +67,9 @@ class deletecourse extends libbase {
 
         // Get setting maximum deletions per cron. "0" means no limit.
         $maximumdeletionspercron = settings_manager::get_settings(
-            $instanceid, settings_type::STEP)['maximumdeletionspercron'] ?? 0;
+            $instanceid,
+            settings_type::STEP
+        )['maximumdeletionspercron'] ?? 0;
         $maximumdeletionspercron = $maximumdeletionspercron == 0 ? PHP_INT_MAX : $maximumdeletionspercron;
         if (self::$numberofdeletions >= $maximumdeletionspercron) {
             // Wait with further deletions at least until the next task run.
@@ -147,9 +149,12 @@ class deletecourse extends libbase {
         $mform->setDefault($elementname, self::STEPACTIVE);
         // Maximum courses processed by a single task run.
         $elementname = 'maximumdeletionspercron';
-        $mform->addElement('text', $elementname,
+        $mform->addElement(
+            'text',
+            $elementname,
             get_string('deletecourse_maximumdeletionspercron', 'lifecyclestep_deletecourse'),
-            ['size' => 3]);
+            ['size' => 3]
+        );
         $mform->setType($elementname, PARAM_INT);
         $mform->setDefault($elementname, 10);
     }

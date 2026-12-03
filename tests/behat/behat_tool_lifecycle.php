@@ -37,7 +37,6 @@ require_once(__DIR__ . '/../../../../../lib/behat/behat_base.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class behat_tool_lifecycle extends behat_base {
-
     /**
      * Click on an entry in the tools menu of a table.
      *
@@ -76,7 +75,7 @@ class behat_tool_lifecycle extends behat_base {
             $this->find('xpath', $xpathelement);
             $this->open_or_close_action_menu($tool, $rowname, $tablename);
         } catch (ElementNotFoundException $e) {
-            throw new ExpectationException('"The tool "' . $tool . '"  was not found for the row "'. $rowname.
+            throw new ExpectationException('"The tool "' . $tool . '"  was not found for the row "' . $rowname .
                 '" of the table ' . $tablename, $this->getSession());
         }
 
@@ -102,8 +101,8 @@ class behat_tool_lifecycle extends behat_base {
         }
 
         $xpathelement = $xpathelement . "//a[@title = '$tool']" .
-            " | " . $xpathelement. "//span[contains(text(), '$tool')]/parent::a".
-            " | " . $xpathelement. "//button[text() = '$tool']";
+            " | " . $xpathelement . "//span[contains(text(), '$tool')]/parent::a" .
+            " | " . $xpathelement . "//button[text() = '$tool']";
 
         try {
             $this->find('xpath', $xpathelement);
@@ -192,7 +191,7 @@ class behat_tool_lifecycle extends behat_base {
         } catch (ElementNotFoundException $e) {
             return;
         }
-        throw new ExpectationException('"The tool "' . $tool . '"  was found for the row "'. $rowname.
+        throw new ExpectationException('"The tool "' . $tool . '"  was found for the row "' . $rowname .
             '" of the table ' . $tablename, $this->getSession());
     }
 
@@ -249,7 +248,7 @@ class behat_tool_lifecycle extends behat_base {
         try {
             $this->find('xpath', $xpathelement);
         } catch (ElementNotFoundException $e) {
-            throw new ExpectationException('"The row "'. $rowname.
+            throw new ExpectationException('"The row "' . $rowname .
                 '" of the table ' . $tablename . ' was not found.', $this->getSession());
         }
 
@@ -279,13 +278,13 @@ class behat_tool_lifecycle extends behat_base {
         try {
             $this->find('xpath', $xpathelement);
         } catch (ElementNotFoundException $e) {
-            throw new ExpectationException('"The row "'. $rowname.
+            throw new ExpectationException('"The row "' . $rowname .
                 '" of the table ' . $tablename . ' was not found.', $this->getSession());
         }
 
         $xpathelement = $xpathelement . "//a[@title = '$tool']" .
-            " | " . $xpathelement. "//span[text()[contains(., '$tool')]]/parent::a".
-            " | " . $xpathelement. "//button[text() = '$tool']";
+            " | " . $xpathelement . "//span[text()[contains(., '$tool')]]/parent::a" .
+            " | " . $xpathelement . "//button[text() = '$tool']";
 
         return $xpathelement;
     }
@@ -312,7 +311,7 @@ class behat_tool_lifecycle extends behat_base {
         try {
             $this->find('xpath', $xpathelement);
         } catch (ElementNotFoundException $e) {
-            throw new ExpectationException('"The row "'. $rowname.
+            throw new ExpectationException('"The row "' . $rowname .
                 '" of the table ' . $tablename . ' was not found.', $this->getSession());
         }
 
@@ -340,8 +339,8 @@ class behat_tool_lifecycle extends behat_base {
         }
 
         $xpathelement = $xpathelement . "//a[@title = '$tool']" .
-            " | " . $xpathelement. "//span[contains(text(), '$tool')]/parent::a".
-            " | " . $xpathelement. "//button[text() = '$tool']";
+            " | " . $xpathelement . "//span[contains(text(), '$tool')]/parent::a" .
+            " | " . $xpathelement . "//button[text() = '$tool']";
 
         try {
             $this->find('xpath', $xpathelement);

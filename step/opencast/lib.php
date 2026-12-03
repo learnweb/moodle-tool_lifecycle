@@ -27,8 +27,6 @@ namespace tool_lifecycle\step;
 
 use core_cache\cache;
 use core\output\html_writer;
-
-
 use tool_lifecycle\local\manager\process_data_manager;
 use tool_lifecycle\local\manager\settings_manager;
 use tool_lifecycle\local\response\step_response;

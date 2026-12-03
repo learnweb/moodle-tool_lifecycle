@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\step;
 
 use lifecyclestep_duplicate\form_duplicate;
@@ -43,7 +44,6 @@ require_once(__DIR__ . '/lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class interactionduplicate extends interactionlibbase {
-
     /** @var string Action string for triggering the duplication interaction form. */
     const ACTION_DUPLICATE_FORM = 'duplicateform';
 

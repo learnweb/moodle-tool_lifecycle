@@ -20,6 +20,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\step;
 
 use tool_lifecycle\local\manager\process_manager;
@@ -41,7 +42,6 @@ define('EMAIL_PROCDATA_KEY_KEEP', 'keep');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class email extends libbase {
-
     /**
      * Processes the course and returns a response.
      * The response tells either
@@ -58,8 +58,16 @@ class email extends libbase {
     public function process_course($processid, $instanceid, $course) {
         global $DB;
         $coursecontext = \context_course::instance($course->id);
-        $userstobeinformed = get_enrolled_users($coursecontext, 'lifecyclestep/email:preventdeletion', 0,
-            'u.id', null, null, null, true);
+        $userstobeinformed = get_enrolled_users(
+            $coursecontext,
+            'lifecyclestep/email:preventdeletion',
+            0,
+            'u.id',
+            null,
+            null,
+            null,
+            true
+        );
         foreach ($userstobeinformed as $user) {
             $record = new \stdClass();
             $record->touser = $user->id;
@@ -86,10 +94,12 @@ class email extends libbase {
     public function process_waiting_course($processid, $instanceid, $course) {
         // When time runs up and no one wants to keep the course, then proceed.
         $process = process_manager::get_process_by_id($processid);
-        if (null !== $process && $process->timestepchanged < time() - settings_manager::get_settings(
+        if (
+            null !== $process && $process->timestepchanged < time() - settings_manager::get_settings(
                 $instanceid,
                 settings_type::STEP
-                )['responsetimeout']) {
+            )['responsetimeout']
+        ) {
             return step_response::proceed();
         }
         return step_response::waiting();
@@ -114,14 +124,21 @@ class email extends libbase {
             // Format the raw string in the DB to FORMAT_HTML.
             $settings['contenthtml'] = format_text($settings['contenthtml'], FORMAT_HTML);
 
-            $userstobeinformed = $DB->get_records('lifecyclestep_email',
-                ['instanceid' => $step->id], '', 'distinct touser');
+            $userstobeinformed = $DB->get_records(
+                'lifecyclestep_email',
+                ['instanceid' => $step->id],
+                '',
+                'distinct touser'
+            );
             foreach ($userstobeinformed as $userrecord) {
                 $user = \core_user::get_user($userrecord->touser);
                 $transaction = $DB->start_delegated_transaction();
-                $mailentries = $DB->get_records('lifecyclestep_email',
+                $mailentries = $DB->get_records(
+                    'lifecyclestep_email',
                     ['instanceid' => $step->id,
-                        'touser' => $user->id, ]);
+                    'touser' => $user->id,
+                    ]
+                );
                 $parsedsettings = $this->replace_placeholders($settings, $user, $mailentries);
                 $subject = $parsedsettings['subject'];
                 $content = $parsedsettings['content'];
@@ -141,12 +158,13 @@ class email extends libbase {
                         $DB->insert_record('lifecyclestep_email_notified', $record);
                     }
                 }
-                $DB->delete_records('lifecyclestep_email',
-                    ['instanceid' => $step->id, 'touser' => $user->id]);
+                $DB->delete_records(
+                    'lifecyclestep_email',
+                    ['instanceid' => $step->id, 'touser' => $user->id]
+                );
                 $transaction->allow_commit();
             }
         }
-
     }
 
     /**
@@ -284,8 +302,10 @@ class email extends libbase {
      * @param array $settings array containing the settings from the db.
      */
     public function extend_add_instance_form_definition_after_data($mform, $settings) {
-        $mform->setDefault('contenthtml',
-                ['text' => isset($settings['contenthtml']) ? $settings['contenthtml'] : '', 'format' => FORMAT_HTML]);
+        $mform->setDefault(
+            'contenthtml',
+            ['text' => isset($settings['contenthtml']) ? $settings['contenthtml'] : '', 'format' => FORMAT_HTML]
+        );
     }
 
     /**

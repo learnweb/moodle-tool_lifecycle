@@ -22,6 +22,7 @@
  * @copyright  2022 Justus Dieckmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\table;
 
 use core\output\single_button;
@@ -44,7 +45,6 @@ require_once($CFG->libdir . '/tablelib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class courses_in_step_table extends \table_sql {
-
     /** @var int|null if set, it is the courseid to focus on. */
     private $courseid;
 
@@ -69,9 +69,9 @@ class courses_in_step_table extends \table_sql {
         $this->courseid = $courseid;
 
         if (!$courseid ?? false && $ncourses > 0) {
-            $this->caption = get_string('coursesinstep', 'tool_lifecycle', $step->instancename)." ($ncourses)";
+            $this->caption = get_string('coursesinstep', 'tool_lifecycle', $step->instancename) . " ($ncourses)";
         } else if ($courseid) {
-            $this->caption = get_string('coursesinstep', 'tool_lifecycle', $step->instancename)." (1)";
+            $this->caption = get_string('coursesinstep', 'tool_lifecycle', $step->instancename) . " (1)";
         }
         $this->captionattributes = ['class' => 'ml-2'];
 
@@ -94,7 +94,7 @@ class courses_in_step_table extends \table_sql {
             "c.shortname as courseshortname, s.id as stepinstanceid, s.instancename as stepinstancename, s.subpluginname";
         $from = "{tool_lifecycle_process} p inner join " .
         "{course} c on p.courseid = c.id inner join " .
-        "{tool_lifecycle_step} s ".
+        "{tool_lifecycle_step} s " .
         "on p.workflowid = s.workflowid AND p.stepindex = s.sortindex ";
 
         $where = "p.stepindex = :stepindex AND p.workflowid = :wfid";
@@ -160,8 +160,11 @@ class courses_in_step_table extends \table_sql {
      * @return string course link
      */
     public function col_coursefullname($row) {
-        $courselink = \html_writer::link(course_get_url($row->courseid),
-            format_string($row->coursefullname), ['target' => '_blank']);
+        $courselink = \html_writer::link(
+            course_get_url($row->courseid),
+            format_string($row->coursefullname),
+            ['target' => '_blank']
+        );
         return $courselink . '<br><span class="secondary-info">' . format_string($row->courseshortname) . '</span>';
     }
 
@@ -226,7 +229,9 @@ class courses_in_step_table extends \table_sql {
      */
     public function print_nothing_to_display() {
         global $OUTPUT;
-        echo \html_writer::div($OUTPUT->notification(get_string('nothingtodisplay', 'moodle'), 'info'),
-            'm-3');
+        echo \html_writer::div(
+            $OUTPUT->notification(get_string('nothingtodisplay', 'moodle'), 'info'),
+            'm-3'
+        );
     }
 }

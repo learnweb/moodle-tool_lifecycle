@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\manager;
 
 use tool_lifecycle\settings_type;
@@ -39,7 +40,6 @@ require_once($CFG->dirroot . '/backup/util/includes/restore_includes.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class backup_manager {
-
     /**
      * Creates a course backup in a specific life cycle backup folder
      * @param int $courseid id of the course the backup should be created for.
@@ -54,8 +54,10 @@ class backup_manager {
 
         // Get setting backupmode for the step.
         if (step_manager::get_step_instance($stepid)) {
-            $backupmode = settings_manager::get_settings($stepid,
-                settings_type::STEP)['backupmode'] ?? \backup::MODE_AUTOMATED;
+            $backupmode = settings_manager::get_settings(
+                $stepid,
+                settings_type::STEP
+            )['backupmode'] ?? \backup::MODE_AUTOMATED;
         } else {
             $backupmode = \backup::MODE_AUTOMATED;
         }
@@ -83,8 +85,14 @@ class backup_manager {
             }
         }
         // Perform Backup.
-        $bc = new \backup_controller(\backup::TYPE_1COURSE, $courseid, \backup::FORMAT_MOODLE,
-            \backup::INTERACTIVE_NO, $backupmode, get_admin()->id);
+        $bc = new \backup_controller(
+            \backup::TYPE_1COURSE,
+            $courseid,
+            \backup::FORMAT_MOODLE,
+            \backup::INTERACTIVE_NO,
+            $backupmode,
+            get_admin()->id
+        );
         $bc->execute_plan(); // Execute backup.
         $results = $bc->get_results(); // Get the file information needed.
         /* @var $file \stored_file instance of the backup file*/
@@ -140,14 +148,14 @@ class backup_manager {
         copy($source, $target);
 
         $context = \context_system::instance();
-        $restoreurl = new \moodle_url('/backup/restore.php',
+        $restoreurl = new \moodle_url(
+            '/backup/restore.php',
             [
                 'contextid' => $context->id,
                 'filename' => $targetfilename,
             ]
         );
         redirect($restoreurl);
-
     }
 
     /**

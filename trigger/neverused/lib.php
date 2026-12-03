@@ -32,7 +32,6 @@ require_once(__DIR__ . '/../../lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class neverused extends base_automatic {
-
     /**
      * If check_course_code() returns true, code to check the given course is placed here
      * @param object $course
@@ -116,8 +115,12 @@ class neverused extends base_automatic {
      * @throws \dml_exception
      */
     public function extend_add_instance_form_definition($mform) {
-        $mform->addElement('text', 'age',
-            get_string('age', 'lifecycletrigger_neverused'), ['maxlength' => 4, 'size' => 3]);
+        $mform->addElement(
+            'text',
+            'age',
+            get_string('age', 'lifecycletrigger_neverused'),
+            ['maxlength' => 4, 'size' => 3]
+        );
         $mform->setType('age', PARAM_INT);
         $mform->addHelpButton('age', 'age', 'lifecycletrigger_neverused');
     }

@@ -40,8 +40,10 @@ $PAGE->set_pagelayout('admin');
 
 $renderer = $PAGE->get_renderer('tool_lifecycle');
 
-$heading = get_string('pluginname', 'tool_lifecycle')." / ".get_string('pluginname',
-        'lifecyclestep_adminapprove');
+$heading = get_string('pluginname', 'tool_lifecycle') . " / " . get_string(
+    'pluginname',
+    'lifecyclestep_adminapprove'
+);
 $PAGE->set_heading($SITE->fullname);
 echo $renderer->header($heading);
 $tabrow = tabs::get_tabrow();
@@ -53,4 +55,3 @@ $table->out(100, false);
 $PAGE->requires->js_call_amd('lifecyclestep_adminapprove/link-steps', 'init');
 
 echo $OUTPUT->footer();
-

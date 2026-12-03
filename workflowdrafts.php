@@ -48,21 +48,30 @@ $PAGE->set_pagelayout('admin');
 
 $renderer = $PAGE->get_renderer('tool_lifecycle');
 
-$heading = get_string('pluginname', 'tool_lifecycle')." / ".get_string('workflow_drafts_header', 'tool_lifecycle');
+$heading = get_string('pluginname', 'tool_lifecycle') . " / " . get_string('workflow_drafts_header', 'tool_lifecycle');
 $PAGE->set_heading($SITE->fullname);
 echo $renderer->header($heading);
 $tabrow = tabs::get_tabrow();
 $renderer->tabs($tabrow, 'workflowdrafts');
 
 
-echo html_writer::link(new \moodle_url(urls::EDIT_WORKFLOW),
-    get_string('add_workflow', 'tool_lifecycle'), ['class' => 'btn btn-primary mx-1']);
+echo html_writer::link(
+    new \moodle_url(urls::EDIT_WORKFLOW),
+    get_string('add_workflow', 'tool_lifecycle'),
+    ['class' => 'btn btn-primary mx-1']
+);
 
-echo html_writer::link(new \moodle_url(urls::UPLOAD_WORKFLOW),
-    get_string('upload_workflow', 'tool_lifecycle'), ['class' => 'btn btn-secondary mx-1']);
+echo html_writer::link(
+    new \moodle_url(urls::UPLOAD_WORKFLOW),
+    get_string('upload_workflow', 'tool_lifecycle'),
+    ['class' => 'btn btn-secondary mx-1']
+);
 
-echo html_writer::link(new \moodle_url(urls::CREATE_FROM_EXISTING),
-    get_string('create_workflow_from_existing', 'tool_lifecycle'), ['class' => 'btn btn-secondary mx-1']);
+echo html_writer::link(
+    new \moodle_url(urls::CREATE_FROM_EXISTING),
+    get_string('create_workflow_from_existing', 'tool_lifecycle'),
+    ['class' => 'btn btn-secondary mx-1']
+);
 
 $table = new workflow_definition_table('tool_lifecycle_workflow_definitions');
 echo $OUTPUT->box_start("lifecycle-enable-overflow lifecycle-table");

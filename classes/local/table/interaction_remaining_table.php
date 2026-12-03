@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\table;
 
 use core\output\single_button;
@@ -41,7 +42,6 @@ require_once($CFG->libdir . '/tablelib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class interaction_remaining_table extends interaction_table {
-
     /** @var manual_trigger_tool[] $availabletools list of all available trigger tools. */
     private $availabletools;
     /** @var array[] $trigger2courses map from manual trigger id to courses that are selected by
@@ -70,9 +70,12 @@ class interaction_remaining_table extends interaction_table {
         $this->availabletools = workflow_manager::get_manual_trigger_tools_for_active_workflows();
         foreach ($this->availabletools as $tool) {
             // Check if there is an automatic trigger associated with the manual trigger.
-            $records = $DB->get_records_select('tool_lifecycle_trigger', "subpluginname != :plugin and workflowid in
+            $records = $DB->get_records_select(
+                'tool_lifecycle_trigger',
+                "subpluginname != :plugin and workflowid in
                 (select workflowid from {tool_lifecycle_trigger} where id = :id)",
-                ['id' => $tool->triggerid, 'plugin' => 'manual']);
+                ['id' => $tool->triggerid, 'plugin' => 'manual']
+            );
             if ($records && count($records) > 0) {
                 $first = reset($records);
                 // There is at least one automatic trigger associated
@@ -133,19 +136,19 @@ class interaction_remaining_table extends interaction_table {
 
         $where = 'FALSE';
         if ($ids) {
-            $where = 'c.id IN ('. $ids . ')';
+            $where = 'c.id IN (' . $ids . ')';
         }
 
         $params = [];
 
         if ($filterdata) {
             if ($filterdata->shortname) {
-                $where .= " AND ".$DB->sql_like('c.shortname', ':shortname', false, false);
+                $where .= " AND " . $DB->sql_like('c.shortname', ':shortname', false, false);
                 $params['shortname'] = '%' . $DB->sql_like_escape($filterdata->shortname) . '%';
             }
 
             if ($filterdata->fullname) {
-                $where .= " AND ".$DB->sql_like('c.fullname', ':fullname', false, false);
+                $where .= " AND " . $DB->sql_like('c.fullname', ':fullname', false, false);
                 $params['fullname'] = '%' . $DB->sql_like_escape($filterdata->fullname) . '%';
             }
 
@@ -219,7 +222,7 @@ class interaction_remaining_table extends interaction_table {
             // Check capability.
             if (has_capability($tool->capability, \context_course::instance($row->courseid), null, false)) {
                 if ($this->bulk) {
-                    $actions[$tool->triggerid."_".$row->courseid] = $tool->displayname;
+                    $actions[$tool->triggerid . "_" . $row->courseid] = $tool->displayname;
                 } else {
                     $actions[$tool->triggerid] = new \action_menu_link_secondary(
                         new \moodle_url($PAGE->url, ['triggerid' => $tool->triggerid,
@@ -232,8 +235,12 @@ class interaction_remaining_table extends interaction_table {
         }
 
         if ($this->bulk) {
-            $output = \html_writer::select($actions, 'bulkactions', false,
-                ['' => get_string('choosedots')]);
+            $output = \html_writer::select(
+                $actions,
+                'bulkactions',
+                false,
+                ['' => get_string('choosedots')]
+            );
             return $output;
         } else {
             $menu = new \action_menu();
@@ -331,7 +338,6 @@ class interaction_remaining_table extends interaction_table {
         $output = $OUTPUT->render_from_template('tool_lifecycle/editswitch', $temp);
 
         echo $output;
-
     }
 
     /**
@@ -346,7 +352,8 @@ class interaction_remaining_table extends interaction_table {
         $output = "";
         if ($this->bulk) {
             $output = \html_writer::start_tag('div', ['class' => 'd-inline-block w-100 text-end']);
-            $output .= \html_writer::empty_tag('input',
+            $output .= \html_writer::empty_tag(
+                'input',
                 [
                     'type' => 'button',
                     'name' => 'button_submit_action_table',
@@ -358,6 +365,5 @@ class interaction_remaining_table extends interaction_table {
         }
 
         echo $output;
-
     }
 }

@@ -21,6 +21,7 @@
  * @copyright  2022 Justus Dieckmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\task;
 
 /**
@@ -31,7 +32,6 @@ namespace tool_lifecycle\task;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class lifecycle_error_notify_task extends \core\task\scheduled_task {
-
     /**
      * Get a descriptive name for this task (shown to admins).
      *
@@ -55,8 +55,11 @@ class lifecycle_error_notify_task extends \core\task\scheduled_task {
 
         $currenttime = time();
 
-        $errorcount = $DB->count_records_select('tool_lifecycle_proc_error', 'errortimecreated > :lastrun',
-                ['lastrun' => $lastrun]);
+        $errorcount = $DB->count_records_select(
+            'tool_lifecycle_proc_error',
+            'errortimecreated > :lastrun',
+            ['lastrun' => $lastrun]
+        );
 
         set_config('adminerrornotifylastrun', $currenttime, 'tool_lifecycle');
 
@@ -68,7 +71,9 @@ class lifecycle_error_notify_task extends \core\task\scheduled_task {
         $obj->amount = $errorcount;
         $obj->url = $CFG->wwwroot . '/admin/tool/lifecycle/errors.php';
 
-        email_to_user(get_admin(), \core_user::get_noreply_user(),
+        email_to_user(
+            get_admin(),
+            \core_user::get_noreply_user(),
             get_string('notifyerrorsemailsubject', 'tool_lifecycle', $obj),
             get_string('notifyerrorsemailcontent', 'tool_lifecycle', $obj),
             get_string('notifyerrorsemailcontenthtml', 'tool_lifecycle', $obj)

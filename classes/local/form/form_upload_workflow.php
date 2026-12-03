@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\form;
 
 defined('MOODLE_INTERNAL') || die();
@@ -34,15 +35,19 @@ require_once($CFG->libdir . '/formslib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class form_upload_workflow extends \moodleform {
-
     /**
      * Defines forms elements
      */
     public function definition() {
         $mform = $this->_form;
 
-        $mform->addElement('filepicker', 'backupfile', get_string('upload_workflow', 'tool_lifecycle'), null,
-            ['accepted_types' => 'xml']);
+        $mform->addElement(
+            'filepicker',
+            'backupfile',
+            get_string('upload_workflow', 'tool_lifecycle'),
+            null,
+            ['accepted_types' => 'xml']
+        );
 
         $showforce = isset($this->_customdata['showforce']) && $this->_customdata['showforce'];
         $mform->addElement($showforce ? 'checkbox' : 'hidden', 'force', get_string('force_import', 'tool_lifecycle'));
@@ -51,5 +56,4 @@ class form_upload_workflow extends \moodleform {
 
         $this->add_action_buttons('true', get_string('upload'));
     }
-
 }

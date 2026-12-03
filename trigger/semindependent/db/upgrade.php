@@ -42,13 +42,16 @@ function xmldb_lifecycletrigger_semindependent_upgrade($oldversion) {
     global $DB;
 
     if ($oldversion < 2025050400) {
-
         if ($instances = $DB->get_records('tool_lifecycle_trigger', ['subpluginname' => 'semindependent'])) {
             // For each existing semindependent instance.
             foreach ($instances as $instance) {
                 // Is there an include setting.
-                if ($setting = $DB->get_record('tool_lifecycle_settings',
-                    ['instanceid' => $instance->id, 'name' => 'include'])) {
+                if (
+                    $setting = $DB->get_record(
+                        'tool_lifecycle_settings',
+                        ['instanceid' => $instance->id, 'name' => 'include']
+                    )
+                ) {
                     // If include is 0 write an exclude setting of 1.
                     if ($setting->value == 0) {
                         settings_manager::save_setting($instance->id, settings_type::TRIGGER, 'semindependent', 'exclude', 1);
@@ -61,7 +64,6 @@ function xmldb_lifecycletrigger_semindependent_upgrade($oldversion) {
             }
         }
         upgrade_plugin_savepoint(true, 2025050400, 'lifecycletrigger', 'semindependent');
-
     }
 
     return true;

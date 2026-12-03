@@ -21,6 +21,7 @@
  * @copyright  2021 Justus Dieckmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\table;
 
 use core\exception\coding_exception;
@@ -38,7 +39,6 @@ require_once($CFG->libdir . '/tablelib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class process_errors_table extends \table_sql {
-
     /**
      * @var array "cached" lang strings
      */
@@ -140,9 +140,11 @@ class process_errors_table extends \table_sql {
     public function col_errortimecreated($row) {
         global $USER;
 
-        return userdate($row->errortimecreated,
+        return userdate(
+            $row->errortimecreated,
             get_string('strftimedatetimeshortaccurate', 'core_langconfig'),
-            core_date::get_user_timezone($USER));
+            core_date::get_user_timezone($USER)
+        );
     }
 
     /**
@@ -238,21 +240,21 @@ class process_errors_table extends \table_sql {
 
         $actionmenu = new \action_menu();
         $actionmenu->add_secondary_action(
-                new \action_menu_link_secondary(
-                        new \moodle_url(''),
-                        new \pix_icon('e/tick', $this->strings['proceed']),
-                        $this->strings['proceed'],
-                        ['data-lifecycle-action' => 'proceed']
-                )
+            new \action_menu_link_secondary(
+                new \moodle_url(''),
+                new \pix_icon('e/tick', $this->strings['proceed']),
+                $this->strings['proceed'],
+                ['data-lifecycle-action' => 'proceed']
+            )
         );
 
         $actionmenu->add_secondary_action(
-                new \action_menu_link_secondary(
-                        new \moodle_url(''),
-                        new \pix_icon('e/undo', $this->strings['rollback']),
-                        $this->strings['rollback'],
-                        ['data-lifecycle-action' => 'rollback']
-                )
+            new \action_menu_link_secondary(
+                new \moodle_url(''),
+                new \pix_icon('e/undo', $this->strings['rollback']),
+                $this->strings['rollback'],
+                ['data-lifecycle-action' => 'rollback']
+            )
         );
 
         $actionmenu->set_menu_trigger(get_string('forselected', 'tool_lifecycle'));

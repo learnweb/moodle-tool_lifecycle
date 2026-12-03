@@ -37,15 +37,18 @@ use tool_lifecycle\local\manager\step_manager;
 function xmldb_lifecyclestep_createbackup_upgrade($oldversion) {
 
     if ($oldversion < 2019052900) {
-
         $coursedeletesteps = step_manager::get_step_instances_by_subpluginname('createbackup');
 
         $settingsname = 'maximumbackupspercron';
         $settingsvalue = 10;
         foreach ($coursedeletesteps as $step) {
             if (empty(settings_manager::get_settings($step->id, 'step'))) {
-                settings_manager::save_settings($step->id, 'step', 'createbackup',
-                    [$settingsname => $settingsvalue]);
+                settings_manager::save_settings(
+                    $step->id,
+                    'step',
+                    'createbackup',
+                    [$settingsname => $settingsvalue]
+                );
             }
         }
 

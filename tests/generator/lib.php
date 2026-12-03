@@ -42,7 +42,6 @@ use tool_lifecycle\settings_type;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class tool_lifecycle_generator extends testing_module_generator {
-
     /** @var array $defaultsteps Default steps configuration. */
     private static $defaultsteps = [
         "deletecourse" => [
@@ -89,21 +88,29 @@ class tool_lifecycle_generator extends testing_module_generator {
         workflow_manager::insert_or_update($workflow);
         foreach ($stepnames as $subpluginname) {
             if (!array_key_exists($subpluginname, self::$defaultsteps)) {
-                throw new coding_exception("You can use only those stepnames,".
+                throw new coding_exception("You can use only those stepnames," .
                     "which are defined as defaults in this generator.");
             }
             $step = self::create_step($subpluginname, $subpluginname, $workflow->id);
-            settings_manager::save_settings($step->id, settings_type::STEP, $subpluginname,
-                self::$defaultsteps[$subpluginname]);
+            settings_manager::save_settings(
+                $step->id,
+                settings_type::STEP,
+                $subpluginname,
+                self::$defaultsteps[$subpluginname]
+            );
         }
         foreach ($triggernames as $subpluginname) {
             if (!array_key_exists($subpluginname, self::$defaulttrigger)) {
-                throw new coding_exception("You can use only those triggernames,".
+                throw new coding_exception("You can use only those triggernames," .
                     "which are defined as defaults in this generator.");
             }
             $trigger = self::create_trigger($subpluginname, $subpluginname, $workflow->id);
-            settings_manager::save_settings($trigger->id, settings_type::TRIGGER, $subpluginname,
-                self::$defaulttrigger[$subpluginname]);
+            settings_manager::save_settings(
+                $trigger->id,
+                settings_type::TRIGGER,
+                $subpluginname,
+                self::$defaulttrigger[$subpluginname]
+            );
         }
         return $workflow;
     }

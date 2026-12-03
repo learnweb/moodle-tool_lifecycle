@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\step;
 
 use tool_lifecycle\local\entity\process;
@@ -45,7 +46,6 @@ require_once(__DIR__ . '/lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class interactionemail extends interactionlibbase {
-
     /** @var string Action string for triggering to keep a course. */
     const ACTION_KEEP = 'keep';
 

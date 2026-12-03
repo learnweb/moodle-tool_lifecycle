@@ -21,6 +21,7 @@
  * @copyright  2025 Ostfalia
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\step;
 
 use core_customfield\api;
@@ -42,7 +43,6 @@ require_once(__DIR__ . '/../email/lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class setcustomfield extends libbase {
-
     /**
      * Constant to set custom field to empty value.
      */
@@ -111,16 +111,28 @@ class setcustomfield extends libbase {
             $choices[$field->shortname] = $field->name;
         }
         if ($choices) {
-            $mform->addElement('select', 'customfield',
-                    get_string('customfield', 'lifecyclestep_setcustomfield'), $choices);
+            $mform->addElement(
+                'select',
+                'customfield',
+                get_string('customfield', 'lifecyclestep_setcustomfield'),
+                $choices
+            );
             $mform->setType('customfield', PARAM_TEXT);
-            $mform->addHelpButton('customfield', 'customfield',
-                    'lifecyclestep_setcustomfield');
+            $mform->addHelpButton(
+                'customfield',
+                'customfield',
+                'lifecyclestep_setcustomfield'
+            );
         } else {
-            $mform->addElement('static', 'nocustomfields',
-                    get_string('nocustomfields_warning', 'lifecyclestep_setcustomfield'),
-                    \html_writer::link(new \moodle_url('/course/customfield.php'),
-                            get_string('nocustomfields_link', 'lifecyclestep_setcustomfield')));
+            $mform->addElement(
+                'static',
+                'nocustomfields',
+                get_string('nocustomfields_warning', 'lifecyclestep_setcustomfield'),
+                \html_writer::link(
+                    new \moodle_url('/course/customfield.php'),
+                    get_string('nocustomfields_link', 'lifecyclestep_setcustomfield')
+                )
+            );
         }
 
         $choices = [];
@@ -128,20 +140,33 @@ class setcustomfield extends libbase {
         $choices[self::NOW] = get_string('settimestamp', 'lifecyclestep_setcustomfield');
         $choices[self::VALUE] = get_string('setvalue', 'lifecyclestep_setcustomfield');
 
-        $mform->addElement('select', 'set',
-                get_string('action', 'lifecyclestep_setcustomfield'), $choices);
+        $mform->addElement(
+            'select',
+            'set',
+            get_string('action', 'lifecyclestep_setcustomfield'),
+            $choices
+        );
         $mform->setType('set', PARAM_TEXT);
-        $mform->addHelpButton('set', 'action',
-                'lifecyclestep_setcustomfield');
+        $mform->addHelpButton(
+            'set',
+            'action',
+            'lifecyclestep_setcustomfield'
+        );
 
-        $mform->addElement('text', 'value',
-            get_string('value', 'lifecyclestep_setcustomfield'), $choices);
+        $mform->addElement(
+            'text',
+            'value',
+            get_string('value', 'lifecyclestep_setcustomfield'),
+            $choices
+        );
         $mform->setType('value', PARAM_TEXT);
         $mform->setDefault('value', '');
-        $mform->addHelpButton('value', 'value',
-            'lifecyclestep_setcustomfield');
+        $mform->addHelpButton(
+            'value',
+            'value',
+            'lifecyclestep_setcustomfield'
+        );
         $mform->hideIf('value', 'set', 'neq', self::VALUE);
-
     }
 
     /**
@@ -176,7 +201,7 @@ class setcustomfield extends libbase {
             if ($field->get('shortname') !== $fieldname) {
                 continue;
             }
-            switch($set) {
+            switch ($set) {
                 case self::EMPTY:
                     switch ($field->get('type')) {
                         case 'text':

@@ -26,4 +26,3 @@ $string['deletecourse_maximumdeletionspercron'] = 'Maximale Anzahl an Kurslösch
 $string['plugindescription'] = 'Initiiert das Löschen der getriggerten Kurse.';
 $string['pluginname'] = 'Kurslöschen-Schritt';
 $string['privacy:metadata'] = 'Dieses Subplugin speichert keine persönlichen Daten.';
-

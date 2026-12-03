@@ -44,7 +44,6 @@ function xmldb_lifecyclestep_deletebackup_upgrade($oldversion) {
     $dbman = $DB->get_manager();
 
     if ($oldversion < 2026012500) {
-
         // Define table tool_lifecycle_deletebackup_log to be created.
         $table = new xmldb_table('tool_lifecycle_deletebackup_log');
 

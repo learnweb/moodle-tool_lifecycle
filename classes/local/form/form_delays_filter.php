@@ -21,6 +21,7 @@
  * @copyright  2019 Justus Dieckmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\form;
 
 use tool_lifecycle\local\manager\workflow_manager;
@@ -37,7 +38,6 @@ require_once($CFG->libdir . '/formslib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class form_delays_filter extends \moodleform {
-
     /**
      * Defines forms elements
      */
@@ -51,8 +51,11 @@ class form_delays_filter extends \moodleform {
                 'global' => get_string('globally', 'tool_lifecycle'),
         ];
         foreach ($activeworkflows as $activeworkflow) {
-            $workflowoptions[$activeworkflow->id] = get_string('delays_for_workflow', 'tool_lifecycle',
-                    $activeworkflow->displaytitle);
+            $workflowoptions[$activeworkflow->id] = get_string(
+                'delays_for_workflow',
+                'tool_lifecycle',
+                $activeworkflow->displaytitle
+            );
         }
         $mform->addElement('select', 'workflow', get_string('show_delays', 'tool_lifecycle'), $workflowoptions);
 
@@ -75,5 +78,4 @@ class form_delays_filter extends \moodleform {
 
         $this->add_action_buttons(true, get_string('apply', 'tool_lifecycle'));
     }
-
 }

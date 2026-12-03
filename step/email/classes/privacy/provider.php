@@ -36,10 +36,10 @@ use dml_exception;
  * @author     Philipp Memmel
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class provider implements \core_privacy\local\metadata\provider,
+class provider implements
+    \core_privacy\local\metadata\provider,
     \core_privacy\local\request\plugin\provider,
     core_userlist_provider {
-
     /**
      * Returns metadata about lifecyclestep_email.
      *
@@ -113,8 +113,10 @@ class provider implements \core_privacy\local\metadata\provider,
                     $writer->export_data($subcontext, $record);
                 }
             } else if ($context instanceof context_course) {
-                $records = $DB->get_records('lifecyclestep_email',
-                    ['courseid' => $context->instanceid, 'touser' => $contextlist->get_user()->id]);
+                $records = $DB->get_records(
+                    'lifecyclestep_email',
+                    ['courseid' => $context->instanceid, 'touser' => $contextlist->get_user()->id]
+                );
                 $writer = writer::with_context($context);
                 foreach ($records as $record) {
                     $subcontext = ['lifecyclestep_email-' . $record->id];

@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\form;
 
 use tool_lifecycle\action;
@@ -41,7 +42,6 @@ require_once($CFG->libdir . '/formslib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class form_step_instance extends \moodleform {
-
     /**
      * @var step_subplugin
      */
@@ -138,8 +138,8 @@ class form_step_instance extends \moodleform {
             if ($steps = step_manager::get_step_instances($this->workflowid)) {
                 foreach ($steps as $step) {
                     if ($step->id != $this->step && $step->sortindex < $this->step->sortindex) {
-                        $options[$step->id] = get_string('step', 'tool_lifecycle').
-                            " #".$step->sortindex." ('".$step->instancename."')";
+                        $options[$step->id] = get_string('step', 'tool_lifecycle') .
+                            " #" . $step->sortindex . " ('" . $step->instancename . "')";
                     }
                 }
             }
@@ -191,8 +191,10 @@ class form_step_instance extends \moodleform {
             $mform->setDefault('id', '');
             $subpluginname = $this->subpluginname;
         }
-        $mform->setDefault('subpluginnamestatic',
-            get_string('pluginname', 'lifecyclestep_' . $subpluginname));
+        $mform->setDefault(
+            'subpluginnamestatic',
+            get_string('pluginname', 'lifecyclestep_' . $subpluginname)
+        );
         $mform->setDefault('subpluginname', $subpluginname);
 
         // Setting the default values for the local step settings.
@@ -241,5 +243,4 @@ class form_step_instance extends \moodleform {
 
         return $error;
     }
-
 }

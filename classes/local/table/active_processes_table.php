@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\table;
 
 use tool_lifecycle\urls;
@@ -37,7 +38,6 @@ require_once($CFG->libdir . '/tablelib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class active_processes_table extends \table_sql {
-
     /**
      * Constructor for active_processes_table.
      * @param int $uniqueid Unique id of this table.
@@ -53,7 +53,6 @@ class active_processes_table extends \table_sql {
         $separator = ' AND ';
 
         if ($filterdata) {
-
             if ($filterdata->courseid) {
                 $where[] = 'c.id = :courseid';
                 $params['courseid'] = $filterdata->courseid;
@@ -70,7 +69,8 @@ class active_processes_table extends \table_sql {
             }
         }
 
-        $this->set_sql('c.id as courseid, ' .
+        $this->set_sql(
+            'c.id as courseid, ' .
             'c.fullname as coursefullname, ' .
             'c.shortname as courseshortname, ' .
             'instancename as instancename, ' .
@@ -82,7 +82,9 @@ class active_processes_table extends \table_sql {
             'JOIN {course} c ON p.courseid = c.id ' .
             'JOIN {tool_lifecycle_step} s ON p.workflowid = s.workflowid AND p.stepindex = s.sortindex ' .
             'JOIN {tool_lifecycle_workflow} w ON p.workflowid = w.id',
-            join($separator, $where), $params);
+            join($separator, $where),
+            $params
+        );
         $this->define_baseurl($PAGE->url);
         $this->define_columns(['courseid', 'courseshortname', 'coursefullname', 'workflow', 'instancename', 'tools']);
         $this->define_headers([
@@ -141,7 +143,8 @@ class active_processes_table extends \table_sql {
      * @return string Tools.
      */
     public function col_tools($row) {
-        return \html_writer::link(new \moodle_url(urls::WORKFLOW_DETAILS,
+        return \html_writer::link(new \moodle_url(
+            urls::WORKFLOW_DETAILS,
             ['wf' => $row->wfid, 'courseid' => $row->courseid, 'step' => $row->stepid]
         ), get_string('see_in_workflow', 'tool_lifecycle'), ['class' => 'btn btn-secondary']);
     }

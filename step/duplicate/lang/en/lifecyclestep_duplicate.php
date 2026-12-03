@@ -31,4 +31,3 @@ $string['pluginname'] = 'Duplicate Step';
 $string['privacy:metadata'] = 'This subplugin does not store any personal data.';
 $string['status_message_duplication'] = 'Duplicated course will be available shortly.';
 $string['status_message_form'] = 'Additional information required';
-

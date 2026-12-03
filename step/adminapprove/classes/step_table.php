@@ -39,7 +39,6 @@ require_once($CFG->libdir . '/tablelib.php');
  * Show the steps available.
  */
 class step_table extends \table_sql {
-
     /**
      * Construct the table.
      * @throws \coding_exception
@@ -76,7 +75,7 @@ class step_table extends \table_sql {
      */
     public function col_stepname($row) {
 
-        return '<div data-stepid="' . $row->id . '" hidden></div> <a href="approvestep.php?stepid='. $row->id .'">'
+        return '<div data-stepid="' . $row->id . '" hidden></div> <a href="approvestep.php?stepid=' . $row->id . '">'
                 . $row->stepname . '</a>';
     }
 
@@ -102,5 +101,4 @@ class step_table extends \table_sql {
         $this->print_initials_bar();
         echo get_string('nostepstodisplay', 'lifecyclestep_adminapprove');
     }
-
 }

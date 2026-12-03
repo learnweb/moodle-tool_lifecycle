@@ -22,6 +22,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle;
 
 use tool_lifecycle\local\entity\step_subplugin;
@@ -40,7 +41,6 @@ use tool_lifecycle\local\manager\workflow_manager;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class settings_manager_test extends \advanced_testcase {
-
     /** @var step_subplugin $step Instance of the step plugin. */
     private $step;
     /** @var trigger_subplugin $trigger Instance of the trigger plugin. */
@@ -120,5 +120,4 @@ final class settings_manager_test extends \advanced_testcase {
             'type' => settings_type::TRIGGER, ]);
         $this->assertEmpty($settingstrigger);
     }
-
 }

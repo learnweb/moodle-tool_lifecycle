@@ -116,5 +116,4 @@ final class process_error_test extends \advanced_testcase {
         $this->assertEquals($this->workflow->id, $errorrecord->workflowid);
         $this->assertNotEmpty($errorrecord->errormessage);
     }
-
 }

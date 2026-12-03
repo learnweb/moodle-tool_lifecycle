@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\manager;
 
 use tool_lifecycle\event\process_rollback;
@@ -36,7 +37,6 @@ use tool_lifecycle\local\response\step_interactive_response;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class interaction_manager {
-
     /**
      * Tells if the subplugin specifies an interaction interface.
      * @param string $subpluginname name of the subplugin
@@ -216,5 +216,4 @@ class interaction_manager {
             return $interactionlib->get_status_message($process);
         }
     }
-
 }

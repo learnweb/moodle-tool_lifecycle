@@ -28,4 +28,3 @@ $string['delay_help'] = 'Dieser Trigger wird ausgeführt, sobald die Zeit, die s
 $string['plugindescription'] = 'Trigger des Lifecycle-Tools, der bestimmt, wieviel Zeit nach dem Endedatum des Kurses verstreichen muss, ehe dieser Workflow startet.';
 $string['pluginname'] = 'Endedatumsabstand - Trigger';
 $string['privacy:metadata'] = 'Dieses Subplugin speichert keine persönlichen Daten.';
-

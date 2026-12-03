@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\step;
 
 use stdClass;
@@ -46,7 +47,6 @@ require_once($CFG->dirroot . '/backup/controller/backup_controller.class.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class createbackup extends libbase {
-
     /** @var int $numberofbackups Backups created so far in this php call. */
     private static $numberofbackups = 0;
 
@@ -66,7 +66,9 @@ class createbackup extends libbase {
     public function process_course($processid, $instanceid, $course) {
         // Get setting maximum backups per cron. "0" means no limit.
         $maximumbackupspercron = settings_manager::get_settings(
-            $instanceid, settings_type::STEP)['maximumbackupspercron'] ?? 0;
+            $instanceid,
+            settings_type::STEP
+        )['maximumbackupspercron'] ?? 0;
         $maximumbackupspercron = $maximumbackupspercron == 0 ? PHP_INT_MAX : $maximumbackupspercron;
         if (self::$numberofbackups >= $maximumbackupspercron) {
             return step_response::waiting(); // Wait with further backups til the next cron run.
@@ -136,15 +138,19 @@ class createbackup extends libbase {
             \backup::MODE_AUTOMATED => get_string('automated', 'lifecyclestep_createbackup'),
             \backup::MODE_GENERAL => get_string('general', 'lifecyclestep_createbackup'),
         ];
-        $mform->addElement('select', $elementname, get_string('backupmode',
-            'lifecyclestep_createbackup'), $options);
+        $mform->addElement('select', $elementname, get_string(
+            'backupmode',
+            'lifecyclestep_createbackup'
+        ), $options);
         $mform->addHelpButton($elementname, 'backupmode', 'lifecyclestep_createbackup');
         $mform->setType($elementname, PARAM_INT);
         $mform->setDefault($elementname, \backup::MODE_AUTOMATED);
 
         // Maximum courses processed by a single task run.
         $elementname = 'maximumbackupspercron';
-        $mform->addElement('text', $elementname,
+        $mform->addElement(
+            'text',
+            $elementname,
             get_string('maximumbackupspercron', 'lifecyclestep_createbackup'),
             ['size' => 3]
         );

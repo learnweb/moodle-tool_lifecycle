@@ -21,6 +21,7 @@
  * @copyright  2026 Thomas Niedermaier University Münster
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\trigger;
 
 use DateTime;
@@ -40,7 +41,6 @@ require_once(__DIR__ . '/../../lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class startdate extends base_automatic {
-
     /**
      * If check_course_code() returns true, code to check the given course is placed here
      * @param object $course
@@ -102,7 +102,6 @@ class startdate extends base_automatic {
         $mform->addElement('date_time_selector', 'dateto', get_string('dateto', 'lifecycletrigger_startdate'));
         $mform->addHelpButton('dateto', 'dateto', 'lifecycletrigger_startdate');
         $mform->addRule('dateto', null, 'required');
-
     }
 
     /**

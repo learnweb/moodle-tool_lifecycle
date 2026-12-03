@@ -47,7 +47,6 @@ use tool_lifecycle\local\manager\workflow_manager;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class provider_test extends provider_testcase {
-
     /** @var stdClass test user1 */
     private $user1;
     /** @var stdClass test user2 */
@@ -149,8 +148,11 @@ final class provider_test extends provider_testcase {
         global $DB;
         $course1context = context_course::instance($this->course1->id);
         $course2context = context_course::instance($this->course2->id);
-        $approvedcontextlist = new approved_contextlist($this->user1, 'lifecyclestep_email',
-            [context_system::instance()->id, $course1context->id, $course2context->id]);
+        $approvedcontextlist = new approved_contextlist(
+            $this->user1,
+            'lifecyclestep_email',
+            [context_system::instance()->id, $course1context->id, $course2context->id]
+        );
         provider::export_user_data($approvedcontextlist);
         $writer = writer::with_context(context_system::instance());
         $this->assertTrue($writer->has_any_data());
@@ -210,8 +212,11 @@ final class provider_test extends provider_testcase {
      */
     public function test_delete_data_for_users(): void {
         global $DB;
-        $approveduserlist = new approved_userlist(context_system::instance(), 'lifecyclestep_email',
-            [$this->user1->id, $this->user2->id]);
+        $approveduserlist = new approved_userlist(
+            context_system::instance(),
+            'lifecyclestep_email',
+            [$this->user1->id, $this->user2->id]
+        );
         $this->assertEquals(6, count($DB->get_records('lifecyclestep_email')));
         provider::delete_data_for_users($approveduserlist);
         // Only user3 should be left.
@@ -232,8 +237,11 @@ final class provider_test extends provider_testcase {
      */
     public function test_delete_data_for_users_coursecontext(): void {
         global $DB;
-        $approveduserlist = new approved_userlist(context_course::instance($this->course1->id), 'lifecyclestep_email',
-            [$this->user1->id, $this->user2->id]);
+        $approveduserlist = new approved_userlist(
+            context_course::instance($this->course1->id),
+            'lifecyclestep_email',
+            [$this->user1->id, $this->user2->id]
+        );
         $this->assertEquals(2, count($DB->get_records('lifecyclestep_email', ['courseid' => $this->course1->id])));
         provider::delete_data_for_users($approveduserlist);
         $this->assertEquals(0, count($DB->get_records('lifecyclestep_email', ['courseid' => $this->course1->id])));
@@ -278,8 +286,11 @@ final class provider_test extends provider_testcase {
      */
     public function test_delete_data_for_user(): void {
         global $DB;
-        $approvedcontextlist = new approved_contextlist($this->user2, 'lifecyclestep_email',
-            [context_system::instance()->id]);
+        $approvedcontextlist = new approved_contextlist(
+            $this->user2,
+            'lifecyclestep_email',
+            [context_system::instance()->id]
+        );
         $this->assertEquals(6, count($DB->get_records('lifecyclestep_email')));
         provider::delete_data_for_user($approvedcontextlist);
         $this->assertEquals(3, count($DB->get_records('lifecyclestep_email')));
@@ -298,14 +309,21 @@ final class provider_test extends provider_testcase {
      */
     public function test_delete_data_for_user_coursecontext(): void {
         global $DB;
-        $approvedcontextlist = new approved_contextlist($this->user1, 'lifecyclestep_email',
-            [context_course::instance($this->course1->id)->id, context_course::instance($this->course2->id)->id]);
+        $approvedcontextlist = new approved_contextlist(
+            $this->user1,
+            'lifecyclestep_email',
+            [context_course::instance($this->course1->id)->id, context_course::instance($this->course2->id)->id]
+        );
         $this->assertEquals(6, count($DB->get_records('lifecyclestep_email')));
         provider::delete_data_for_user($approvedcontextlist);
-        $this->assertEquals(0, count($DB->get_records('lifecyclestep_email',
-            ['courseid' => $this->course1->id, 'touser' => $this->user1->id])));
-        $this->assertEquals(0, count($DB->get_records('lifecyclestep_email',
-            ['courseid' => $this->course2->id, 'touser' => $this->user1->id])));
+        $this->assertEquals(0, count($DB->get_records(
+            'lifecyclestep_email',
+            ['courseid' => $this->course1->id, 'touser' => $this->user1->id]
+        )));
+        $this->assertEquals(0, count($DB->get_records(
+            'lifecyclestep_email',
+            ['courseid' => $this->course2->id, 'touser' => $this->user1->id]
+        )));
     }
 
     /**

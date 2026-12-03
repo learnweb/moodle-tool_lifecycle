@@ -22,6 +22,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\form;
 
 use tool_lifecycle\local\entity\workflow;
@@ -38,7 +39,6 @@ require_once($CFG->libdir . '/formslib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class form_workflow_instance extends \moodleform {
-
     /**
      * @var workflow
      */
@@ -64,10 +64,10 @@ class form_workflow_instance extends \moodleform {
         $mform = $this->_form;
 
         // Require and register the lifecycle duration element.
-        require_once($CFG->dirroot.'/admin/tool/lifecycle/classes/local/form/lifecycle_duration.php');
+        require_once($CFG->dirroot . '/admin/tool/lifecycle/classes/local/form/lifecycle_duration.php');
         \MoodleQuickForm::registerElementType(
             'tool_lifecycle_duration',
-            $CFG->dirroot.'/admin/tool/lifecycle/classes/local/form/lifecycle_duration.php',
+            $CFG->dirroot . '/admin/tool/lifecycle/classes/local/form/lifecycle_duration.php',
             '\tool_lifecycle\local\form\lifecycle_duration'
         );
 
@@ -104,8 +104,11 @@ class form_workflow_instance extends \moodleform {
         }
 
         $elementname = 'rollbackdelay';
-        $mform->addElement('tool_lifecycle_duration', $elementname,
-            get_string('workflow_rollbackdelay', 'tool_lifecycle'));
+        $mform->addElement(
+            'tool_lifecycle_duration',
+            $elementname,
+            get_string('workflow_rollbackdelay', 'tool_lifecycle')
+        );
         $mform->addHelpButton($elementname, 'workflow_rollbackdelay', 'tool_lifecycle');
         $mform->setType($elementname, PARAM_INT);
         if (isset($this->workflow)) {
@@ -115,8 +118,11 @@ class form_workflow_instance extends \moodleform {
         }
 
         $elementname = 'finishdelay';
-        $mform->addElement('tool_lifecycle_duration', $elementname,
-            get_string('workflow_finishdelay', 'tool_lifecycle'));
+        $mform->addElement(
+            'tool_lifecycle_duration',
+            $elementname,
+            get_string('workflow_finishdelay', 'tool_lifecycle')
+        );
         $mform->addHelpButton($elementname, 'workflow_finishdelay', 'tool_lifecycle');
         $mform->setType($elementname, PARAM_INT);
         if (isset($this->workflow)) {
@@ -155,8 +161,14 @@ class form_workflow_instance extends \moodleform {
         }
 
         $elementname = 'includedelayedcourses';
-        $mform->addElement('advcheckbox', $elementname, get_string($elementname, 'tool_lifecycle'),
-            null, null, [0, 1]);
+        $mform->addElement(
+            'advcheckbox',
+            $elementname,
+            get_string($elementname, 'tool_lifecycle'),
+            null,
+            null,
+            [0, 1]
+        );
         $mform->addHelpButton($elementname, $elementname, 'tool_lifecycle');
         $mform->setType($elementname, PARAM_INT);
         if (isset($this->workflow)) {
@@ -165,8 +177,14 @@ class form_workflow_instance extends \moodleform {
         }
 
         $elementname = 'includesitecourse';
-        $mform->addElement('advcheckbox', $elementname, get_string($elementname, 'tool_lifecycle'),
-            null, null, [0, 1]);
+        $mform->addElement(
+            'advcheckbox',
+            $elementname,
+            get_string($elementname, 'tool_lifecycle'),
+            null,
+            null,
+            [0, 1]
+        );
         $mform->addHelpButton($elementname, $elementname, 'tool_lifecycle');
         $mform->setType($elementname, PARAM_INT);
         if (isset($this->workflow)) {
@@ -193,5 +211,4 @@ class form_workflow_instance extends \moodleform {
 
         $mform->setExpanded('additional_settings_header', $additionalexpanded);
     }
-
 }

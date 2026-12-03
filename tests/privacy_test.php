@@ -22,6 +22,7 @@
  * @copyright  2019 Justus Dieckmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle;
 
 defined('MOODLE_INTERNAL') || die();
@@ -50,8 +51,6 @@ use tool_lifecycle\processor;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class privacy_test extends provider_testcase {
-
-
     /** Icon of the manual trigger. */
     const MANUAL_TRIGGER1_ICON = 't/up';
     /** Display name of the manual trigger. */
@@ -363,5 +362,4 @@ final class privacy_test extends provider_testcase {
         $this->assertFalse($DB->record_exists_select($table, 'userid != -1'));
         $this->assertEquals(3, $DB->count_records($table, ['userid' => -1]));
     }
-
 }

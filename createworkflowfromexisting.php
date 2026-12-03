@@ -48,7 +48,7 @@ if ($workflowid) {
 } else {
     $PAGE->set_url(new \moodle_url(urls::CREATE_FROM_EXISTING));
 }
-$heading = get_string('pluginname', 'tool_lifecycle')." / ".
+$heading = get_string('pluginname', 'tool_lifecycle') . " / " .
     get_string('create_workflow_from_existing', 'tool_lifecycle');
 
 if ($workflowid) {

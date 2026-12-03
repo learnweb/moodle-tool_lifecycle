@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\table;
 
 use tool_lifecycle\action;
@@ -40,7 +41,6 @@ require_once(__DIR__ . '/../../../lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class active_workflows_table extends workflow_table {
-
     /**
      * Render tools column for active workflows.
      *
@@ -59,23 +59,29 @@ abstract class active_workflows_table extends workflow_table {
         $output .= $this->format_icon_link($action, $row->id, $icon, $alt);
 
         if (workflow_manager::is_active($row->id)) {
-
             $alt = get_string('disableworkflow', 'tool_lifecycle');
             $icon = 't/disable';
-            $url = new \moodle_url(urls::DEACTIVATED_WORKFLOWS,
-                ['workflowid' => $row->id, 'action' => action::WORKFLOW_DISABLE, 'sesskey' => sesskey()]);
+            $url = new \moodle_url(
+                urls::DEACTIVATED_WORKFLOWS,
+                ['workflowid' => $row->id, 'action' => action::WORKFLOW_DISABLE, 'sesskey' => sesskey()]
+            );
             $confirmaction = new \confirm_action(get_string('disableworkflow_confirm', 'tool_lifecycle'));
-            $output .= $OUTPUT->action_icon($url,
+            $output .= $OUTPUT->action_icon(
+                $url,
                 new \pix_icon($icon, $alt, 'tool_lifecycle', ['title' => $alt]),
                 $confirmaction,
-                ['title' => $alt]);
+                ['title' => $alt]
+            );
 
             $alt = get_string('abortdisableworkflow', 'tool_lifecycle');
             $icon = 't/stop';
-            $url = new \moodle_url(urls::DEACTIVATED_WORKFLOWS,
-                ['workflowid' => $row->id, 'action' => action::WORKFLOW_ABORTDISABLE, 'sesskey' => sesskey()]);
+            $url = new \moodle_url(
+                urls::DEACTIVATED_WORKFLOWS,
+                ['workflowid' => $row->id, 'action' => action::WORKFLOW_ABORTDISABLE, 'sesskey' => sesskey()]
+            );
             $confirmaction = new \confirm_action(get_string('abortdisableworkflow_confirm', 'tool_lifecycle'));
-            $output .= $OUTPUT->action_icon($url,
+            $output .= $OUTPUT->action_icon(
+                $url,
                 new \pix_icon($icon, $alt, 'moodle', ['title' => $alt]),
                 $confirmaction,
                 ['title' => $alt]
@@ -84,5 +90,4 @@ abstract class active_workflows_table extends workflow_table {
 
         return $output;
     }
-
 }

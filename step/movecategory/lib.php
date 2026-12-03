@@ -38,7 +38,6 @@ require_once(__DIR__ . '/../lib.php');
  * Class for processing courses.
  */
 class movecategory extends libbase {
-
     /**
      * Processes the course and returns a response.
      * The response tells either
@@ -60,7 +59,8 @@ class movecategory extends libbase {
         )['categorytomoveto'];
 
         $success = move_courses(
-            [$course->id], $categoryid
+            [$course->id],
+            $categoryid
         );
 
         if ($success) {
@@ -68,7 +68,6 @@ class movecategory extends libbase {
         } else {
             return step_response::rollback();
         }
-
     }
 
     /**
@@ -97,8 +96,12 @@ class movecategory extends libbase {
         // Fetch a complete list of courses and let it be shown in a flat hierarchical view with all parent branches.
         $displaylist = \core_course_category::make_categories_list('moodle/course:changecategory');
 
-        $mform->addElement('autocomplete', $elementname,
-            get_string('categorytomoveto', 'lifecyclestep_movecategory'), $displaylist);
+        $mform->addElement(
+            'autocomplete',
+            $elementname,
+            get_string('categorytomoveto', 'lifecyclestep_movecategory'),
+            $displaylist
+        );
         $mform->addHelpButton($elementname, 'categorytomoveto', 'lifecyclestep_movecategory');
         $mform->setType($elementname, PARAM_INT);
         $mform->addRule('categorytomoveto', null, 'required');
