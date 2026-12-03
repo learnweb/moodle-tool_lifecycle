@@ -273,7 +273,7 @@ class process_manager {
                 'tool_lifecycle_step',
                 'rollbacktosortindex',
                 ['workflowid' => $process->workflowid, 'sortindex' => $process->stepindex]
-                )
+            )
             ) {
                 $tosortindex = 0;
             }
@@ -340,8 +340,10 @@ class process_manager {
             "courseid = $courseid and workflowid <> $workflowid"
             )
         ) {
-            $ret = $DB->record_exists_select('tool_lifecycle_proc_error',
-                "courseid = $courseid and workflowid <> $workflowid");
+            $ret = $DB->record_exists_select(
+                'tool_lifecycle_proc_error',
+                "courseid = $courseid and workflowid <> $workflowid"
+            );
         }
         return $ret;
     }
@@ -448,8 +450,12 @@ class process_manager {
             unset($process->errorhash);
             unset($process->errortimecreated);
             // Push back to process table only if no other course process exists.
-            if (!$processid = $DB->get_field('tool_lifecycle_process', 'id',
-                ['courseid' => $process->courseid])) {
+            if (!$processid = $DB->get_field(
+                'tool_lifecycle_process',
+                'id',
+                ['courseid' => $process->courseid]
+                )
+            ) {
                 $process->id = $DB->insert_record('tool_lifecycle_process', $process, true);
             } else {
                 $process->id = $processid;
