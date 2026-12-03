@@ -272,7 +272,10 @@ class process_manager {
             if (!$tosortindex = $DB->get_field(
                 'tool_lifecycle_step',
                 'rollbacktosortindex',
-                ['workflowid' => $process->workflowid, 'sortindex' => $process->stepindex]
+                [
+                    'workflowid' => $process->workflowid,
+                    'sortindex' => $process->stepindex
+                ]
             )
             ) {
                 $tosortindex = 0;
@@ -453,8 +456,10 @@ class process_manager {
             if (!$processid = $DB->get_field(
                 'tool_lifecycle_process',
                 'id',
-                ['courseid' => $process->courseid]
-                )
+                [
+                    'courseid' => $process->courseid
+                ]
+            )
             ) {
                 $process->id = $DB->insert_record('tool_lifecycle_process', $process, true);
             } else {
