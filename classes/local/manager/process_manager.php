@@ -278,7 +278,7 @@ class process_manager {
                     'workflowid' => $process->workflowid,
                     'sortindex' => $process->stepindex,
                 ]
-                )
+            )
             ) {
                 $tosortindex = 0;
             }
@@ -343,7 +343,7 @@ class process_manager {
         if (!$ret = $DB->record_exists_select(
             'tool_lifecycle_process',
             "courseid = $courseid and workflowid <> $workflowid"
-        )
+            )
         ) {
             $ret = $DB->record_exists_select(
                 'tool_lifecycle_proc_error',
@@ -461,7 +461,7 @@ class process_manager {
                 [
                     'courseid' => $process->courseid,
                 ]
-                )
+            )
             ) {
                 $process->id = $DB->insert_record('tool_lifecycle_process', $process, true);
             } else {
