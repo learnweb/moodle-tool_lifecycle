@@ -16,6 +16,7 @@
 
 // phpcs:disable PSR12.ControlStructures.ControlStructureSpacing.FirstExpressionLine
 
+
 /**
  * Manager for Life Cycle Processes
  *
@@ -261,6 +262,8 @@ class process_manager {
         $DB->update_record('tool_lifecycle_process', $process);
     }
 
+    // phpcs:disable PSR12.ControlStructures.ControlStructureSpacing.LineIndent)
+
     /**
      * Currently only removes the current process.
      * @param process $process process the rollback should be triggered for.
@@ -304,6 +307,8 @@ class process_manager {
         return true;
     }
 
+    // phpcs:enable PSR12.ControlStructures.ControlStructureSpacing.LineIndent)
+
     /**
      * Removes the process and all data connected to it.
      * @param process $process process to be deleted.
@@ -330,6 +335,8 @@ class process_manager {
         }
     }
 
+    // phpcs:disable PSR12.ControlStructures.ControlStructureSpacing.Indent)
+
     /**
      * Defines if a course is already part of a(nother workflow's) process.
      * @param int $courseid
@@ -352,6 +359,8 @@ class process_manager {
         }
         return $ret;
     }
+
+    // phpcs:enable PSR12.ControlStructures.ControlStructureSpacing.Indent)
 
     /**
      * Callback for the course deletion observer.
@@ -438,6 +447,8 @@ class process_manager {
         return self::rollback_process($process);
     }
 
+    // phpcs:disable PSR12.ControlStructures.ControlStructureSpacing.LineIndent)
+
     /**
      * Return to process from process-error-table.
      * @param int $processerrorid the processid of the process error table
@@ -472,4 +483,5 @@ class process_manager {
         }
         return $process;
     }
+    // phpcs:enable PSR12.ControlStructures.ControlStructureSpacing.LineIndent)
 }
