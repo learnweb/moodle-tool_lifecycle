@@ -14,6 +14,8 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+// phpcs:disable PSR12.ControlStructures.ControlStructureSpacing.FirstExpressionLine
+
 /**
  * Manager for Life Cycle Processes
  *
@@ -274,9 +276,9 @@ class process_manager {
                 'rollbacktosortindex',
                 [
                     'workflowid' => $process->workflowid,
-                    'sortindex' => $process->stepindex
+                    'sortindex' => $process->stepindex,
                 ]
-            )
+                )
             ) {
                 $tosortindex = 0;
             }
@@ -341,7 +343,7 @@ class process_manager {
         if (!$ret = $DB->record_exists_select(
             'tool_lifecycle_process',
             "courseid = $courseid and workflowid <> $workflowid"
-            )
+        )
         ) {
             $ret = $DB->record_exists_select(
                 'tool_lifecycle_proc_error',
@@ -457,9 +459,9 @@ class process_manager {
                 'tool_lifecycle_process',
                 'id',
                 [
-                    'courseid' => $process->courseid
+                    'courseid' => $process->courseid,
                 ]
-            )
+                )
             ) {
                 $process->id = $DB->insert_record('tool_lifecycle_process', $process, true);
             } else {
