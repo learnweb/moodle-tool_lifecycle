@@ -262,8 +262,8 @@ class process_manager {
         $DB->update_record('tool_lifecycle_process', $process);
     }
 
-    // phpcs:disable PSR12.ControlStructures.ControlStructureSpacing.LineIndent)
-
+// phpcs:disable PSR12.ControlStructures.ControlStructureSpacing.LineIndent
+// phpcs:disable PSR2.Methods.FunctionCallSignature.Indent
     /**
      * Currently only removes the current process.
      * @param process $process process the rollback should be triggered for.
@@ -307,7 +307,8 @@ class process_manager {
         return true;
     }
 
-    // phpcs:enable PSR12.ControlStructures.ControlStructureSpacing.LineIndent)
+// phpcs:enable PSR12.ControlStructures.ControlStructureSpacing.LineIndent
+// phpcs:enable PSR2.Methods.FunctionCallSignature.Indent
 
     /**
      * Removes the process and all data connected to it.
@@ -335,7 +336,7 @@ class process_manager {
         }
     }
 
-    // phpcs:disable PSR12.ControlStructures.ControlStructureSpacing.Indent)
+    // phpcs:disable PSR12.ControlStructures.ControlStructureSpacing.Indent
 
     /**
      * Defines if a course is already part of a(nother workflow's) process.
@@ -360,7 +361,7 @@ class process_manager {
         return $ret;
     }
 
-    // phpcs:enable PSR12.ControlStructures.ControlStructureSpacing.Indent)
+    // phpcs:enable PSR12.ControlStructures.ControlStructureSpacing.Indent
 
     /**
      * Callback for the course deletion observer.
@@ -447,7 +448,8 @@ class process_manager {
         return self::rollback_process($process);
     }
 
-    // phpcs:disable PSR12.ControlStructures.ControlStructureSpacing.LineIndent)
+// phpcs:disable PSR12.ControlStructures.ControlStructureSpacing.LineIndent
+// phpcs:disable PSR2.Methods.FunctionCallSignature.Indent
 
     /**
      * Return to process from process-error-table.
@@ -483,5 +485,7 @@ class process_manager {
         }
         return $process;
     }
-    // phpcs:enable PSR12.ControlStructures.ControlStructureSpacing.LineIndent)
+// phpcs:enable PSR12.ControlStructures.ControlStructureSpacing.LineIndent
+// phpcs:enable PSR2.Methods.FunctionCallSignature.Indent
+
 }
