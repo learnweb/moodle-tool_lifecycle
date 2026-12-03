@@ -21,7 +21,7 @@ Feature: Add a workflow definition activate it
     And I press "Save changes"
     Then I should see "Add new step instance"
     And I should see "startdatedelay"
-    When I select "Email Step" from the "tool_lifecycle-choose-step" singleselect
+    When I select "Email step (with opt-out)" from the "tool_lifecycle-choose-step" singleselect
     And I set the following fields to these values:
       | Instance name               | Email Step                  |
       | responsetimeout[number]     | 14                          |

@@ -474,4 +474,48 @@ class behat_tool_lifecycle extends behat_base {
     public function i_am_on_approvals_page() {
         $this->execute('behat_general::i_visit', ['/admin/tool/lifecycle/step/adminapprove/index.php']);
     }
+
+    /**
+     * Checks that an email to a user with a subject containing the given text contains the given text.
+     *
+     * Unlike the core step "the email to :user with subject containing :subject should contain :content",
+     * this step checks for a part of the email body. The core step can currently only match the complete body,
+     * see MDL-89862. This step can be replaced by the core step once that issue is fixed.
+     * It requires an email catcher (TEST_EMAILCATCHER_MAIL_SERVER and TEST_EMAILCATCHER_API_SERVER).
+     *
+     * @Then /^the lifecycle email to "([^"]*)" with subject containing "([^"]*)" should contain "([^"]*)"$/
+     * @param string $username username of the recipient.
+     * @param string $subject text the subject has to contain.
+     * @param string $content text the plain text or HTML body has to contain.
+     * @throws ExpectationException
+     */
+    public function the_lifecycle_email_should_contain($username, $subject, $content) {
+        if (!defined('TEST_EMAILCATCHER_API_SERVER')) {
+            throw new ExpectationException('No email catcher server is configured', $this->getSession());
+        }
+        $user = core_user::get_user_by_username($username, '*', null, MUST_EXIST);
+        $catcher = new \core\test\mailpit_email_catcher(TEST_EMAILCATCHER_API_SERVER);
+        $found = 0;
+        foreach ($catcher->get_messages(showdetails: true) as $message) {
+            if (!$message->has_recipient($user->email) || !str_contains($message->get_subject(), $subject)) {
+                continue;
+            }
+            $found++;
+            $intext = str_contains($message->get_body_text() ?? '', $content);
+            $inhtml = str_contains($message->get_body_html() ?? '', $content);
+            if (!$intext && !$inhtml) {
+                throw new ExpectationException(
+                    "The email \"{$message->get_subject()}\" does not contain \"{$content}\". Body was: " .
+                        $message->get_body_text(),
+                    $this->getSession()
+                );
+            }
+        }
+        if ($found === 0) {
+            throw new ExpectationException(
+                "No email to {$username} with subject containing \"{$subject}\" found",
+                $this->getSession()
+            );
+        }
+    }
 }
