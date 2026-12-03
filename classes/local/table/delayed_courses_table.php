@@ -77,13 +77,16 @@ class delayed_courses_table extends \table_sql {
             $fields .= 'null as workflowid, null as workflow, null AS workflowdelay, null AS workflowcount, ';
         }
 
-        if ($selectglobaldelays && !$selectseperatedelays) { // Only globaldelays.
+        if ($selectglobaldelays && !$selectseperatedelays) {
+            // Only globaldelays.
             $fields .= 'd.delayeduntil AS globaldelay, ';
             $fields .= 'd.delaytype as delaytype ';
-        } else if (!$selectglobaldelays) { // Only workflowdelays.
+        } else if (!$selectglobaldelays) {
+            // Only workflowdelays.
             $fields .= 'null AS globaldelay, wfdelay.workflowdelay, ';
             $fields .= 'wfdelay.delaytype as delaytype ';
-        } else { // Both.
+        } else {
+            // Both.
             $fields .= 'd.delayeduntil AS globaldelay, wfdelay.workflowdelay, ';
             $fields .= 'COALESCE(d.delaytype, wfdelay.delaytype) as delaytype ';
         }

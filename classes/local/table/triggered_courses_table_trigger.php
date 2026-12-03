@@ -196,7 +196,8 @@ class triggered_courses_table_trigger extends \table_sql {
                 $course->id = $row->courseid;
                 $response = $lib->check_course($course, $this->triggerid);
             }
-            if (!$row->hasprocess ?? false) { // Do not pick courses already part of the workflow process.
+            if (!$row->hasprocess ?? false) {
+                // Do not pick courses already part of the workflow process.
                 // Add course to the list according to the trigger type and the response.
                 if (
                     $this->type == 'triggerid' && $response == trigger_response::trigger() ||

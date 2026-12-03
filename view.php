@@ -56,7 +56,8 @@ if ($reportparam = optional_param('report', null, PARAM_TEXT)) {
 $controller = new view_controller();
 
 $report = [];
-if ($bulkactions) { // Only for interactions so far.
+// Only for interactions so far.
+if ($bulkactions) {
     require_sesskey();
     foreach ($bulkactions as $action) {
         $items = explode('_', $action);
@@ -73,12 +74,14 @@ if ($bulkactions) { // Only for interactions so far.
             }
         }
     }
-} else { // Single edit: interaction or manual workflow.
+} else {
+    // Single edit: interaction or manual workflow.
     if ($action !== null && $processid !== null && $stepid !== null) { // User interaction.
         require_sesskey();
         $controller->handle_interaction($action, $processid, $stepid);
         exit;
-    } else if ($triggerid !== null && $courseid !== null) { // Manual workflow ("remaining courses").
+    } else if ($triggerid !== null && $courseid !== null) {
+        // Manual workflow ("remaining courses").
         require_sesskey();
         $controller->handle_trigger($triggerid, $courseid);
         exit;

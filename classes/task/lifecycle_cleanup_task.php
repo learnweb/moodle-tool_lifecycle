@@ -111,7 +111,8 @@ class lifecycle_cleanup_task extends scheduled_task {
                     if ($deletedfile) {
                         $deletedrecord = $DB->delete_records('tool_lifecycle_backups', ['id' => $record->id]);
                     }
-                } else { // If file not exists, delete just record.
+                } else {
+                    // If file not exists, delete just record.
                     $deletedrecord = $DB->delete_records('tool_lifecycle_backups', ['id' => $record->id]);
                 }
                 $result->filedeleted = $deletedfile ? get_string('yes') : get_string('no');

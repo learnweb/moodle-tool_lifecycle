@@ -40,7 +40,6 @@ use tool_lifecycle\event\process_rollback;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class process_manager {
-
     /**
      * Creates a process for the course for a certain workflow.
      * @param int $courseid id of the course
