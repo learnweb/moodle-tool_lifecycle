@@ -1,6 +1,11 @@
 CHANGELOG
 =========
 
+Unreleased
+----------
+* [FEATURE] New step "Email step (information only)" which informs course teachers without opt-out and without waiting (#318)
+* [CHANGED] Rename the email step to "Email step (with opt-out)" and share its logic with the new step (#318)
+
 5.2.4 (2026-11-23)
 ------------------
 * [FIXED] Fix the step email bug regarding deleted courses

@@ -126,4 +126,29 @@ final class lib_test extends \advanced_testcase {
         [$empty] = $lib->replace_placeholders(['x##courses-table##y'], $user, []);
         $this->assertEquals('xy', $empty);
     }
+
+    /**
+     * Tests that the email step (with opt-out) still waits for the response of the teachers.
+     *
+     * @covers \tool_lifecycle\step\email_base::process_course
+     * @covers \tool_lifecycle\step\email_base::instance_settings
+     */
+    public function test_process_course_waits_for_optout(): void {
+        global $DB;
+        $this->resetAfterTest();
+
+        $course = $this->getDataGenerator()->create_course();
+        $teacher = $this->getDataGenerator()->create_and_enrol($course, 'editingteacher');
+        $this->getDataGenerator()->create_and_enrol($course, 'student');
+        $lib = new email();
+
+        $result = $lib->process_course(1, 2, $course);
+
+        $this->assertEquals(\tool_lifecycle\local\response\step_response::waiting(), $result);
+        $queue = $DB->get_records('lifecyclestep_email', ['instanceid' => 2]);
+        $this->assertCount(1, $queue);
+        $this->assertEquals($teacher->id, reset($queue)->touser);
+        $names = array_map(fn($setting) => $setting->name, $lib->instance_settings());
+        $this->assertContains('responsetimeout', $names);
+    }
 }
