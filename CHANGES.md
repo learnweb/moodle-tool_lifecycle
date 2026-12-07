@@ -1,6 +1,11 @@
 CHANGELOG
 =========
 
+5.3.0 (2026-12-07)
+------------------
+* Moodle 5.3 compatible version
+
+
 5.2.4 (2026-11-23)
 ------------------
 * [FIXED] Fix the step email bug regarding deleted courses

@@ -26,7 +26,7 @@ defined('MOODLE_INTERNAL') || die;
 
 $plugin->component = 'tool_lifecycle';
 $plugin->maturity = MATURITY_STABLE;
-$plugin->version = 2026060604;
+$plugin->version = 2026120700;
 $plugin->requires = 2025041400; // Requires Moodle 5.0+.
-$plugin->supported = [500, 502];
-$plugin->release   = 'v5.2-r5';
+$plugin->supported = [501, 503];
+$plugin->release   = 'v5.3-r1';
