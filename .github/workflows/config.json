@@ -1,5 +1,20 @@
 {
-  "additional_plugins": [
-    "learnweb/moodle-customfield_semester"
-  ]
+  "moodle-plugin-ci": "4.5.13",
+  "main-moodle": "MOODLE_503_STABLE",
+  "main-php": "8.3",
+  "main-db": "pgsql",
+  "moodle-testmatrix": {
+    "MOODLE_501_STABLE": {
+      "php": ["8.2", "8.3", "8.4"]
+    },
+    "MOODLE_502_STABLE": {
+      "php": ["8.3", "8.4"],
+      "db": ["pgsql", "mariadb", "mysqli"]
+    },
+    "MOODLE_503_STABLE": {
+      "php": ["8.3", "8.4"],
+      "db": ["pgsql", "mariadb", "mysqli"]
+    }
+  },
+  "additional_plugins": "learnweb/moodle-customfield_semester"
 }
