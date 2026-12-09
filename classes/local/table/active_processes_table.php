@@ -82,7 +82,7 @@ class active_processes_table extends \table_sql {
             'JOIN {course} c ON p.courseid = c.id ' .
             'JOIN {tool_lifecycle_step} s ON p.workflowid = s.workflowid AND p.stepindex = s.sortindex ' .
             'JOIN {tool_lifecycle_workflow} w ON p.workflowid = w.id',
-            join($separator, $where),
+            $where ? '(' . join($separator, $where) . ')' : '1 = 1',
             $params
         );
         $this->define_baseurl($PAGE->url);
