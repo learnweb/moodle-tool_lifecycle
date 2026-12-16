@@ -31,7 +31,9 @@ use tool_lifecycle\local\manager\settings_manager;
 use tool_lifecycle\local\manager\step_manager;
 use tool_lifecycle\local\manager\trigger_manager;
 use tool_lifecycle\local\table\interaction_remaining_table;
-use tool_lifecycle\local\table\interaction_attention_table;;
+use tool_lifecycle\local\table\interaction_attention_table;
+
+;
 
 /**
  * Controller for view.php
@@ -40,7 +42,6 @@ use tool_lifecycle\local\table\interaction_attention_table;;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class view_controller {
-
     /**
      * Handles actions triggered in the view.php and displays the view.
      *
@@ -76,7 +77,7 @@ class view_controller {
             "c.shortname as courseshortname, s.id as stepinstanceid, s.instancename as stepinstancename, s.subpluginname " .
             "FROM {tool_lifecycle_process} p join " .
             "{course} c on p.courseid = c.id join " .
-            "{tool_lifecycle_step} s ".
+            "{tool_lifecycle_step} s " .
             "on p.workflowid = s.workflowid AND p.stepindex = s.sortindex " .
             "WHERE p.courseid $insql";
         $processes = $DB->get_recordset_sql($sql, $inparams);
@@ -88,8 +89,12 @@ class view_controller {
         foreach ($processes as $process) {
             $step = step_manager::get_step_instance($process->stepinstanceid);
             if ($capability = (interaction_manager::get_relevant_capability($step->subpluginname) ?? false)) {
-                $capabilityok = has_capability($capability, \context_course::instance($process->courseid),
-                    null, false);
+                $capabilityok = has_capability(
+                    $capability,
+                    \context_course::instance($process->courseid),
+                    null,
+                    false
+                );
             } else {
                 $capabilityok = true;
             }
@@ -104,8 +109,11 @@ class view_controller {
 
         // List of courses where an interaction is required.
         echo $renderer->heading(get_string('tablecoursesrequiringattention', 'tool_lifecycle'), 3);
-        $table1 = new interaction_attention_table('tool_lifecycle_interaction',
-            $requiresinteractioncourses, $filterdata);
+        $table1 = new interaction_attention_table(
+            'tool_lifecycle_interaction',
+            $requiresinteractioncourses,
+            $filterdata
+        );
         echo $renderer->box_start("managing_courses_tables");
         $table1->out(50, false);
         echo $renderer->box_end();
@@ -113,12 +121,15 @@ class view_controller {
         // List of courses the user is enrolled to and has the required lifecycle rights.
         echo $renderer->box("");
         echo $renderer->heading(get_string('tablecoursesremaining', 'tool_lifecycle'), 3);
-        $table2 = new interaction_remaining_table('tool_lifecycle_remaining',
-            $remainingcourses, $filterdata, $bulk);
+        $table2 = new interaction_remaining_table(
+            'tool_lifecycle_remaining',
+            $remainingcourses,
+            $filterdata,
+            $bulk
+        );
         echo $renderer->box_start("lifecycle-enable-overflow lifecycle-table");
         $table2->out(50, false);
         echo $renderer->box_end();
-
     }
 
     /**
@@ -188,8 +199,12 @@ class view_controller {
             if ($bulk) {
                 return 0;
             } else {
-                redirect($PAGE->url, get_string('manual_trigger_success', 'tool_lifecycle'),
-                    null, notification::SUCCESS);
+                redirect(
+                    $PAGE->url,
+                    get_string('manual_trigger_success', 'tool_lifecycle'),
+                    null,
+                    notification::SUCCESS
+                );
             }
         } else {
             return get_string('error');

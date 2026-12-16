@@ -39,7 +39,6 @@ use tool_lifecycle\settings_type;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class tool_lifecycle_trigger_categories_generator extends testing_module_generator {
-
     /**
      * Creates a trigger startdatedelay for an artificial workflow without steps.
      * @param array $data Data which is used to fill the triggers with certain settings.

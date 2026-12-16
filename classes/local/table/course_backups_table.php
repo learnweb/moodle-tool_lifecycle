@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\table;
 
 use core\exception\moodle_exception;
@@ -40,7 +41,6 @@ require_once($CFG->libdir . '/tablelib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class course_backups_table extends \table_sql {
-
     /**
      * @var array "cached" lang strings
      */
@@ -62,10 +62,14 @@ class course_backups_table extends \table_sql {
         global $PAGE, $DB;
         $this->set_attribute('class', $this->attributes['class'] . ' ' . $uniqueid);
 
-        $this->strings['deleteselectedbuttonlabel'] = get_string('deleteselectedbuttonlabel',
-            'lifecyclestep_createbackup');
-        $this->strings['deleteallbuttonlabel'] = get_string('deleteallbuttonlabel',
-            'lifecyclestep_createbackup');
+        $this->strings['deleteselectedbuttonlabel'] = get_string(
+            'deleteselectedbuttonlabel',
+            'lifecyclestep_createbackup'
+        );
+        $this->strings['deleteallbuttonlabel'] = get_string(
+            'deleteallbuttonlabel',
+            'lifecyclestep_createbackup'
+        );
 
         $where = ['TRUE'];
         $params = [];
@@ -91,20 +95,28 @@ class course_backups_table extends \table_sql {
                 $params['deletedate'] = $filterdata->deletedate;
                 $deletedate = $filterdata->deletedate;
                 if (!is_int($deletedate)) {
-                    $deletedate = make_timestamp($deletedate['year'], $deletedate['month'], $deletedate['day'],
-                        $deletedate['hour'], $deletedate['minute']);
+                    $deletedate = make_timestamp(
+                        $deletedate['year'],
+                        $deletedate['month'],
+                        $deletedate['day'],
+                        $deletedate['hour'],
+                        $deletedate['minute']
+                    );
                 }
                 $this->deletedate = $deletedate;
             }
         }
 
-        $this->set_sql('b.id, b.courseid, COALESCE(c.shortname, b.shortname) as courseshortname,
+        $this->set_sql(
+            'b.id, b.courseid, COALESCE(c.shortname, b.shortname) as courseshortname,
                 COALESCE(c.fullname, b.fullname) as coursefullname, s.instancename as step, s.workflowid,
                 b.backupcreated',
             '{tool_lifecycle_backups} b LEFT JOIN
                    {course} c ON c.id = b.courseid LEFT JOIN
                    {tool_lifecycle_step} s ON s.id = b.step',
-            join(" AND ", $where), $params);
+            join(" AND ", $where),
+            $params
+        );
         $this->no_sorting('checkbox');
         $this->no_sorting('download');
         $this->no_sorting('restore');
@@ -193,8 +205,11 @@ class course_backups_table extends \table_sql {
      */
     public function col_backupcreated($row) {
         global $USER;
-        return userdate($row->backupcreated, '',
-            core_date::get_user_timezone($USER));
+        return userdate(
+            $row->backupcreated,
+            '',
+            core_date::get_user_timezone($USER)
+        );
     }
 
     /**
@@ -206,8 +221,8 @@ class course_backups_table extends \table_sql {
      */
     public function col_download($row) {
         return \html_writer::link(
-                new \moodle_url('/admin/tool/lifecycle/downloadbackup.php', ['backupid' => $row->id]),
-                get_string('download', 'tool_lifecycle')
+            new \moodle_url('/admin/tool/lifecycle/downloadbackup.php', ['backupid' => $row->id]),
+            get_string('download', 'tool_lifecycle')
         );
     }
 
@@ -221,7 +236,7 @@ class course_backups_table extends \table_sql {
     public function col_restore($row) {
         return \html_writer::link(
             new \moodle_url('/admin/tool/lifecycle/restore.php', ['backupid' => $row->id]),
-                get_string('restore', 'tool_lifecycle')
+            get_string('restore', 'tool_lifecycle')
         );
     }
 
@@ -235,7 +250,8 @@ class course_backups_table extends \table_sql {
 
         parent::wrap_html_start();
 
-        $output = \html_writer::empty_tag('input',
+        $output = \html_writer::empty_tag(
+            'input',
             [
                 'type' => 'button',
                 'action' => 'deleteselected',
@@ -263,6 +279,5 @@ class course_backups_table extends \table_sql {
         }
 
         echo $output;
-
     }
 }

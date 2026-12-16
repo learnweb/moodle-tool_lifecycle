@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\entity;
 
 /**
@@ -31,7 +32,6 @@ namespace tool_lifecycle\local\entity;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class step_subplugin extends subplugin {
-
     /** @var int $rollbacktosortindex the stepindex of the step to which the current step has to be rolled back */
     public $rollbacktosortindex;
 
@@ -55,14 +55,13 @@ class step_subplugin extends subplugin {
             $id = $record->id;
         }
         $instance = new self($record->instancename, $record->subpluginname, $record->workflowid, $id);
-        if (object_property_exists($record, 'sortindex') ) {
+        if (object_property_exists($record, 'sortindex')) {
                 $instance->sortindex = $record->sortindex;
         }
-        if (object_property_exists($record, 'rollbacktosortindex') ) {
+        if (object_property_exists($record, 'rollbacktosortindex')) {
             $instance->rollbacktosortindex = $record->rollbacktosortindex;
         }
 
         return $instance;
     }
-
 }

@@ -23,6 +23,7 @@
  * @copyright  2019 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\trigger;
 
 use tool_lifecycle\local\manager\settings_manager;
@@ -40,7 +41,6 @@ require_once(__DIR__ . '/../../locallib.php');
  * @package lifecycletrigger
  */
 class semindependent extends base_automatic {
-
     /**
      * Returns triggertype of trigger: trigger, triggertime or exclude.
      * @param object $course
@@ -65,7 +65,7 @@ class semindependent extends base_automatic {
         $exclude = settings_manager::get_settings($triggerid, settings_type::TRIGGER)['exclude'] ?? false;
         $params = [];
         if ($nosemester) {
-            require_once($CFG->dirroot.'/customfield/field/semester/locallib.php');
+            require_once($CFG->dirroot . '/customfield/field/semester/locallib.php');
             $termindependentintvalue = CUSTOMFIELD_SEMESTER_INTERNAL_TERMINDEPENDENT;
             $where = " NOT(EXISTS (SELECT 1 FROM {customfield_data} cfd WHERE cfd.fieldid = :customfield AND
                         cfd.instanceid = c.id AND cfd.intvalue <>:termindependentintvalue))";
@@ -134,8 +134,12 @@ class semindependent extends base_automatic {
                 foreach ($customfields as $field) {
                     $customfieldchoices[$field->id] = $field->name;
                 }
-                $mform->addElement('select', 'customfield', get_string('setting_customfield', 'lifecycletrigger_semindependent'),
-                    $customfieldchoices);
+                $mform->addElement(
+                    'select',
+                    'customfield',
+                    get_string('setting_customfield', 'lifecycletrigger_semindependent'),
+                    $customfieldchoices
+                );
                 $mform->addHelpButton('customfield', 'setting_customfield', 'lifecycletrigger_semindependent');
                 $mform->setType('customfield', PARAM_INT);
                 $mform->disabledif('customfield', 'nosemester', 'notchecked');

@@ -38,7 +38,6 @@ function xmldb_lifecyclestep_adminapprove_upgrade($oldversion) {
     global $DB;
     $dbman = $DB->get_manager();
     if ($oldversion < 2025050400) {
-
         // Define table lifecyclestep_adminapprove to be created.
         $table = new xmldb_table('lifecyclestep_adminapprove');
 

@@ -42,7 +42,6 @@ use tool_lifecycle\local\entity\process;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class process_triggered extends \core\event\base {
-
     /**
      * Creates an event with a process.
      *

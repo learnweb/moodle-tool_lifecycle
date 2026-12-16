@@ -28,4 +28,3 @@ $string['includegenerallydelayed_help'] = 'Neben den im Rahmen des Workflows ver
 $string['plugindescription'] = 'Schließt im Rahmen des Workflows verzögerte und optional auch generell verzögerte Kurse in die Verarbeitung ein.';
 $string['pluginname'] = 'Verzögerte Kurse Trigger';
 $string['privacy:metadata'] = 'Dieses Subplugin speichert keine persönlichen Daten.';
-

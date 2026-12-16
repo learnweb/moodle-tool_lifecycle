@@ -21,6 +21,7 @@
  * @copyright  2018 WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\data;
 
 use renderable;
@@ -33,7 +34,6 @@ use renderable;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class manual_trigger_tool implements renderable {
-
     /** @var int $triggerid Id of the trigger the tool belongs to. */
     public $triggerid;
 
@@ -59,5 +59,4 @@ class manual_trigger_tool implements renderable {
         $this->displayname = $displayname;
         $this->capability = $capability;
     }
-
 }

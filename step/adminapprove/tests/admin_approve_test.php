@@ -34,7 +34,6 @@ use tool_lifecycle\task\lifecycle_task;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class admin_approve_test extends \advanced_testcase {
-
     /**
      * Starts a manual trigger and checks that one mail is send.
      * @return void
@@ -71,5 +70,4 @@ final class admin_approve_test extends \advanced_testcase {
         $this->assertCount(1, $sink->get_messages());
         $sink->close();
     }
-
 }

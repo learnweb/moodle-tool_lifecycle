@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\response;
 
 /**
@@ -31,7 +32,6 @@ namespace tool_lifecycle\local\response;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class trigger_response {
-
     /** @var string Ask the next trigger if it wants to trigger the course. */
     const NEXT = 'next';
     /** @var string Exclude the course from being processed by this and any succeeding trigger. */
@@ -84,6 +84,4 @@ class trigger_response {
     public static function triggertime() {
         return new trigger_response(self::TRIGGERTIME);
     }
-
-
 }

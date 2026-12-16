@@ -47,7 +47,6 @@ function xmldb_lifecyclestep_opencast_upgrade($oldversion) {
     $dbman = $DB->get_manager();
 
     if ($oldversion < 2026031800) {
-
         // Define table tool_lifecycle_opencast_process_status to be created.
         $table = new xmldb_table('tool_lifecycle_opencast_process_status');
 

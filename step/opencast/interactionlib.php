@@ -21,6 +21,7 @@
  * @copyright  2026 Farbod Zamani Boroujeni, elan e.V. <zamani@elan-ev.de>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\step;
 
 use lifecyclestep_opencast\process_status_helper;

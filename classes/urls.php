@@ -20,6 +20,7 @@
  * @copyright  2022 Justus Dieckmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle;
 
 /**
@@ -30,7 +31,6 @@ namespace tool_lifecycle;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class urls {
-
     /** @var string Lists active workflows. */
     const ACTIVE_WORKFLOWS = '/admin/tool/lifecycle/activeworkflows.php';
     /** @var string Lists workflow drafts. */

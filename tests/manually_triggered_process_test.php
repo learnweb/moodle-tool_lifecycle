@@ -23,7 +23,9 @@
  * @copyright  2018 WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle;
+
 defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/generator/lib.php');
@@ -83,8 +85,11 @@ final class manually_triggered_process_test extends \advanced_testcase {
         $triggersettings->capability = self::MANUAL_TRIGGER1_CAPABILITY;
         $manualworkflow = $generator->create_manual_workflow($triggersettings);
         $step = $generator->create_step("instance1", "createbackup", $manualworkflow->id);
-        settings_manager::save_settings($step->id, settings_type::STEP, "createbackup",
-                ["maximumbackupspercron" => 10]
+        settings_manager::save_settings(
+            $step->id,
+            settings_type::STEP,
+            "createbackup",
+            ["maximumbackupspercron" => 10]
         );
 
         workflow_manager::handle_action(action::WORKFLOW_ACTIVATE, $manualworkflow->id);
@@ -107,5 +112,4 @@ final class manually_triggered_process_test extends \advanced_testcase {
 
         $this->assertNull($process);
     }
-
 }

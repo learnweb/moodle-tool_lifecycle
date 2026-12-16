@@ -22,6 +22,7 @@
  * @copyright  2026 Thomas Niedermaier University Münster
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace lifecycletrigger_startdate;
 
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -44,7 +45,6 @@ require_once(__DIR__ . '/generator/lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class trigger_test extends \advanced_testcase {
-
     /** @var $triggerinstance trigger_subplugin Instance of the trigger. */
     private $triggerinstance;
 

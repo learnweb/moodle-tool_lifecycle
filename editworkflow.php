@@ -53,7 +53,7 @@ $PAGE->set_pagelayout('admin');
 
 $renderer = $PAGE->get_renderer('tool_lifecycle');
 
-$heading = get_string('pluginname', 'tool_lifecycle')." / ".$title;
+$heading = get_string('pluginname', 'tool_lifecycle') . " / " . $title;
 
 $form = new form_workflow_instance($PAGE->url, $workflow);
 if ($form->is_cancelled()) {

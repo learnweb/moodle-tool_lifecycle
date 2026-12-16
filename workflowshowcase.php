@@ -52,7 +52,7 @@ $PAGE->set_pagelayout('admin');
 
 $renderer = $PAGE->get_renderer('tool_lifecycle');
 
-$heading = get_string('pluginname', 'tool_lifecycle')." / ".get_string('workflow_showcase_header', 'tool_lifecycle');
+$heading = get_string('pluginname', 'tool_lifecycle') . " / " . get_string('workflow_showcase_header', 'tool_lifecycle');
 $PAGE->set_heading($SITE->fullname);
 echo $renderer->header($heading);
 $tabrow = tabs::get_tabrow();
@@ -63,7 +63,8 @@ $PAGE->requires->js_call_amd('tool_lifecycle/filtershowcase', 'init');
 echo $OUTPUT->box_start();
 
 $records = $DB->get_records_sql(
-    'SELECT * FROM {tool_lifecycle_workflow} ORDER BY title ASC');
+    'SELECT * FROM {tool_lifecycle_workflow} ORDER BY title ASC'
+);
 
 $data = new stdClass();
 $data->workflows = [];
@@ -90,12 +91,12 @@ foreach ($records as $record) {
     $triggers = trigger_manager::get_triggers_for_workflow($record->id);
     if ($triggers) {
         foreach ($triggers as $key => $trigger) {
-            $triggertitle = "[".$trigger->subpluginname."] ".$trigger->instancename;
+            $triggertitle = "[" . $trigger->subpluginname . "] " . $trigger->instancename;
             $lib = lib_manager::get_trigger_lib($trigger->subpluginname);
             $triggericon = $lib->get_icon();
             $triggerstr .= $OUTPUT->pix_icon($triggericon, $triggertitle);
-            $usedtriggersubplugins["lifecycle-".$trigger->subpluginname] = $trigger->subpluginname;
-            $cardclasses[] = 'lifecycle-'.$trigger->subpluginname;
+            $usedtriggersubplugins["lifecycle-" . $trigger->subpluginname] = $trigger->subpluginname;
+            $cardclasses[] = 'lifecycle-' . $trigger->subpluginname;
         }
     } else {
         $triggerstr = "--";
@@ -104,20 +105,22 @@ foreach ($records as $record) {
     $steps = step_manager::get_step_instances($record->id);
     if ($steps) {
         foreach ($steps as $key => $step) {
-            $steptitle = "[".$step->subpluginname."] ".$step->instancename;
+            $steptitle = "[" . $step->subpluginname . "] " . $step->instancename;
             $lib = lib_manager::get_step_lib($step->subpluginname);
             $stepicon = $lib->get_icon();
             $stepsstr .= $OUTPUT->pix_icon($stepicon, $steptitle);
-            $usedstepsubplugins["lifecycle-".$step->subpluginname] = $step->subpluginname;
-            $cardclasses[] = "lifecycle-".$step->subpluginname;
+            $usedstepsubplugins["lifecycle-" . $step->subpluginname] = $step->subpluginname;
+            $cardclasses[] = "lifecycle-" . $step->subpluginname;
         }
     } else {
         $stepsstr = "--";
     }
-    $downloadlink = new \moodle_url($PAGE->url,
+    $downloadlink = new \moodle_url(
+        $PAGE->url,
         ['action' => action::WORKFLOW_BACKUP,
             'workflowid' => $record->id,
-            'sesskey' => sesskey()]);
+        'sesskey' => sesskey()]
+    );
     if ($forum) {
         if ($discussion = $DB->get_field('tool_lifecycle_workflow', 'forum_discussion', ['id' => $record->id])) {
             $discussions = $DB->count_records('forum_posts', ['discussion' => $discussion]);
@@ -127,20 +130,26 @@ foreach ($records as $record) {
             $discussiontooltip = get_string('discussionstart', 'tool_lifecycle');
         }
         $discussionclass = $discussions == 0 ? 'secondary' : 'primary';
-        $discussionlink = new \moodle_url($PAGE->url,
+        $discussionlink = new \moodle_url(
+            $PAGE->url,
             ['action' => action::WORKFLOW_DISCUSSION,
                 'workflowid' => $record->id,
-                'sesskey' => sesskey()]);
+            'sesskey' => sesskey()]
+        );
     } else {
         $discussion = null;
         $discussions = 0;
         $discussionclass = "";
         $discussionlink = "";
     }
-    $workflowlink = new \moodle_url(urls::WORKFLOW_DETAILS,
-        ['wf' => $record->id]);
-    $workflowdescriptionlink = new \moodle_url(urls::EDIT_WORKFLOW,
-        ['wf' => $record->id]);
+    $workflowlink = new \moodle_url(
+        urls::WORKFLOW_DETAILS,
+        ['wf' => $record->id]
+    );
+    $workflowdescriptionlink = new \moodle_url(
+        urls::EDIT_WORKFLOW,
+        ['wf' => $record->id]
+    );
 
     $workflow = [
         'id' => $record->id,
@@ -172,10 +181,20 @@ $stepsubplugins = array_unique($usedstepsubplugins);
 asort($stepsubplugins);
 $headerdata = new stdClass();
 $headerdata->uploadlink = new \moodle_url($CFG->wwwroot . '/admin/tool/lifecycle/uploadworkflow.php', ['sesskey' => sesskey()]);
-$headerdata->filtertriggerselect = \html_writer::select($triggersubplugins, 'filtertrigger_select', '',
-    get_string('choosedots'), ['class' => 'd-inline-block showcasefilterselect']);
-$headerdata->filterstepselect = \html_writer::select($stepsubplugins, 'filterstep_select', '',
-    get_string('choosedots'), ['class' => 'd-inline-block showcasefilterselect']);
+$headerdata->filtertriggerselect = \html_writer::select(
+    $triggersubplugins,
+    'filtertrigger_select',
+    '',
+    get_string('choosedots'),
+    ['class' => 'd-inline-block showcasefilterselect']
+);
+$headerdata->filterstepselect = \html_writer::select(
+    $stepsubplugins,
+    'filterstep_select',
+    '',
+    get_string('choosedots'),
+    ['class' => 'd-inline-block showcasefilterselect']
+);
 echo $OUTPUT->render_from_template('tool_lifecycle/workflowshowcase_header', $headerdata);
 
 echo $OUTPUT->render_from_template('tool_lifecycle/workflowshowcase_card', $data);

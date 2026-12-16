@@ -21,6 +21,7 @@
  * @copyright  2022 Justus Dieckmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\table;
 
 use core_date;
@@ -42,7 +43,6 @@ require_once(__DIR__ . '/../../../lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class select_workflow_table extends \flexible_table {
-
     /**
      * Constructor for workflow_table.
      * @param int $uniqueid Unique id of this table.
@@ -143,11 +143,17 @@ class select_workflow_table extends \flexible_table {
         global $USER;
 
         if ($row->timedeactive) {
-            return userdate($row->timedeactive, get_string('strftimedatetime'),
-                core_date::get_user_timezone($USER));
+            return userdate(
+                $row->timedeactive,
+                get_string('strftimedatetime'),
+                core_date::get_user_timezone($USER)
+            );
         } else if ($row->timeactive) {
-            return userdate($row->timeactive, get_string('strftimedatetime'),
-                core_date::get_user_timezone($USER));
+            return userdate(
+                $row->timeactive,
+                get_string('strftimedatetime'),
+                core_date::get_user_timezone($USER)
+            );
         } else {
             return '';
         }
@@ -163,8 +169,10 @@ class select_workflow_table extends \flexible_table {
     public function col_tools($row) {
         global $PAGE;
         $createcopy = get_string('create_copy', 'tool_lifecycle');
-        return \html_writer::link(new \moodle_url($PAGE->url, ['wf' => $row->id]),
-            $createcopy, ['class' => 'btn btn-primary', 'title' => $createcopy]);
+        return \html_writer::link(
+            new \moodle_url($PAGE->url, ['wf' => $row->id]),
+            $createcopy,
+            ['class' => 'btn btn-primary', 'title' => $createcopy]
+        );
     }
-
 }

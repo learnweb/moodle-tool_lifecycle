@@ -14,6 +14,9 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+// phpcs:disable PSR12.ControlStructures.ControlStructureSpacing.FirstExpressionLine
+
+
 /**
  * Manager for Life Cycle Processes
  *
@@ -40,7 +43,6 @@ use tool_lifecycle\event\process_rollback;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class process_manager {
-
     /**
      * Creates a process for the course for a certain workflow.
      * @param int $courseid id of the course
@@ -77,8 +79,12 @@ class process_manager {
             throw new \moodle_exception('trigger_does_not_exist', 'tool_lifecycle');
         }
         $workflow = workflow_manager::get_workflow($trigger->workflowid);
-        if (!$workflow || !workflow_manager::is_active($workflow->id) || !workflow_manager::is_valid($workflow->id) ||
-                $workflow->manually !== true) {
+        if (
+            !$workflow ||
+            !workflow_manager::is_active($workflow->id) ||
+            !workflow_manager::is_valid($workflow->id) ||
+            $workflow->manually !== true
+        ) {
             throw new \moodle_exception('cannot_trigger_workflow_manually', 'tool_lifecycle');
         }
         return self::create_process($courseid, $workflow->id);
@@ -93,8 +99,12 @@ class process_manager {
     public static function get_processes($wfid = null) {
         global $DB;
         // Detect processes of not existing courses and move them to the proc_error table.
-        $processeswithoutcourse = $DB->get_fieldset_select('tool_lifecycle_process', 'id',
-            "courseid not in (SELECT id FROM {course}) ", []);
+        $processeswithoutcourse = $DB->get_fieldset_select(
+            'tool_lifecycle_process',
+            'id',
+            "courseid not in (SELECT id FROM {course}) ",
+            []
+        );
         foreach ($processeswithoutcourse as $processid) {
             $process = self::get_process_by_id($processid, true);
             $e = new \Exception(get_string('process_withnotexistingcourse', 'tool_lifecycle'));
@@ -151,7 +161,7 @@ class process_manager {
     public static function count_processes_by_workflow_created_today($workflowid) {
         global $DB;
 
-        $todaystart = date('Y-m-d 00:00:00', );
+        $todaystart = date('Y-m-d 00:00:00');
         $todayend   = date('Y-m-d 00:00:00', strtotime('+1 day'));
         $tstart = strtotime($todaystart);
         $tend   = strtotime($todayend);
@@ -252,6 +262,8 @@ class process_manager {
         $DB->update_record('tool_lifecycle_process', $process);
     }
 
+// phpcs:disable PSR12.ControlStructures.ControlStructureSpacing.LineIndent
+// phpcs:disable PSR2.Methods.FunctionCallSignature.Indent
     /**
      * Currently only removes the current process.
      * @param process $process process the rollback should be triggered for.
@@ -262,8 +274,15 @@ class process_manager {
 
         try {
             process_rollback::event_from_process($process)->trigger();
-            if (!$tosortindex = $DB->get_field('tool_lifecycle_step',
-                'rollbacktosortindex', ['workflowid' => $process->workflowid, 'sortindex' => $process->stepindex])) {
+            if (!$tosortindex = $DB->get_field(
+                'tool_lifecycle_step',
+                'rollbacktosortindex',
+                [
+                    'workflowid' => $process->workflowid,
+                    'sortindex' => $process->stepindex,
+                ]
+            )
+            ) {
                 $tosortindex = 0;
             }
             for ($i = $process->stepindex; $i > $tosortindex; $i--) {
@@ -287,6 +306,9 @@ class process_manager {
         }
         return true;
     }
+
+// phpcs:enable PSR12.ControlStructures.ControlStructureSpacing.LineIndent
+// phpcs:enable PSR2.Methods.FunctionCallSignature.Indent
 
     /**
      * Removes the process and all data connected to it.
@@ -314,6 +336,8 @@ class process_manager {
         }
     }
 
+// phpcs:disable PSR12.ControlStructures.ControlStructureSpacing.Indent
+// phpcs:disable PSR2.Methods.FunctionCallSignature.Indent
     /**
      * Defines if a course is already part of a(nother workflow's) process.
      * @param int $courseid
@@ -324,13 +348,21 @@ class process_manager {
     public static function has_other_process($courseid, $workflowid) {
         global $DB;
 
-        if (!$ret = $DB->record_exists_select('tool_lifecycle_process',
-            "courseid = $courseid and workflowid <> $workflowid")) {
-            $ret = $DB->record_exists_select('tool_lifecycle_proc_error',
-                "courseid = $courseid and workflowid <> $workflowid");
+        if (!$ret = $DB->record_exists_select(
+            'tool_lifecycle_process',
+            "courseid = $courseid and workflowid <> $workflowid"
+            )
+        ) {
+            $ret = $DB->record_exists_select(
+                'tool_lifecycle_proc_error',
+                "courseid = $courseid and workflowid <> $workflowid"
+            );
         }
         return $ret;
     }
+
+// phpcs:enable PSR12.ControlStructures.ControlStructureSpacing.Indent
+// phpcs:enable PSR2.Methods.FunctionCallSignature.Indent
 
     /**
      * Callback for the course deletion observer.
@@ -417,6 +449,9 @@ class process_manager {
         return self::rollback_process($process);
     }
 
+// phpcs:disable PSR12.ControlStructures.ControlStructureSpacing.LineIndent
+// phpcs:disable PSR2.Methods.FunctionCallSignature.Indent
+
     /**
      * Return to process from process-error-table.
      * @param int $processerrorid the processid of the process error table
@@ -434,8 +469,14 @@ class process_manager {
             unset($process->errorhash);
             unset($process->errortimecreated);
             // Push back to process table only if no other course process exists.
-            if (!$processid = $DB->get_field('tool_lifecycle_process', 'id',
-                ['courseid' => $process->courseid])) {
+            if (!$processid = $DB->get_field(
+                'tool_lifecycle_process',
+                'id',
+                [
+                    'courseid' => $process->courseid,
+                ]
+            )
+            ) {
                 $process->id = $DB->insert_record('tool_lifecycle_process', $process, true);
             } else {
                 $process->id = $processid;
@@ -445,4 +486,6 @@ class process_manager {
         }
         return $process;
     }
+// phpcs:enable PSR12.ControlStructures.ControlStructureSpacing.LineIndent
+// phpcs:enable PSR2.Methods.FunctionCallSignature.Indent
 }

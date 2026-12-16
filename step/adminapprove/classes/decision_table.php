@@ -40,7 +40,6 @@ require_once($CFG->libdir . '/tablelib.php');
  * Table to show to be processed courses.
  */
 class decision_table extends \table_sql {
-
     /**
      * @var array "cached" lang strings
      */
@@ -108,12 +107,13 @@ class decision_table extends \table_sql {
         $this->define_columns(['checkbox', 'courseid', 'course', 'category', 'startdate', 'tools']);
         $this->column_class('tools', 'text-nowrap');
         $this->define_headers(
-                [\html_writer::checkbox('checkall', null, false),
+            [\html_writer::checkbox('checkall', null, false),
                         get_string('courseid', 'lifecyclestep_adminapprove'),
                         get_string('course'),
                         get_string('category'),
                         get_string('startdate'),
-                        get_string('tools', 'lifecyclestep_adminapprove')]);
+            get_string('tools', 'lifecyclestep_adminapprove')]
+        );
         $this->column_nosort = ['checkbox', 'tools'];
         $fields = 'm.id, w.displaytitle as workflow, c.id as courseid, c.fullname as course, cc.name as category, s.id as sid,
             c.startdate, m.status, p.workflowid as wfid, p.stepindex';
@@ -196,8 +196,11 @@ class decision_table extends \table_sql {
 
         if ($row->startdate) {
             $dateformat = get_string('strftimedate', 'langconfig');
-            return userdate($row->startdate, $dateformat,
-                core_date::get_user_timezone($USER));
+            return userdate(
+                $row->startdate,
+                $dateformat,
+                core_date::get_user_timezone($USER)
+            );
         } else {
             return "-";
         }
@@ -264,7 +267,8 @@ class decision_table extends \table_sql {
 
         parent::wrap_html_start();
 
-        $output = \html_writer::empty_tag('input',
+        $output = \html_writer::empty_tag(
+            'input',
             [
                 'type' => 'button',
                 'action' => 'rollback',
@@ -275,7 +279,8 @@ class decision_table extends \table_sql {
                 'class' => 'selectedbutton btn btn-secondary mb-1',
             ]
         );
-        $output .= \html_writer::empty_tag('input',
+        $output .= \html_writer::empty_tag(
+            'input',
             [
                 'type' => 'button',
                 'action' => 'proceed',
@@ -316,6 +321,5 @@ class decision_table extends \table_sql {
         $output .= $OUTPUT->render($button);
 
         echo $output;
-
     }
 }

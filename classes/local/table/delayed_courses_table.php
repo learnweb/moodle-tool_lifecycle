@@ -21,13 +21,13 @@
  * @copyright  2019 Justus Dieckmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\table;
 
 use core_date;
 use moodle_url;
 use tool_lifecycle\local\manager\delayed_courses_manager;
 use tool_lifecycle\urls;
-
 
 defined('MOODLE_INTERNAL') || die;
 
@@ -41,7 +41,6 @@ require_once($CFG->libdir . '/tablelib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class delayed_courses_table extends \table_sql {
-
     /** @var null|int|string $workflow workflow to filter for. Might be workflowid or "global" to filter for global delays. */
     private $workflow;
 
@@ -78,13 +77,16 @@ class delayed_courses_table extends \table_sql {
             $fields .= 'null as workflowid, null as workflow, null AS workflowdelay, null AS workflowcount, ';
         }
 
-        if ($selectglobaldelays && !$selectseperatedelays) { // Only globaldelays.
+        if ($selectglobaldelays && !$selectseperatedelays) {
+            // Only globaldelays.
             $fields .= 'd.delayeduntil AS globaldelay, ';
             $fields .= 'd.delaytype as delaytype ';
-        } else if (!$selectglobaldelays) { // Only workflowdelays.
+        } else if (!$selectglobaldelays) {
+            // Only workflowdelays.
             $fields .= 'null AS globaldelay, wfdelay.workflowdelay, ';
             $fields .= 'wfdelay.delaytype as delaytype ';
-        } else { // Both.
+        } else {
+            // Both.
             $fields .= 'd.delayeduntil AS globaldelay, wfdelay.workflowdelay, ';
             $fields .= 'COALESCE(d.delaytype, wfdelay.delaytype) as delaytype ';
         }
@@ -177,7 +179,7 @@ class delayed_courses_table extends \table_sql {
             if ($row->workflowcount == 1) {
                 $typehtml = delayed_courses_manager::delaytype_html($row->delaytype);
                 $text = get_string('delayed_globally_and_seperately_for_one', 'tool_lifecycle');
-                $html = \html_writer::link($url, $text).$typehtml;
+                $html = \html_writer::link($url, $text) . $typehtml;
             } else if ($row->workflowcount > 1) {
                 $text = $this->get_worklows_multiple($row, $url);
                 $html = $text;
@@ -186,19 +188,25 @@ class delayed_courses_table extends \table_sql {
                 $date = userdate($row->globaldelay, $dateformat, core_date::get_user_timezone($USER));
                 $typehtml = delayed_courses_manager::delaytype_html($row->delaytype);
                 $text = get_string('delayed_globally', 'tool_lifecycle', $date);
-                $html = \html_writer::link($url, $text).$typehtml;
+                $html = \html_writer::link($url, $text) . $typehtml;
             }
         } else {
             if ($row->workflowcount <= 0) {
                 $html = '';
             } else if ($row->workflowcount == 1) {
                 $dateformat = get_string('strftimedatetimeshort', 'core_langconfig');
-                $date = userdate($row->workflowdelay, $dateformat,
-                    core_date::get_user_timezone($USER));
+                $date = userdate(
+                    $row->workflowdelay,
+                    $dateformat,
+                    core_date::get_user_timezone($USER)
+                );
                 $typehtml = delayed_courses_manager::delaytype_html($row->delaytype);
-                $text = get_string('delayed_for_workflow_until', 'tool_lifecycle',
-                        ['name' => $row->workflow, 'date' => $date]);
-                $html = \html_writer::link($url, $text).$typehtml;
+                $text = get_string(
+                    'delayed_for_workflow_until',
+                    'tool_lifecycle',
+                    ['name' => $row->workflow, 'date' => $date]
+                );
+                $html = \html_writer::link($url, $text) . $typehtml;
             } else {
                 $text = $this->get_worklows_multiple($row, $url);
                 $html = $text;
@@ -222,19 +230,28 @@ class delayed_courses_table extends \table_sql {
         $html = '';
         $dateformat = get_string('strftimedatetimeshort', 'core_langconfig');
         if ($row->globaldelay >= time()) {
-            $date = userdate($row->globaldelay, $dateformat,
-                core_date::get_user_timezone($USER));
+            $date = userdate(
+                $row->globaldelay,
+                $dateformat,
+                core_date::get_user_timezone($USER)
+            );
             $typehtml = delayed_courses_manager::delaytype_html($row->delaytype);
             $text = get_string('globally_until_date', 'tool_lifecycle', $date);
-            $html .= \html_writer::link($url, $text).$typehtml."<br>";
+            $html .= \html_writer::link($url, $text) . $typehtml . "<br>";
         }
         if ($row->workflowcount == 1) {
-            $date = userdate($row->workflowdelay, $dateformat,
-                core_date::get_user_timezone($USER));
+            $date = userdate(
+                $row->workflowdelay,
+                $dateformat,
+                core_date::get_user_timezone($USER)
+            );
             $typehtml = delayed_courses_manager::delaytype_html($row->delaytype);
-            $text = get_string('name_until_date', 'tool_lifecycle',
-                    ['name' => $row->workflow, 'date' => $date]);
-            $html .= \html_writer::link($url, $text).$typehtml;
+            $text = get_string(
+                'name_until_date',
+                'tool_lifecycle',
+                ['name' => $row->workflow, 'date' => $date]
+            );
+            $html .= \html_writer::link($url, $text) . $typehtml;
         } else if ($row->workflowcount > 1) {
             $sql = 'SELECT dw.id, dw.delayeduntil, w.title, w.id as workflowid
                     FROM {tool_lifecycle_delayed_workf} dw
@@ -243,13 +260,19 @@ class delayed_courses_table extends \table_sql {
                     AND w.timeactive IS NOT NULL';
             $records = $DB->get_records_sql($sql, ['courseid' => $row->courseid]);
             foreach ($records as $record) {
-                $date = userdate($record->delayeduntil, $dateformat,
-                    core_date::get_user_timezone($USER));
+                $date = userdate(
+                    $record->delayeduntil,
+                    $dateformat,
+                    core_date::get_user_timezone($USER)
+                );
                 $typehtml = delayed_courses_manager::delaytype_html($row->delaytype);
-                $text = get_string('name_until_date', 'tool_lifecycle',
-                        ['name' => $record->title, 'date' => $date]);
+                $text = get_string(
+                    'name_until_date',
+                    'tool_lifecycle',
+                    ['name' => $record->title, 'date' => $date]
+                );
                 $url = new moodle_url($url, ['wf' => $record->workflowid]);
-                $html .= \html_writer::link($url, $text).$typehtml."<br>";
+                $html .= \html_writer::link($url, $text) . $typehtml . "<br>";
             }
         }
         return $html;
@@ -276,8 +299,10 @@ class delayed_courses_table extends \table_sql {
             $params['workflow'] = $this->workflow;
         }
 
-        $button = new \single_button(new \moodle_url($PAGE->url, $params),
-                get_string('delete_delay', 'tool_lifecycle'));
+        $button = new \single_button(
+            new \moodle_url($PAGE->url, $params),
+            get_string('delete_delay', 'tool_lifecycle')
+        );
         return $OUTPUT->render($button);
     }
 }

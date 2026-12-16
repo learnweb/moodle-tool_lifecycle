@@ -23,6 +23,7 @@
  * @copyright  2018 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle;
 
 defined('MOODLE_INTERNAL') || die();
@@ -43,7 +44,6 @@ use tool_lifecycle\local\manager\workflow_manager;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class workflow_activate_disable_duplicate_test extends workflow_actions_testcase {
-
     /**
      * Test to activate the first workflow.
      * @covers \tool_lifecycle\local\manager\workflow_manager
@@ -114,5 +114,4 @@ final class workflow_activate_disable_duplicate_test extends workflow_actions_te
         $duplicatestepcount = count(\tool_lifecycle\local\manager\step_manager::get_step_instances($duplicate->id));
         $this->assertEquals($workflow1stepcount, $duplicatestepcount);
     }
-
 }

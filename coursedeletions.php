@@ -63,7 +63,7 @@ if ($download == 'csv') {
 $PAGE->set_pagetype('admin-setting-' . 'tool_lifecycle');
 $PAGE->set_pagelayout('admin');
 $renderer = $PAGE->get_renderer('tool_lifecycle');
-$heading = get_string('pluginname', 'tool_lifecycle')." / ".get_string('course_deletions_list_header', 'tool_lifecycle');
+$heading = get_string('pluginname', 'tool_lifecycle') . " / " . get_string('course_deletions_list_header', 'tool_lifecycle');
 $PAGE->set_heading($SITE->fullname);
 echo $renderer->header($heading);
 $tabrow = tabs::get_tabrow();
@@ -94,7 +94,6 @@ if ($sums = $DB->get_record_sql($sql, $params)) {
 $filterform->display();
 
 if ($records) {
-
     $data = [
         'records' => $records,
         'modules' => $modules,
@@ -103,10 +102,14 @@ if ($records) {
         'numberofcoursedeletions' => get_string('numberofcoursedeletions', 'tool_lifecycle'),
         'numberofmodules' => get_string('numberofmodules', 'tool_lifecycle'),
         'numberofparticipants' => get_string('numberofparticipants', 'tool_lifecycle'),
-        'downloadlinkcsv' => html_writer::link($PAGE->url->out(false, ['download' => 'csv']),
-            get_string('downloadcsv', 'tool_lifecycle')),
-        'downloadlinkxlsx' => html_writer::link($PAGE->url->out(false, ['download' => 'xlsx']),
-            get_string('downloadxlsx', 'tool_lifecycle')),
+        'downloadlinkcsv' => html_writer::link(
+            $PAGE->url->out(false, ['download' => 'csv']),
+            get_string('downloadcsv', 'tool_lifecycle')
+        ),
+        'downloadlinkxlsx' => html_writer::link(
+            $PAGE->url->out(false, ['download' => 'xlsx']),
+            get_string('downloadxlsx', 'tool_lifecycle')
+        ),
     ];
 
     echo $OUTPUT->render_from_template(
@@ -115,15 +118,8 @@ if ($records) {
     );
 
     $table->out(100, true);
-
 } else {
-
     echo get_string('nocoursesdeleted', 'tool_lifecycle');
-
 }
 
 echo $renderer->footer();
-
-
-
-

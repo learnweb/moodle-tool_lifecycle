@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\entity;
 
 /**
@@ -31,7 +32,6 @@ namespace tool_lifecycle\local\entity;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class process {
-
     /** @var int $id Id of the process*/
     public $id;
 
@@ -67,8 +67,16 @@ class process {
      * @param null $timestepchanged Date the process was moved to the current step instance.
      * @param null $timestampcreated Date the process was created.
      */
-    private function __construct($id, $workflowid, $courseid, $context, $stepindex, $waiting = false,
-                                 $timestepchanged = null, $timestampcreated = null) {
+    private function __construct(
+        $id,
+        $workflowid,
+        $courseid,
+        $context,
+        $stepindex,
+        $waiting = false,
+        $timestepchanged = null,
+        $timestampcreated = null
+    ) {
         $this->id = $id;
         $this->workflowid = $workflowid;
         $this->courseid = $courseid;
@@ -118,17 +126,17 @@ class process {
         } else {
             $context = "";
         }
-        $instance = new self($record->id,
-                $record->workflowid,
-                $record->courseid,
-                $context,
-                $stepindex,
-                $waiting,
-                $record->timestepchanged,
-                $record->timestampcreated,
+        $instance = new self(
+            $record->id,
+            $record->workflowid,
+            $record->courseid,
+            $context,
+            $stepindex,
+            $waiting,
+            $record->timestepchanged,
+            $record->timestampcreated,
         );
 
         return $instance;
     }
-
 }

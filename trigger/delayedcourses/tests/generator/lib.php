@@ -28,7 +28,6 @@ use tool_lifecycle\local\manager\workflow_manager;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class tool_lifecycle_trigger_delayedcourses_generator extends testing_module_generator {
-
     /**
      * Creates a trigger delayedcourses for an artificial workflow without steps.
      * @return trigger_subplugin the delayedcourses trigger.

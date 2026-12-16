@@ -136,7 +136,6 @@ if ($action) {
         }
 
         $redurl = new \moodle_url("/admin/tool/lifecycle/step/adminapprove/index.php");
-
     } else if ($action == PROCEED || $action == ROLLBACK) {
         if (is_array($ids) && count($ids) > 0 && ($action == PROCEED || $action == ROLLBACK)) {
             [$insql, $inparams] = $DB->get_in_or_equal($ids);
@@ -160,8 +159,10 @@ if ($action) {
 
 $renderer = $PAGE->get_renderer('tool_lifecycle');
 
-$heading = get_string('pluginname', 'tool_lifecycle')." / ".get_string('adminapprovals',
-        'lifecyclestep_adminapprove') . ': ' . get_string('step', 'tool_lifecycle') . ' ' . $step->instancename;
+$heading = get_string('pluginname', 'tool_lifecycle') . " / " . get_string(
+    'adminapprovals',
+    'lifecyclestep_adminapprove'
+) . ': ' . get_string('step', 'tool_lifecycle') . ' ' . $step->instancename;
 $PAGE->set_heading($SITE->fullname);
 echo $renderer->header($heading);
 $tabparams = new stdClass();
@@ -177,12 +178,18 @@ $hasrecords = $DB->record_exists_sql('SELECT a.id FROM {lifecyclestep_adminappro
 if ($hasrecords) {
     $mform->display();
 
-    echo get_string('courses_waiting', 'lifecyclestep_adminapprove',
-            ['step' => $step->instancename, 'workflow' => $workflow->title]);
+    echo get_string(
+        'courses_waiting',
+        'lifecyclestep_adminapprove',
+        ['step' => $step->instancename, 'workflow' => $workflow->title]
+    );
 
     echo '<div class="mt-2">';
-    echo \html_writer::span('0', 'totalrows badge badge-primary badge-pill mr-1 mb-1',
-        ['id' => 'adminapprove_totalrows']);
+    echo \html_writer::span(
+        '0',
+        'totalrows badge badge-primary badge-pill mr-1 mb-1',
+        ['id' => 'adminapprove_totalrows']
+    );
     echo \html_writer::span(get_string('courses'));
     echo '</div>';
 
@@ -191,8 +198,11 @@ if ($hasrecords) {
 
     $PAGE->requires->js_call_amd('lifecyclestep_adminapprove/init', 'init', [$table->totalrows]);
 } else {
-    echo get_string('no_courses_waiting', 'lifecyclestep_adminapprove',
-            ['step' => $step->instancename, 'workflow' => $workflow->title]);
+    echo get_string(
+        'no_courses_waiting',
+        'lifecyclestep_adminapprove',
+        ['step' => $step->instancename, 'workflow' => $workflow->title]
+    );
 }
 
 echo $OUTPUT->footer();

@@ -34,7 +34,6 @@ use core\output\single_button;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class tool_lifecycle_renderer extends plugin_renderer_base {
-
     /**
      * Write the page footer
      */
@@ -64,5 +63,4 @@ class tool_lifecycle_renderer extends plugin_renderer_base {
     public function tabs($tabs, $id) {
         echo $this->output->tabtree($tabs, $id);
     }
-
 }

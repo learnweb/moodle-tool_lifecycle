@@ -52,7 +52,8 @@ function lifecycle_select_change_workflow($activewf) {
     global $OUTPUT, $DB, $PAGE;
 
     $records = $DB->get_records_sql(
-        'SELECT id, title, timeactive, timedeactive FROM {tool_lifecycle_workflow} ORDER BY title ASC');
+        'SELECT id, title, timeactive, timedeactive FROM {tool_lifecycle_workflow} ORDER BY title ASC'
+    );
 
     $url = $PAGE->url;
     $actionmenu = new \action_menu();
@@ -89,13 +90,12 @@ function lifecycle_get_workflow_discussion($workflowid, $forumid) {
 
     $postid = "";
     if (!$discussionid = $DB->get_field('tool_lifecycle_workflow', 'forum_discussion', ['id' => $workflowid])) {
-
         $timenow = time();
 
         $discussion = new stdClass();
         $discussion->course          = $forum->course;
         $discussion->forum           = $forum->id;
-        $discussion->name            = get_string('workflow', 'tool_lifecycle').": ".$workflow->title;
+        $discussion->name            = get_string('workflow', 'tool_lifecycle') . ": " . $workflow->title;
         $discussion->assessed        = $forum->assessed;
         $discussion->message         = "";
         $discussion->messageformat   = $forum->introformat;

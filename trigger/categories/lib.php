@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\trigger;
 
 use core_course_category;
@@ -40,7 +41,6 @@ require_once(__DIR__ . '/../../lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class categories extends base_automatic {
-
     /**
      * If check_course_code() returns true, code to check the given course is placed here
      * @param object $course
@@ -126,9 +126,13 @@ class categories extends base_automatic {
             'multiple' => true,
             'noselectionstring' => get_string('categories_noselection', 'lifecycletrigger_categories'),
         ];
-        $mform->addElement('autocomplete', 'categories',
+        $mform->addElement(
+            'autocomplete',
+            'categories',
             get_string('categories', 'lifecycletrigger_categories'),
-            $categories, $options);
+            $categories,
+            $options
+        );
         $mform->setType('categories', PARAM_SEQUENCE);
 
         $mform->addElement('advcheckbox', 'exclude', get_string('exclude', 'lifecycletrigger_categories'));

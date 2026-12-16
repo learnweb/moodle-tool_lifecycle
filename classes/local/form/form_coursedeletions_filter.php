@@ -21,6 +21,7 @@
  * @copyright  2021 Justus Dieckmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\form;
 
 use DateTime;
@@ -37,18 +38,19 @@ require_once($CFG->libdir . '/formslib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class form_coursedeletions_filter extends \moodleform {
-
     /**
      * Defines forms elements
      */
     public function definition() {
         $mform = $this->_form;
 
-        $mform->addElement('text', 'courseid', get_string('courseid', 'tool_lifecycle'),
-            ['size' => 7]);
+        $mform->addElement(
+            'text',
+            'courseid',
+            get_string('courseid', 'tool_lifecycle'),
+            ['size' => 7]
+        );
         $mform->setType('courseid', PARAM_ALPHANUM);
         $mform->addRule('courseid', null, 'numeric', null, 'client');
-
     }
-
 }

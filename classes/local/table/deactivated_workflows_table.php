@@ -21,6 +21,7 @@
  * @copyright  2018 Yorick Reum, JMU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\table;
 
 use tool_lifecycle\action;
@@ -41,7 +42,6 @@ require_once($CFG->libdir . '/tablelib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class deactivated_workflows_table extends workflow_table {
-
     /**
      * Constructor for deactivated_workflows_table.
      * @param int $uniqueid Unique id of this table.
@@ -90,18 +90,27 @@ class deactivated_workflows_table extends workflow_table {
 
         $alt = get_string('viewsteps', 'tool_lifecycle');
         $icon = 't/viewdetails';
-        $url = new \moodle_url(urls::WORKFLOW_DETAILS,
-            ['wf' => $row->id]);
-        $output .= $OUTPUT->action_icon($url, new \pix_icon($icon, $alt, 'moodle', ['title' => $alt]),
-            null, ['title' => $alt]);
+        $url = new \moodle_url(
+            urls::WORKFLOW_DETAILS,
+            ['wf' => $row->id]
+        );
+        $output .= $OUTPUT->action_icon(
+            $url,
+            new \pix_icon($icon, $alt, 'moodle', ['title' => $alt]),
+            null,
+            ['title' => $alt]
+        );
 
         if (workflow_manager::is_abortable($row->id)) {
             $alt = get_string('abortprocesses', 'tool_lifecycle');
             $icon = 't/stop';
-            $url = new \moodle_url(urls::DEACTIVATED_WORKFLOWS,
-                ['workflowid' => $row->id, 'action' => action::WORKFLOW_ABORT, 'sesskey' => sesskey()]);
+            $url = new \moodle_url(
+                urls::DEACTIVATED_WORKFLOWS,
+                ['workflowid' => $row->id, 'action' => action::WORKFLOW_ABORT, 'sesskey' => sesskey()]
+            );
             $confirmaction = new \confirm_action(get_string('abortprocesses_confirm', 'tool_lifecycle'));
-            $output .= $OUTPUT->action_icon($url,
+            $output .= $OUTPUT->action_icon(
+                $url,
                 new \pix_icon($icon, $alt, 'moodle', ['title' => $alt]),
                 $confirmaction,
                 ['title' => $alt]
@@ -117,10 +126,13 @@ class deactivated_workflows_table extends workflow_table {
         if (workflow_manager::is_removable($row->id)  || workflow_manager::is_deprecated($row->id)) {
             $alt = get_string('deleteworkflow', 'tool_lifecycle');
             $icon = 't/delete';
-            $url = new \moodle_url(urls::DEACTIVATED_WORKFLOWS,
-                ['workflowid' => $row->id, 'action' => action::WORKFLOW_DELETE, 'sesskey' => sesskey()]);
+            $url = new \moodle_url(
+                urls::DEACTIVATED_WORKFLOWS,
+                ['workflowid' => $row->id, 'action' => action::WORKFLOW_DELETE, 'sesskey' => sesskey()]
+            );
             $confirmaction = new \confirm_action(get_string('deleteworkflow_confirm', 'tool_lifecycle'));
-            $output .= $OUTPUT->action_icon($url,
+            $output .= $OUTPUT->action_icon(
+                $url,
                 new \pix_icon($icon, $alt, 'moodle', ['title' => $alt]),
                 $confirmaction,
                 ['title' => $alt]

@@ -21,6 +21,7 @@
  * @copyright  2025 Thomas Niedermaier University Münster
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\form;
 
 use tool_lifecycle\local\manager\workflow_manager;
@@ -37,7 +38,6 @@ require_once($CFG->libdir . '/formslib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class form_errors_filter extends \moodleform {
-
     /**
      * Defines forms elements
      */
@@ -56,7 +56,7 @@ class form_errors_filter extends \moodleform {
                 JOIN {tool_lifecycle_step} s ON pe.workflowid = s.workflowid AND pe.stepindex = s.sortindex
                 LEFT JOIN {course} c ON pe.courseid = c.id)";
         if ($workflows = $DB->get_records_sql($sql)) {
-            $workflowoptions[''] = get_string('choose').'...';
+            $workflowoptions[''] = get_string('choose') . '...';
             foreach ($workflows as $wf) {
                 $workflowoptions[$wf->id] = $wf->title;
             }
@@ -76,7 +76,7 @@ class form_errors_filter extends \moodleform {
             $params["workflow"] = $workflow;
         }
         if ($steps = $DB->get_records_sql($sql, $params)) {
-            $stepsoptions[''] = get_string('choose').'...';
+            $stepsoptions[''] = get_string('choose') . '...';
             foreach ($steps as $step) {
                 $stepsoptions[$step->id] = $step->instancename;
             }
@@ -96,13 +96,17 @@ class form_errors_filter extends \moodleform {
             $params["workflow"] = $workflow;
         }
         if ($courses = $DB->get_records_sql($sql, $params)) {
-            $coursesoptions[''] = get_string('choose').'...';
+            $coursesoptions[''] = get_string('choose') . '...';
             foreach ($courses as $course) {
                 $coursesoptions[$course->id] = $course->fullname;
             }
             $mform->addElement('select', 'course', get_string('course'), $coursesoptions);
-            $mform->addElement('text', 'courseid', get_string('courseid', 'tool_lifecycle'),
-                ['size' => 7]);
+            $mform->addElement(
+                'text',
+                'courseid',
+                get_string('courseid', 'tool_lifecycle'),
+                ['size' => 7]
+            );
             $mform->setType('courseid', PARAM_ALPHANUM);
             $addbuttons = true;
         }
@@ -111,5 +115,4 @@ class form_errors_filter extends \moodleform {
             $this->add_action_buttons(true, get_string('apply', 'tool_lifecycle'));
         }
     }
-
 }

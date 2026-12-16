@@ -33,7 +33,6 @@ require_once(__DIR__ . '/../../lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class customfielddelay extends base_automatic {
-
     /**
      * If check_course_code() returns true, code to check the given course is placed here
      * @param object $course
@@ -57,8 +56,12 @@ class customfielddelay extends base_automatic {
         $delay = settings_manager::get_settings($triggerid, settings_type::TRIGGER)['delay'];
         $fieldname = settings_manager::get_settings($triggerid, settings_type::TRIGGER)['customfield'];
         if (!($field = $DB->get_record('customfield_field', ['shortname' => $fieldname, 'type' => 'date']))) {
-            throw new \moodle_exception('missingfield',
-                'lifecycletrigger_customfielddelay', '', $fieldname);
+            throw new \moodle_exception(
+                'missingfield',
+                'lifecycletrigger_customfielddelay',
+                '',
+                $fieldname
+            );
         }
         $where = "c.id in (select cxt.instanceid from {context} cxt join {customfield_data} d " .
                     "ON d.contextid = cxt.id AND cxt.contextlevel=" . CONTEXT_COURSE . " " .
@@ -94,8 +97,11 @@ class customfielddelay extends base_automatic {
      */
     public function extend_add_instance_form_definition($mform) {
         global $DB;
-        $mform->addElement('duration', 'delay',
-            get_string('delay', 'lifecycletrigger_customfielddelay'));
+        $mform->addElement(
+            'duration',
+            'delay',
+            get_string('delay', 'lifecycletrigger_customfielddelay')
+        );
         $mform->addHelpButton('delay', 'delay', 'lifecycletrigger_customfielddelay');
         $fields = $DB->get_records('customfield_field', ['type' => 'date']);
         $choices = [];
@@ -103,15 +109,27 @@ class customfielddelay extends base_automatic {
             $choices[$field->shortname] = $field->name;
         }
         if ($choices) {
-            $mform->addElement('select', 'customfield',
-                get_string('customfield', 'lifecycletrigger_customfielddelay'), $choices);
-            $mform->addHelpButton('customfield', 'customfield',
-                'lifecycletrigger_customfielddelay');
+            $mform->addElement(
+                'select',
+                'customfield',
+                get_string('customfield', 'lifecycletrigger_customfielddelay'),
+                $choices
+            );
+            $mform->addHelpButton(
+                'customfield',
+                'customfield',
+                'lifecycletrigger_customfielddelay'
+            );
         } else {
-            $mform->addElement('static', 'nocustomfields',
+            $mform->addElement(
+                'static',
+                'nocustomfields',
                 get_string('nocustomfields_warning', 'lifecycletrigger_customfielddelay'),
-                    \html_writer::link(new moodle_url('/course/customfield.php'),
-                        get_string('nocustomfields_link', 'lifecycletrigger_customfielddelay')));
+                \html_writer::link(
+                    new moodle_url('/course/customfield.php'),
+                    get_string('nocustomfields_link', 'lifecycletrigger_customfielddelay')
+                )
+            );
         }
     }
 

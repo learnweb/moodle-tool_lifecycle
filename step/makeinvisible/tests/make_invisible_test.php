@@ -35,7 +35,6 @@ use tool_lifecycle\processor;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class make_invisible_test extends \advanced_testcase {
-
     /**
      * Setup the testcase.
      */
@@ -117,5 +116,4 @@ final class make_invisible_test extends \advanced_testcase {
         $this->assertFalse((bool) $course3->visible);
         $this->assertTrue((bool) $course4->visible);
     }
-
 }

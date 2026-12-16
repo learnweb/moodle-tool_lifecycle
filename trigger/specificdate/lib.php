@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\trigger;
 
 use DateTime;
@@ -40,7 +41,6 @@ require_once(__DIR__ . '/../../lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class specificdate extends base_automatic {
-
     /**
      * If check_course_code() returns true, code to check the given course is placed here
      * @param object $course
@@ -140,7 +140,8 @@ class specificdate extends base_automatic {
                 if ($timelastrunactive && $lastrun['yday'] == $today['yday'] && $lastrun['year'] == $today['year']) {
                     $nextrunoneyear = mktime(0, 0, 0, $today['mon'], $today['yday'], $today['year'] + 1);
                     $nextrun = min($nextrunoneyear, $nextrun);
-                } else { // Should run today.
+                } else {
+                    // Should run today.
                     $nextrun = $today;
                 }
             } else {

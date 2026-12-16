@@ -21,13 +21,14 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\manager;
 
 use tool_lifecycle\local\entity\workflow;
 use tool_lifecycle\settings_type;
 
 defined('MOODLE_INTERNAL') || die();
-require_once(__DIR__.'/../../../lib.php');
+require_once(__DIR__ . '/../../../lib.php');
 
 /**
  * Manager to retrieve the local settings for each lifecycle subplugin.
@@ -37,7 +38,6 @@ require_once(__DIR__.'/../../../lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class settings_manager {
-
     /**
      * Saves the local settings for a lifecycle subplugin instance.
      * @param int $instanceid id of the subplugininstance.
@@ -108,7 +108,8 @@ class settings_manager {
                 } else {
                     $cleanedvalue = clean_param($value, $setting->paramtype);
                 }
-                $record = $DB->get_record('tool_lifecycle_settings',
+                $record = $DB->get_record(
+                    'tool_lifecycle_settings',
                     [
                         'instanceid' => $instanceid,
                         'type' => $type,
@@ -188,9 +189,12 @@ class settings_manager {
         global $DB;
         self::validate_type($type);
 
-        $DB->delete_records('tool_lifecycle_settings',
-                ['instanceid' => $instanceid,
-                    'type' => $type, ]);
+        $DB->delete_records(
+            'tool_lifecycle_settings',
+            ['instanceid' => $instanceid,
+            'type' => $type,
+            ]
+        );
     }
 
     /**
@@ -203,5 +207,4 @@ class settings_manager {
             throw new \coding_exception('Invalid type value. "step" or "trigger" expected.');
         }
     }
-
 }

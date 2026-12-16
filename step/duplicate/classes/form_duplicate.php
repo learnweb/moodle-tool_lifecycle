@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace lifecyclestep_duplicate;
 
 use tool_lifecycle\local\manager\process_manager;
@@ -38,7 +39,6 @@ require_once($CFG->libdir . '/formslib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class form_duplicate extends \moodleform {
-
     /** @var int $processid Id of the process. */
     private $processid;
     /** @var int $stepid Id of the step instance. */
@@ -76,8 +76,11 @@ class form_duplicate extends \moodleform {
         $mform->setType('action', PARAM_TEXT);
         $mform->setDefault('action', 'duplicateform');
 
-        $mform->addElement('header', 'duplicate_course_header',
-            get_string('duplicate_course_header', 'lifecyclestep_duplicate'));
+        $mform->addElement(
+            'header',
+            'duplicate_course_header',
+            get_string('duplicate_course_header', 'lifecyclestep_duplicate')
+        );
 
         $elementname = 'shortname';
         $mform->addElement('text', $elementname, get_string('shortnamecourse'));
@@ -106,7 +109,5 @@ class form_duplicate extends \moodleform {
 
         $mform->setDefault('fullname', $course->fullname);
         $mform->setDefault('shortname', $course->shortname);
-
     }
-
 }

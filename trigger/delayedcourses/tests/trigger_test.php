@@ -38,7 +38,6 @@ require_once(__DIR__ . '/generator/lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class trigger_test extends \advanced_testcase {
-
     /**@var processor Instance of the lifecycle processor */
     private $processor;
 
@@ -80,12 +79,23 @@ final class trigger_test extends \advanced_testcase {
     public function test_include_delayedcourses(): void {
 
         $this->triggerinstance = generator::create_workflow_with_delayedcourses_trigger();
-        settings_manager::save_setting($this->triggerinstance->id, settings_type::TRIGGER,
-            $this->triggerinstance->subpluginname, 'includegenerallydelayed', 1);
-        delayed_courses_manager::set_course_delayed($this->coursedelayed->id,
-            3600, 1);
-        delayed_courses_manager::set_course_delayed_for_workflow($this->coursedelayedworkflow->id,
-            true, $this->triggerinstance->workflowid);
+        settings_manager::save_setting(
+            $this->triggerinstance->id,
+            settings_type::TRIGGER,
+            $this->triggerinstance->subpluginname,
+            'includegenerallydelayed',
+            1
+        );
+        delayed_courses_manager::set_course_delayed(
+            $this->coursedelayed->id,
+            3600,
+            1
+        );
+        delayed_courses_manager::set_course_delayed_for_workflow(
+            $this->coursedelayedworkflow->id,
+            true,
+            $this->triggerinstance->workflowid
+        );
 
         $triggeredcourses = $this->processor->get_course_recordset([$this->triggerinstance]);
         $founddelayed = false;
@@ -104,5 +114,4 @@ final class trigger_test extends \advanced_testcase {
         $this->assertTrue($founddelayed, 'The delayed course should have been triggered');
         $this->assertTrue($founddelayedworkflow, 'The course delayed for workflow should have been triggered');
     }
-
 }

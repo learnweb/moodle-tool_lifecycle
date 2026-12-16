@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\table;
 
 use core\exception\moodle_exception;
@@ -40,7 +41,6 @@ require_once($CFG->libdir . '/tablelib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class course_deletions_table extends \table_sql {
-
     /**
      * Constructor for course_deletions_table.
      * @param int $uniqueid Unique id of this table.
@@ -56,7 +56,6 @@ class course_deletions_table extends \table_sql {
         $params = [];
 
         if ($filterdata) {
-
             if ($filterdata->courseid) {
                 $where[] = 'd.courseid = :courseid';
                 $params['courseid'] = $filterdata->courseid;
@@ -64,12 +63,15 @@ class course_deletions_table extends \table_sql {
         }
 
         $this->sortable(true, 'timedeleted', 'DESC');
-        $this->set_sql('d.courseid, s.instancename as step, s.workflowid, d.modules,
+        $this->set_sql(
+            'd.courseid, s.instancename as step, s.workflowid, d.modules,
         d.participants, d.timedeleted',
             '{lifecyclestep_deletecourse} d LEFT JOIN
                    {course} c ON c.id = d.courseid LEFT JOIN
                    {tool_lifecycle_step} s ON s.id = d.stepid',
-            join(" AND ", $where), $params);
+            join(" AND ", $where),
+            $params
+        );
         $this->define_baseurl($PAGE->url);
         $this->init();
     }
@@ -78,7 +80,7 @@ class course_deletions_table extends \table_sql {
      * Initialize the table.
      */
     public function init() {
-        $this->define_columns(['courseid',  'step', 'timedeleted', 'modules', 'participants']);
+        $this->define_columns(['courseid', 'step', 'timedeleted', 'modules', 'participants']);
         $this->define_headers([
             get_string('courseid', 'tool_lifecycle'),
             get_string('step', 'tool_lifecycle'),
@@ -106,7 +108,10 @@ class course_deletions_table extends \table_sql {
      */
     public function col_timedeleted($row) {
         global $USER;
-        return userdate($row->timedeleted, '',
-            core_date::get_user_timezone($USER));
+        return userdate(
+            $row->timedeleted,
+            '',
+            core_date::get_user_timezone($USER)
+        );
     }
 }

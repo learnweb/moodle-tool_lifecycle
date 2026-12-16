@@ -20,6 +20,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\backup;
 
 defined('MOODLE_INTERNAL') || die();
@@ -42,7 +43,6 @@ use tool_lifecycle\settings_type;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class backup_lifecycle_workflow {
-
     /** @var $workflow workflow */
     private $workflow;
     /** @var $steps step_subplugin[] */
@@ -73,7 +73,7 @@ class backup_lifecycle_workflow {
     public function execute() {
         global $CFG;
         make_temp_directory('lifecycle');
-        $this->tempfilename = $CFG->tempdir .'/lifecycle/'. md5(sesskey().microtime());
+        $this->tempfilename = $CFG->tempdir . '/lifecycle/' . md5(sesskey() . microtime());
         if (!$handle = fopen($this->tempfilename, 'w+b')) {
             throw new \moodle_exception('cannotcreatetempdir');
         }

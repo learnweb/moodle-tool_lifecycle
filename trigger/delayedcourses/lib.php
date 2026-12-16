@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\trigger;
 
 use tool_lifecycle\local\manager\settings_manager;
@@ -39,7 +40,6 @@ require_once(__DIR__ . '/../lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class delayedcourses extends base_automatic {
-
     /**
      * If check_course_code() returns true, code to check the given course is placed here
      * @param int $course id of the course
@@ -101,9 +101,13 @@ class delayedcourses extends base_automatic {
      */
     public function extend_add_instance_form_definition($mform) {
 
-        $mform->addElement('advcheckbox', 'includegenerallydelayed', get_string('includegenerallydelayed',
-            'lifecycletrigger_delayedcourses'), get_string('includegenerallydelayed_help',
-            'lifecycletrigger_delayedcourses'));
+        $mform->addElement('advcheckbox', 'includegenerallydelayed', get_string(
+            'includegenerallydelayed',
+            'lifecycletrigger_delayedcourses'
+        ), get_string(
+            'includegenerallydelayed_help',
+            'lifecycletrigger_delayedcourses'
+        ));
         $mform->setType('includegenerallydelayed', PARAM_BOOL);
     }
 }

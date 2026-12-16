@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\table;
 
 use tool_lifecycle\local\manager\interaction_manager;
@@ -39,7 +40,6 @@ require_once($CFG->libdir . '/tablelib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class interaction_attention_table extends interaction_table {
-
     /**
      * Constructor for user interactions table.
      * @param int $uniqueid Unique id of this table.
@@ -176,15 +176,15 @@ class interaction_attention_table extends interaction_table {
     private function format_icon_link($action, $processid, $stepinstanceid, $alt) {
         global $PAGE, $OUTPUT;
 
-        $button = new \single_button(new \moodle_url($PAGE->url,
+        $button = new \single_button(new \moodle_url(
+            $PAGE->url,
             [
                 'stepid' => $stepinstanceid,
                 'action' => $action,
                 'processid' => $processid,
                 'sesskey' => sesskey(),
-            ]), $alt
-        );
+            ]
+        ), $alt);
         return $OUTPUT->render($button);
     }
-
 }

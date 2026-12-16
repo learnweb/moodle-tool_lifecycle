@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\step;
 
 use tool_lifecycle\local\entity\process;
@@ -43,8 +44,6 @@ require_once(__DIR__ . '/lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class interactionadminapprove extends interactionlibbase {
-
-
     /**
      * Returns the capability a user has to have to make decisions for a specific course.
      * @return string capability string.

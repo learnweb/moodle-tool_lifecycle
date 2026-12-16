@@ -21,6 +21,7 @@
  * @copyright 2026 Thomas Niedermaier University Münster
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\table;
 
 use core_date;
@@ -37,7 +38,6 @@ require_once($CFG->libdir . '/tablelib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class course_backups_deletionlog_table extends \table_sql {
-
     /** @var int $tablerows number of table rows effectively written */
     public $tablerows = 0;
 
@@ -54,12 +54,15 @@ class course_backups_deletionlog_table extends \table_sql {
         $this->caption = get_string('backupdeletionlogtable', 'lifecyclestep_deletebackup', $stepname);
         $this->captionattributes = ['class' => 'ml-3'];
 
-        $this->set_sql('b.id, b.courseid, c.shortname as courseshortname,
+        $this->set_sql(
+            'b.id, b.courseid, c.shortname as courseshortname,
                 c.fullname as coursefullname, b.files as filesdeleted, b.timestampdeleted',
             '{tool_lifecycle_deletebackup_log} b LEFT JOIN
                    {course} c ON c.id = b.courseid LEFT JOIN
                    {tool_lifecycle_step} s ON s.id = b.stepid',
-            'b.stepid = :stepid', ['stepid' => $stepid]);
+            'b.stepid = :stepid',
+            ['stepid' => $stepid]
+        );
         $this->define_baseurl($PAGE->url);
         $this->init();
     }
@@ -131,8 +134,11 @@ class course_backups_deletionlog_table extends \table_sql {
      */
     public function col_backupdeleted($row) {
         global $USER;
-        return userdate($row->timestampdeleted, '',
-            core_date::get_user_timezone($USER));
+        return userdate(
+            $row->timestampdeleted,
+            '',
+            core_date::get_user_timezone($USER)
+        );
     }
 
     /**
@@ -141,7 +147,7 @@ class course_backups_deletionlog_table extends \table_sql {
      * downloading.
      */
     public function wrap_html_finish() {
-        echo \html_writer::div(get_string('total')." ".get_string('page').": ".$this->tablerows." ".
+        echo \html_writer::div(get_string('total') . " " . get_string('page') . ": " . $this->tablerows . " " .
             get_string('courses'), 'm-3');
     }
 }

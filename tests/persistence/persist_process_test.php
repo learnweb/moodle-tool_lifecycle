@@ -22,7 +22,9 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle;
+
 defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/../../lib.php');
@@ -40,7 +42,6 @@ use tool_lifecycle\local\manager\process_manager;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class persist_process_test extends \advanced_testcase {
-
     /** @var workflow $workflow Instance of the workflow. */
     private $workflow;
 
@@ -112,5 +113,4 @@ final class persist_process_test extends \advanced_testcase {
         $loadedprocess = process_manager::get_process_by_id($process->id);
         $this->assertEquals(2, $loadedprocess->stepindex);
     }
-
 }

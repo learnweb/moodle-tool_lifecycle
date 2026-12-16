@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\table;
 
 use tool_lifecycle\action;
@@ -41,7 +42,6 @@ require_once(__DIR__ . '/../../../lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class active_automatic_workflows_table extends active_workflows_table {
-
     /**
      * Constructor for active_automatic_workflows_table.
      * @param int $uniqueid Unique id of this table.
@@ -52,8 +52,12 @@ class active_automatic_workflows_table extends active_workflows_table {
         parent::__construct($uniqueid);
         global $PAGE;
         $sqlwhere = 'timeactive IS NOT NULL AND (manually IS NULL OR manually = 0)';
-        $this->set_sql("id, title, displaytitle, timeactive, sortindex", '{tool_lifecycle_workflow}',
-            $sqlwhere, []);
+        $this->set_sql(
+            "id, title, displaytitle, timeactive, sortindex",
+            '{tool_lifecycle_workflow}',
+            $sqlwhere,
+            []
+        );
         $this->define_baseurl($PAGE->url);
         $this->pageable(false);
         $this->init();
@@ -108,5 +112,4 @@ class active_automatic_workflows_table extends active_workflows_table {
 
         return $output;
     }
-
 }

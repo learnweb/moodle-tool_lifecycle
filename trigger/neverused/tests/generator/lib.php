@@ -14,6 +14,8 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+// phpcs:disable PSR1.Classes.ClassDeclaration.MultipleClasses
+
 /**
  * lifecycletrigger_neverused generator tests
  *
@@ -41,7 +43,6 @@ defined('MOODLE_INTERNAL') || die();
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class tool_lifecycle_trigger_neverused_generator extends testing_module_generator {
-
     /**
      * Creates a trigger neverused for an artificial workflow without steps.
      * @return trigger_subplugin the created neverused trigger.
@@ -68,7 +69,6 @@ class tool_lifecycle_trigger_neverused_generator extends testing_module_generato
 
         return $trigger;
     }
-
 }
 
 /**

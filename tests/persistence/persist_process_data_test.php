@@ -22,7 +22,9 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle;
+
 defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/../../lib.php');
@@ -41,7 +43,6 @@ use tool_lifecycle\local\manager\step_manager;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class persist_process_data_test extends \advanced_testcase {
-
     /** @var process $process Instance of the process. */
     private $process;
 
@@ -86,5 +87,4 @@ final class persist_process_data_test extends \advanced_testcase {
         );
         $this->assertEquals(self::VALUE, $value);
     }
-
 }

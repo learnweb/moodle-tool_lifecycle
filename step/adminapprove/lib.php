@@ -39,7 +39,6 @@ require_once(__DIR__ . '/../lib.php');
  * Step to enable admins to approve processing steps.
  */
 class adminapprove extends libbase {
-
     /**
      * How many courses are new.
      * @var int
@@ -138,10 +137,13 @@ class adminapprove extends libbase {
             }
             foreach ($userstonotify as $userid) {
                 $receiver = core_user::get_user($userid);
-                email_to_user($receiver, \core_user::get_noreply_user(),
+                email_to_user(
+                    $receiver,
+                    \core_user::get_noreply_user(),
                     get_string('emailsubject', 'lifecyclestep_adminapprove'),
-                    get_string('emailcontent', 'lifecyclestep_adminapprove',  $obj),
-                    get_string('emailcontenthtml', 'lifecyclestep_adminapprove', $obj));
+                    get_string('emailcontent', 'lifecyclestep_adminapprove', $obj),
+                    get_string('emailcontenthtml', 'lifecyclestep_adminapprove', $obj)
+                );
             }
         }
     }
@@ -175,8 +177,12 @@ class adminapprove extends libbase {
         $mform->setType($elementname, PARAM_TEXT);
         $mform->setDefault($elementname, get_string('statusmessagedefault', 'lifecyclestep_adminapprove'));
 
-        $mform->addElement('static', 'statusmsgdefault', " ",
-            get_string('default').": ".get_string('statusmessagedefault', 'lifecyclestep_adminapprove'));
+        $mform->addElement(
+            'static',
+            'statusmsgdefault',
+            " ",
+            get_string('default') . ": " . get_string('statusmessagedefault', 'lifecyclestep_adminapprove')
+        );
 
         $buttons = [
             ['proceedbuttonlabel', get_string('proceed', 'lifecyclestep_adminapprove')],
@@ -190,14 +196,21 @@ class adminapprove extends libbase {
         foreach ($buttons as $button) {
             $elementname = $button[0];
 
-            $mform->addElement('text', $elementname,
-                get_string($elementname, 'lifecyclestep_adminapprove'));
+            $mform->addElement(
+                'text',
+                $elementname,
+                get_string($elementname, 'lifecyclestep_adminapprove')
+            );
             $mform->addHelpButton($elementname, $elementname, 'lifecyclestep_adminapprove');
             $mform->setType($elementname, PARAM_TEXT);
             $mform->setDefault($elementname, $button[1]);
 
-            $mform->addElement('static', $elementname."default", " ",
-                get_string('default').": ".$button[1]);
+            $mform->addElement(
+                'static',
+                $elementname . "default",
+                " ",
+                get_string('default') . ": " . $button[1]
+            );
         }
     }
 

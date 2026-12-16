@@ -14,6 +14,8 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+// phpcs:disable PSR1.Classes.ClassDeclaration.MultipleClasses
+
 /**
  * Interface for the subplugintype trigger.
  *
@@ -24,6 +26,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\trigger;
 
 use tool_lifecycle\local\response\trigger_response;
@@ -39,7 +42,6 @@ defined('MOODLE_INTERNAL') || die();
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class base {
-
     /**
      * The return value should be equivalent with the name of the subplugin folder.
      * @return string technical name of the subplugin
@@ -61,7 +63,6 @@ abstract class base {
      * @param mixed $oldvalue the old value
      */
     public function on_setting_changed($settingname, $newvalue, $oldvalue) {
-
     }
 
     /**
@@ -131,7 +132,6 @@ abstract class base {
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class base_automatic extends base {
-
     /**
      * If check_course_code() returns true, code to check the given course is placed here
      * @param \stdClass $course
@@ -212,7 +212,6 @@ abstract class base_automatic extends base {
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class base_manual extends base {
-
     /**
      * Defines if the trigger subplugin is started manually or automatically.
      * @return bool
@@ -229,7 +228,6 @@ abstract class base_manual extends base {
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class instance_setting {
-
     /** @var string name of the setting*/
     public $name;
 
@@ -250,5 +248,4 @@ class instance_setting {
         $this->paramtype = $paramtype;
         $this->editable = $editable;
     }
-
 }

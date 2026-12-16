@@ -44,7 +44,6 @@ use tool_lifecycle\local\entity\process;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class process_rollback extends \core\event\base {
-
     /**
      * Creates a process_rollback event from a process.
      *
@@ -143,5 +142,4 @@ class process_rollback extends \core\event\base {
         // No backup and restore.
         return false;
     }
-
 }

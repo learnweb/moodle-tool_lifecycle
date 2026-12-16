@@ -20,6 +20,7 @@
  * @copyright  2022 Justus Dieckmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle;
 
 use moodle_url;
@@ -33,7 +34,6 @@ use tool_lifecycle\local\entity\workflow;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class permission_and_navigation {
-
     /**
      * Check permission and setup breadcrumbs for the given workflow.
      * @param workflow $workflow
@@ -45,7 +45,8 @@ class permission_and_navigation {
             throw new \coding_exception('Workflow does not exists!');
         }
         if ($workflow->timedeactive) {
-            self::setup_deactived();;
+            self::setup_deactived();
+            ;
         } else if ($workflow->timeactive) {
             self::setup_active();
         } else {
@@ -84,8 +85,9 @@ class permission_and_navigation {
 
         navigation_node::override_active_url(new moodle_url('/admin/category.php', ['category' => 'lifecycle_category']));
         admin_externalpage_setup('tool_lifecycle_active_workflows');
-        $PAGE->navbar->add(get_string('deactivated_workflows_list_header', 'tool_lifecycle'),
-            new moodle_url(urls::DEACTIVATED_WORKFLOWS));
+        $PAGE->navbar->add(
+            get_string('deactivated_workflows_list_header', 'tool_lifecycle'),
+            new moodle_url(urls::DEACTIVATED_WORKFLOWS)
+        );
     }
-
 }

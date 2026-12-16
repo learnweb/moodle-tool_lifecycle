@@ -39,7 +39,6 @@ define('DELAYTYPE_FINISHED', 2);
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class delayed_courses_manager {
-
     /**
      * Sets a delay for a course for specific workflow.
      * @param int $courseid Id of the course.
@@ -55,7 +54,7 @@ class delayed_courses_manager {
             $workflow = workflow_manager::get_workflow($workfloworid);
             if (!$workflow) {
                 mtrace("Set course delayed: no workflow found. Course-ID:{$courseid},
-                var_dump workfloworid:". var_dump($workfloworid));
+                var_dump workfloworid:" . var_dump($workfloworid));
                 return;
             }
         }
@@ -70,8 +69,10 @@ class delayed_courses_manager {
             self::set_course_delayed($courseid, $duration, $delaytype);
         } else {
             $delayeduntil = time() + $duration;
-            $record = $DB->get_record('tool_lifecycle_delayed_workf',
-                        ['courseid' => $courseid, 'workflowid' => $workflow->id]);
+            $record = $DB->get_record(
+                'tool_lifecycle_delayed_workf',
+                ['courseid' => $courseid, 'workflowid' => $workflow->id]
+            );
             if (!$record) {
                 $record = new \stdClass();
                 $record->courseid = $courseid;
@@ -87,7 +88,6 @@ class delayed_courses_manager {
                 }
             }
         }
-
     }
 
     /**
@@ -149,8 +149,11 @@ class delayed_courses_manager {
      */
     public static function get_course_delayed_workflow($courseid, $workflowid) {
         global $DB;
-        $delayeduntil = $DB->get_field('tool_lifecycle_delayed_workf', 'delayeduntil',
-            ['courseid' => $courseid, 'workflowid' => $workflowid]);
+        $delayeduntil = $DB->get_field(
+            'tool_lifecycle_delayed_workf',
+            'delayeduntil',
+            ['courseid' => $courseid, 'workflowid' => $workflowid]
+        );
         return $delayeduntil ?? 0;
     }
 
@@ -210,11 +213,19 @@ class delayed_courses_manager {
         global $OUTPUT;
         $typehtml = "";
         if ($delaytype == DELAYTYPE_ROLLBACK) {
-            $typehtml = $OUTPUT->render(new \pix_icon('e/undo',
-                get_string('rolledback', 'tool_lifecycle'), 'moodle', ['class' => 'ml-1']));
+            $typehtml = $OUTPUT->render(new \pix_icon(
+                'e/undo',
+                get_string('rolledback', 'tool_lifecycle'),
+                'moodle',
+                ['class' => 'ml-1']
+            ));
         } else if ($delaytype == DELAYTYPE_FINISHED) {
-            $typehtml = $OUTPUT->render(new \pix_icon('e/tick',
-                get_string('finished', 'tool_lifecycle'), 'moodle', ['class' => 'ml-1']));
+            $typehtml = $OUTPUT->render(new \pix_icon(
+                'e/tick',
+                get_string('finished', 'tool_lifecycle'),
+                'moodle',
+                ['class' => 'ml-1']
+            ));
         }
         return $typehtml;
     }

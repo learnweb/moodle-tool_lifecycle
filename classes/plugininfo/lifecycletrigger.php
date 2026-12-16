@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\plugininfo;
 
 use core\plugininfo\base;
@@ -37,7 +38,6 @@ use tool_lifecycle\local\manager\workflow_manager;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class lifecycletrigger extends base {
-
     /**
      * Should there be a way to uninstall the plugin via the administration UI.
      *

@@ -21,6 +21,7 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle\local\manager;
 
 use tool_lifecycle\action;
@@ -36,7 +37,6 @@ use tool_lifecycle\settings_type;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class step_manager extends subplugin_manager {
-
     /**
      * Returns a step instance if one with the is is available.
      * @param int $stepinstanceid id of the step instance
@@ -63,7 +63,8 @@ class step_manager extends subplugin_manager {
      */
     public static function get_step_instance_by_workflow_index($workflowid, $sortindex) {
         global $DB;
-        $record = $DB->get_record('tool_lifecycle_step',
+        $record = $DB->get_record(
+            'tool_lifecycle_step',
             [
                 'workflowid' => $workflowid,
                 'sortindex' => $sortindex, ]
@@ -137,9 +138,11 @@ class step_manager extends subplugin_manager {
     private static function remove_from_sortindex(&$toberemoved) {
         global $DB;
         if (isset($toberemoved->sortindex)) {
-            $subplugins = $DB->get_records_select('tool_lifecycle_step',
+            $subplugins = $DB->get_records_select(
+                'tool_lifecycle_step',
                 'workflowid = :workflowid AND sortindex > :sortindex',
-                ['workflowid' => $toberemoved->workflowid, 'sortindex' => $toberemoved->sortindex]);
+                ['workflowid' => $toberemoved->workflowid, 'sortindex' => $toberemoved->sortindex]
+            );
             foreach ($subplugins as $record) {
                 $subplugin = step_subplugin::from_record($record);
                 $subplugin->sortindex--;
@@ -173,7 +176,6 @@ class step_manager extends subplugin_manager {
             if (!$up && $step->sortindex == $step->rollbacktosortindex + 1) {
                 return;
             }
-
         }
 
         $index = $step->sortindex;
@@ -184,7 +186,8 @@ class step_manager extends subplugin_manager {
         }
         $transaction = $DB->start_delegated_transaction();
 
-        $otherrecord = $DB->get_record('tool_lifecycle_step',
+        $otherrecord = $DB->get_record(
+            'tool_lifecycle_step',
             [
                 'sortindex' => $otherindex,
                 'workflowid' => $step->workflowid, ]
@@ -283,7 +286,7 @@ class step_manager extends subplugin_manager {
     public static function handle_action($action, $subpluginid, $workflowid) {
         require_sesskey();
         $step = self::get_step_instance($subpluginid);
-        if ($step && $step->workflowid == $workflowid ) {
+        if ($step && $step->workflowid == $workflowid) {
             if (!workflow_manager::is_active($workflowid)) {
                 if ($action === action::UP_STEP) {
                     self::change_sortindex($subpluginid, true);
@@ -295,8 +298,10 @@ class step_manager extends subplugin_manager {
                     self::remove($subpluginid);
                 }
             } else {
-                \core\notification::add(get_string('active_workflow_not_changeable', 'tool_lifecycle'),
-                    \core\notification::WARNING);
+                \core\notification::add(
+                    get_string('active_workflow_not_changeable', 'tool_lifecycle'),
+                    \core\notification::WARNING
+                );
             }
         }
     }
@@ -326,7 +331,8 @@ class step_manager extends subplugin_manager {
      */
     public static function count_steps_of_workflow($workflowid) {
         global $DB;
-        return $DB->count_records('tool_lifecycle_step',
+        return $DB->count_records(
+            'tool_lifecycle_step',
             ['workflowid' => $workflowid]
         );
     }

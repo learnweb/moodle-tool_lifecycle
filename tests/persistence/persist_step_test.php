@@ -22,7 +22,9 @@
  * @copyright  2017 Tobias Reischmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_lifecycle;
+
 defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/../../lib.php');
@@ -40,7 +42,6 @@ use tool_lifecycle\local\manager\step_manager;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class persist_step_test extends \advanced_testcase {
-
     /** @var workflow $workflow Instance of the workflow. */
     private $workflow;
 
@@ -68,7 +69,8 @@ final class persist_step_test extends \advanced_testcase {
         $step = $this->generator->create_step(
             'instance1',
             'subpluginname',
-            $this->workflow->id);
+            $this->workflow->id
+        );
         $this->assertNotEmpty($step->id);
         $this->assertEquals($this->workflow->id, $step->workflowid);
         $this->assertEquals(2, $step->sortindex);
@@ -82,15 +84,18 @@ final class persist_step_test extends \advanced_testcase {
         $step1 = $this->generator->create_step(
             'instance1',
             'subpluginname',
-            $this->workflow->id);
+            $this->workflow->id
+        );
         $step2 = $this->generator->create_step(
             'instance2',
             'subpluginname',
-            $this->workflow->id);
+            $this->workflow->id
+        );
         $step3 = $this->generator->create_step(
             'instance3',
             'subpluginname',
-            $this->workflow->id);
+            $this->workflow->id
+        );
         $this->assertEquals(2, $step1->sortindex);
         $this->assertEquals(3, $step2->sortindex);
         $this->assertEquals(4, $step3->sortindex);
@@ -104,15 +109,18 @@ final class persist_step_test extends \advanced_testcase {
         $step1 = $this->generator->create_step(
             'instance1',
             'subpluginname',
-            $this->workflow->id);
+            $this->workflow->id
+        );
         $step2 = $this->generator->create_step(
             'instance2',
             'subpluginname',
-            $this->workflow->id);
+            $this->workflow->id
+        );
         $step3 = $this->generator->create_step(
             'instance3',
             'subpluginname',
-            $this->workflow->id);
+            $this->workflow->id
+        );
         $_POST['sesskey'] = sesskey();
         // Delete first step.
         step_manager::handle_action(action::STEP_INSTANCE_DELETE, $step1->id, $this->workflow->id);
@@ -155,11 +163,13 @@ final class persist_step_test extends \advanced_testcase {
         $step1 = $this->generator->create_step(
             'instance1',
             'subpluginname',
-            $this->workflow->id);
+            $this->workflow->id
+        );
         $step2 = $this->generator->create_step(
             'instance2',
             'subpluginname',
-            $this->workflow->id);
+            $this->workflow->id
+        );
         $_POST['sesskey'] = sesskey();
 
         // Delete first step.
@@ -168,7 +178,8 @@ final class persist_step_test extends \advanced_testcase {
         $step3 = $this->generator->create_step(
             'instance3',
             'subpluginname',
-            $this->workflow->id);
+            $this->workflow->id
+        );
 
         $step1 = step_manager::get_step_instance($step1->id);
         $step2 = step_manager::get_step_instance($step2->id);
@@ -177,5 +188,4 @@ final class persist_step_test extends \advanced_testcase {
         $this->assertEquals(2, $step2->sortindex);
         $this->assertEquals(3, $step3->sortindex);
     }
-
 }

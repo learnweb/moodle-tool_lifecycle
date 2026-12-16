@@ -21,6 +21,7 @@
  * @copyright  2026 Thomas Niedermaier University Münster
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace lifecycletrigger_neverused;
 
 use stdClass;
@@ -42,7 +43,6 @@ require_once(__DIR__ . '/generator/lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class trigger_test extends \advanced_testcase {
-
     /** @var $triggerinstance trigger_subplugin Instance of the trigger. */
     private $triggerinstance;
 
@@ -70,12 +70,14 @@ final class trigger_test extends \advanced_testcase {
         $this->triggerinstance = \tool_lifecycle_trigger_neverused_generator::create_trigger_with_workflow();
         $startdate = time() - (24 * 60 * 60 * 730); // Minus two years.
         $this->courseolder = (new
-            \tool_lifecycle_trigger_neverused_data_generator)->create_course(
-            ['shortname' => 'Course old', 'timecreated' => $startdate]);
+            \tool_lifecycle_trigger_neverused_data_generator())->create_course(
+                ['shortname' => 'Course old', 'timecreated' => $startdate]
+            );
         $startdate = time() - (24 * 60 * 60 * 30); // Minus 30 days.
         $this->courseyounger = (new
-            \tool_lifecycle_trigger_neverused_data_generator)->create_course(
-            ['shortname' => 'Course young', 'timecreated' => $startdate]);
+            \tool_lifecycle_trigger_neverused_data_generator())->create_course(
+                ['shortname' => 'Course young', 'timecreated' => $startdate]
+            );
     }
 
     /**
@@ -115,5 +117,4 @@ final class trigger_test extends \advanced_testcase {
         }
         $this->assertFalse($found, 'The course should not have been triggered');
     }
-
 }

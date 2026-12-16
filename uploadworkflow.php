@@ -43,7 +43,7 @@ $PAGE->set_pagelayout('admin');
 
 $renderer = $PAGE->get_renderer('tool_lifecycle');
 
-$heading = get_string('pluginname', 'tool_lifecycle')." / ".get_string('upload_workflow', 'tool_lifecycle');
+$heading = get_string('pluginname', 'tool_lifecycle') . " / " . get_string('upload_workflow', 'tool_lifecycle');
 
 $form = new form_upload_workflow();
 if ($form->is_cancelled()) {
